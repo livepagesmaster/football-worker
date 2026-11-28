@@ -15,7 +15,7 @@
         "code": "AL "
       },
       "time": "26/11/28 18:00:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Saudi Pro League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=al"
@@ -35,7 +35,7 @@
         "code": "BAY"
       },
       "time": "26/11/28 20:15:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Bundesliga",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=hamburger"
@@ -55,7 +55,7 @@
         "code": "BRE"
       },
       "time": "26/11/28 20:45:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=manchester"
@@ -75,7 +75,7 @@
         "code": "ATL"
       },
       "time": "26/11/28 23:15:00",
-      "status": "Upcoming",
+      "status": "LIVE",
       "endTime": 2.2,
       "type": "LaLiga",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=elche"
@@ -95,7 +95,7 @@
         "code": "AST"
       },
       "time": "26/11/28 23:15:00",
-      "status": "Upcoming",
+      "status": "LIVE",
       "endTime": 2.2,
       "type": "Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=ipswich"
