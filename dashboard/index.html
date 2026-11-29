@@ -320,19 +320,19 @@ function clearAllSelection() { if (!selectedMatches.length) return; if (!confirm
 /* ============================================================
    SAVE — split into two INDEPENDENT operations.
 
-   1) saveSelection():  saves data/selected.json ONLY.
-      This is what the Save button runs. It cannot be blocked
-      or failed by anything link-related.
+   1) saveSelection(): saves data/selected.json ONLY.
+      Cannot be blocked or failed by anything link-related.
 
-   2) syncLinks():  runs AFTER the match save succeeds, fire-and-forget.
-      Fetches PPV/Cola feeds, updates data/links.json. Any failure
-      here is reported as a soft notice, never "Save failed".
+   2) syncLinks(): runs AFTER the match save succeeds, fire-and-forget.
+      Updates data/links.json. Any failure is a soft notice, never
+      "Save failed".
 
-   CLEANUP RULE:
-   Only entries this selector wrote as football (tagged
-   `_source: "football"`) and that are no longer selected are removed.
-   Cricket / other / manual entries are NEVER deleted here, regardless
-   of feed state, ended matches, or fetch failures.
+   SAFETY GUARDS:
+   - If the current links.json can't be read, ABORT the write so
+     cricket/other links can never be wiped by an empty base.
+   - Entries written by this selector are tagged `_source: "football"`.
+   - Cleanup deletes ONLY tagged football entries that are no longer
+     selected. Cricket / other / manual entries are never deleted here.
    ============================================================ */
 
 async function getFileSha(apiUrl, token) {
@@ -415,22 +415,18 @@ async function syncLinks() {
   const linksPath = "data/links.json";
   const linksApi = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${linksPath}`;
 
-  let links = {};
+  // READ-GUARD: if we cannot read the current links.json, abort the write.
+  // Otherwise a transient read failure would replace the file with football-only
+  // entries and silently wipe cricket / other / manual links.
+  let links = null;
   try {
-    const r = await fetchWithTimeout(`https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/${linksPath}?t=${Date.now()}`, { cache: "no-store" }, 10000);
+    const r = await fetchWithTimeout(`https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/${linksPath}?t=${Date.now()}`, { cache: "no-store" }, 12000);
     if (r.ok) links = await r.json();
   } catch {}
 
-  // Kept for compatibility / potential future use, but no longer drives deletion.
-  let cricketIds = new Set(), otherIds = new Set();
-  try {
-    const cr = await fetchWithTimeout('https://live-pages-be0.pages.dev/cricket-feed.json?t=' + Date.now(), {}, 10000).then(r => r.json());
-    if (cr && cr.matches) cr.matches.forEach(m => { if (m.id) cricketIds.add(String(m.id).replace(/[^a-zA-Z0-9]/g, '')); });
-  } catch {}
-  try {
-    const ot = await fetchWithTimeout('https://live-pages-be0.pages.dev/other-feed.json?t=' + Date.now(), {}, 10000).then(r => r.json());
-    if (ot && ot.matches) ot.matches.forEach(m => { if (m.id) otherIds.add(String(m.id).replace(/[^a-zA-Z0-9]/g, '')); });
-  } catch {}
+  if (!links || typeof links !== "object") {
+    return { ok: false, err: "could not read current links.json — aborted to avoid wiping other sports" };
+  }
 
   let ppvStreams = [], colaMatches = [];
   const [ppvR, colaR] = await Promise.allSettled([
@@ -594,18 +590,14 @@ async function syncLinks() {
       entry = slot;
     }
 
-    // Tag as football so cleanup only ever removes entries the selector wrote.
     entry._source = "football";
     links[matchSlug] = entry;
   });
 
-  // CLEANUP: only remove stale FOOTBALL entries (tagged _source: "football").
-  // Cricket / other / manual entries are never deleted here.
+  // CLEANUP: only stale tagged football entries. Cricket / other / manual untouched.
   Object.keys(links).forEach(slug => {
     if (activeSlugs.has(slug)) return;
-    if (links[slug] && links[slug]._source === "football") {
-      delete links[slug];
-    }
+    if (links[slug] && links[slug]._source === "football") delete links[slug];
   });
 
   const sha = await getFileSha(linksApi, token);
