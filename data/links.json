@@ -43,42 +43,6 @@
   },
   "everton": {
     "common": null,
-    "link1": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/eve-liv"
-    },
-    "link2": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/eve-liv_540p"
-    },
-    "link3": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
-    },
-    "link4": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
-    },
-    "link5": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
-    },
-    "link6": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/eve-liv"
-    },
-    "link7": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/eve-liv"
-    },
-    "link8": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
-    },
-    "link9": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/eve-liv"
-    },
     "_source": "football"
   },
   "sassuolo": {
@@ -100,15 +64,15 @@
     },
     "link3": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
+      "url": "https://live3.hztx2020.com/live/14040182_c117750bd7abdcc5b231fb381285ef31_autoChange.m3u8?auth_key=1795979008-0-0-ae2050bc86d9f01893d4d1bbd2a7433a"
     },
     "link4": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
+      "url": "https://live3.hztx2020.com/live/14040182_c117750bd7abdcc5b231fb381285ef31_autoChange.m3u8?auth_key=1795979008-0-0-ae2050bc86d9f01893d4d1bbd2a7433a"
     },
     "link5": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
+      "url": "https://live3.hztx2020.com/live/14040182_c117750bd7abdcc5b231fb381285ef31_autoChange.m3u8?auth_key=1795979008-0-0-ae2050bc86d9f01893d4d1bbd2a7433a"
     },
     "link6": {
       "type": "iframe",
@@ -120,7 +84,7 @@
     },
     "link8": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
+      "url": "https://live3.hztx2020.com/live/14040182_c117750bd7abdcc5b231fb381285ef31_autoChange.m3u8?auth_key=1795979008-0-0-ae2050bc86d9f01893d4d1bbd2a7433a"
     },
     "link9": {
       "type": "iframe",
@@ -140,15 +104,15 @@
     },
     "link3": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/02456966.m3u8"
+      "url": "https://live1.hztx2020.com/live/14040174_d555116787968f9201334ac4a97a5b2b_autoChange.m3u8?auth_key=1795979008-0-0-9a8c1f2defd1db177e402d1fb64659cb"
     },
     "link4": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/02456966.m3u8"
+      "url": "https://live1.hztx2020.com/live/14040174_d555116787968f9201334ac4a97a5b2b_autoChange.m3u8?auth_key=1795979008-0-0-9a8c1f2defd1db177e402d1fb64659cb"
     },
     "link5": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/02456966.m3u8"
+      "url": "https://live1.hztx2020.com/live/14040174_d555116787968f9201334ac4a97a5b2b_autoChange.m3u8?auth_key=1795979008-0-0-9a8c1f2defd1db177e402d1fb64659cb"
     },
     "link6": {
       "type": "iframe",
@@ -160,7 +124,7 @@
     },
     "link8": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/02456966.m3u8"
+      "url": "https://live1.hztx2020.com/live/14040174_d555116787968f9201334ac4a97a5b2b_autoChange.m3u8?auth_key=1795979008-0-0-9a8c1f2defd1db177e402d1fb64659cb"
     },
     "link9": {
       "type": "iframe",
@@ -180,15 +144,15 @@
     },
     "link3": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/08552895.m3u8"
+      "url": "https://live2.hztx2020.com/live/14040177_74cf40958e4400c7626628c0e2fceda0_autoChange.m3u8?auth_key=1795979008-0-0-31682dca7e245eb69901fbb17717236a"
     },
     "link4": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/08552895.m3u8"
+      "url": "https://live2.hztx2020.com/live/14040177_74cf40958e4400c7626628c0e2fceda0_autoChange.m3u8?auth_key=1795979008-0-0-31682dca7e245eb69901fbb17717236a"
     },
     "link5": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/08552895.m3u8"
+      "url": "https://live2.hztx2020.com/live/14040177_74cf40958e4400c7626628c0e2fceda0_autoChange.m3u8?auth_key=1795979008-0-0-31682dca7e245eb69901fbb17717236a"
     },
     "link6": {
       "type": "iframe",
@@ -200,7 +164,7 @@
     },
     "link8": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/08552895.m3u8"
+      "url": "https://live2.hztx2020.com/live/14040177_74cf40958e4400c7626628c0e2fceda0_autoChange.m3u8?auth_key=1795979008-0-0-31682dca7e245eb69901fbb17717236a"
     },
     "link9": {
       "type": "iframe",
@@ -260,15 +224,15 @@
     },
     "link3": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/08552895.m3u8"
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
     },
     "link4": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/08552895.m3u8"
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
     },
     "link5": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/08552895.m3u8"
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
     },
     "link6": {
       "type": "iframe",
@@ -280,7 +244,7 @@
     },
     "link8": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/08552895.m3u8"
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
     },
     "link9": {
       "type": "iframe",
@@ -328,54 +292,10 @@
     },
     "_source": "football"
   },
-  "vitria": {
-    "common": null,
-    "_source": "football"
-  },
-  "como": {
-    "common": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/seriea/2026-11-29/como-juv"
-    },
-    "_source": "football"
-  },
   "lyon": {
-    "common": null,
-    "link1": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ligue1/2026-11-29/lyon-mon"
-    },
-    "link2": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ligue1/2026-11-29/lyon-mon_540p"
-    },
-    "link3": {
+    "common": {
       "type": "hls",
       "url": "https://live05.wecile.app/live/16226575.m3u8"
-    },
-    "link4": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/16226575.m3u8"
-    },
-    "link5": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/16226575.m3u8"
-    },
-    "link6": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ligue1/2026-11-29/lyon-mon"
-    },
-    "link7": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ligue1/2026-11-29/lyon-mon"
-    },
-    "link8": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/16226575.m3u8"
-    },
-    "link9": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ligue1/2026-11-29/lyon-mon"
     },
     "_source": "football"
   },
