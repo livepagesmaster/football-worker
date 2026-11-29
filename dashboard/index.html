@@ -542,14 +542,17 @@ async function syncLinks() {
     const ppvSub  = ppv[0]?.substreams?.[0]?.iframe || ppvMain;
 
     const cola = findCola(mf);
-    let colaMain = cola?.videoUrl || cola?.video_url || null;
+
+    // Extract a real URL only. Reject placeholder values like "https".
+    const asUrl = v => { const m = String(v || "").match(/https?:\/\/[^\s"'<>]+/); return m ? m[0] : null; };
+
+    // 1) Prefer Cola's own videoUrl (must be a real URL, not "https")
+    let colaMain = asUrl(cola?.videoUrl) || asUrl(cola?.video_url);
+
+    // 2) Fallback: first anchor stream on the match page
     if (!colaMain && Array.isArray(cola?.anchorAppointmentVoList)) {
       const a = cola.anchorAppointmentVoList[0];
-      colaMain = a?.playStreamAddress2 || a?.playStreamAddress || null;
-    }
-    if (colaMain) {
-      const m = String(colaMain).match(/https?:\/\/[^\s"'<>]+/);
-      colaMain = m ? m[0] : null;
+      colaMain = asUrl(a?.playStreamAddress2) || asUrl(a?.playStreamAddress);
     }
 
     const proposals = [
