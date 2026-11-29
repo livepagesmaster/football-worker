@@ -21,5 +21,17 @@
       "type": "hls",
       "url": "https://live05.wecile.app/live/90865415.m3u8"
     }
+  },
+  "newzealand": {
+    "common": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/247-willow"
+    }
+  },
+  "pakistan": {
+    "common": null
+  },
+  "australia": {
+    "common": null
   }
 }
