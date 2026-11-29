@@ -302,7 +302,8 @@ function removeFromSelection(eid) { selectedIds.delete(String(eid)); selectedMat
 function clearAllSelection() { if (!selectedMatches.length) return; if (!confirm(`Clear all ${selectedMatches.length} selected matches?`)) return; selectedIds.clear(); selectedMatches = []; pendingSave = true; updateCounter(); updateMySelButton(); renderModalBody(); render(); toast("Cleared — click Save to apply"); }
 
 /* ============================================================
-   SAVE — auto-fills links.json AND deletes links for removed matches
+   SAVE — auto-fills links.json AND deletes links for removed football matches
+   (Does NOT touch cricket or others)
    ============================================================ */
 async function saveSelection() {
   const token = getToken();
@@ -315,6 +316,17 @@ async function saveSelection() {
   try {
     const r = await fetch(`https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/data/links.json?t=${Date.now()}`, { cache: "no-store" });
     if (r.ok) links = await r.json();
+  } catch {}
+
+  // Fetch cricket and other feeds so we know which IDs NOT to delete from links.json
+  let cricketIds = new Set(), otherIds = new Set();
+  try {
+    const cr = await fetch('https://live-pages-be0.pages.dev/cricket-feed.json?t=' + Date.now()).then(r => r.json());
+    if (cr && cr.matches) cr.matches.forEach(m => { if (m.id) cricketIds.add(String(m.id).replace(/[^a-zA-Z0-9]/g, '')); });
+  } catch {}
+  try {
+    const ot = await fetch('https://live-pages-be0.pages.dev/other-feed.json?t=' + Date.now()).then(r => r.json());
+    if (ot && ot.matches) ot.matches.forEach(m => { if (m.id) otherIds.add(String(m.id).replace(/[^a-zA-Z0-9]/g, '')); });
   } catch {}
 
   const [ppvR, colaR] = await Promise.allSettled([
@@ -434,11 +446,16 @@ async function saveSelection() {
     links[matchSlug] = slot;
   });
 
-  // ** CLEANUP ** - Delete any links for matches that are no longer selected
+  // ** CLEANUP ** - Delete stale football links, but LEAVE cricket/others alone
   Object.keys(links).forEach(slug => {
-    if (!activeSlugs.has(slug)) {
-      delete links[slug];
-    }
+    // If it's in our active football list, keep it.
+    if (activeSlugs.has(slug)) return;
+    
+    // If it matches a cricket or other match ID, keep it.
+    if (cricketIds.has(slug) || otherIds.has(slug)) return;
+    
+    // Otherwise, it's an old football match. Delete it.
+    delete links[slug];
   });
 
   btn.textContent = "Saving…";
