@@ -10,5 +10,11 @@
   },
   "pakistan": {
     "common": null
+  },
+  "newzealand-1s3zm": {
+    "common": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/247-fox-cricket"
+    }
   }
 }
