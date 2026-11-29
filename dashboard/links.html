@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Football Links Dashboard</title>
+<title>Links Dashboard</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -17,11 +17,10 @@
   #lock .box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px; width: 100%; max-width: 420px; }
   #lock h1 { margin-bottom: 6px; font-size: 20px; }
   #lock p { margin-bottom: 20px; font-size: 14px; color: #666; }
-  #lock label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 4px; margin-top: 10px; }
+  #lock label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 4px; }
   #lock input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 13px; outline: none; }
   #lock input:focus { border-color: #2563eb; }
   #lock button { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 700; cursor: pointer; margin-top: 16px; }
-  #lock .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   #lock .hint { font-size: 11px; color: #94a3b8; margin-top: 12px; line-height: 1.5; }
   #lock .err { color: #b91c1c; font-size: 12px; margin-top: 10px; display: none; }
 
@@ -82,28 +81,12 @@
 <div id="lock">
   <div class="box">
     <h1>Football Links</h1>
-    <p>Enter GitHub token + repo details to unlock</p>
-
+    <p>Enter GitHub token to unlock</p>
     <label>GitHub token</label>
     <input type="password" id="tokenInput" placeholder="ghp_..." autocomplete="off">
-
-    <div class="row">
-      <div>
-        <label>Repo owner</label>
-        <input type="text" id="ownerInput" placeholder="owner" autocomplete="off">
-      </div>
-      <div>
-        <label>Repo name</label>
-        <input type="text" id="repoInput" placeholder="repo" autocomplete="off">
-      </div>
-    </div>
-
-    <label>Branch</label>
-    <input type="text" id="branchInput" placeholder="main" autocomplete="off">
-
     <button id="unlockBtn">Unlock</button>
     <div class="err" id="lockErr"></div>
-    <div class="hint">Stored locally in this browser only. Never sent anywhere except github.com.</div>
+    <div class="hint">Stored locally in this browser only. Your repo is discovered from the token.</div>
   </div>
 </div>
 
@@ -136,9 +119,11 @@
 
 <script>
 /* ============================================================
-   CONFIG — no repo paths, no MD5. Just public feeds + APIs.
+   CONFIG — no repo paths, no MD5. Public feeds + APIs only.
+   Owner/branch are discovered from the token at unlock time.
    ============================================================ */
 const ENV_KEY = "links_dash_env_v1";
+const EXPECTED_REPO_NAME = "football-worker"; // repo name only — not sensitive
 
 function getEnv() {
   try { const raw = localStorage.getItem(ENV_KEY); return raw ? JSON.parse(raw) : null; }
@@ -270,25 +255,15 @@ function buildLinkSlots(mf, existing){
     .filter(a=>a&&a.playStreamAddress2)
     .map(a=>`${PLAYER}${cleanCola(a.playStreamAddress2)}`);
 
-  // Slot 1: Smooth = ppv main
   if(!slots.link1 && ppvMain) slots.link1={type:"iframe",url:ppvMain};
-  // Slot 2: HD = ppv 540p substream (or main if absent)
   if(!slots.link2 && (ppvSub||ppvMain)) slots.link2={type:"iframe",url:ppvSub||ppvMain};
-  // Slot 3: ColaTV main
   if(!slots.link3 && colaMain) slots.link3={type:"redirect",url:colaMain};
-  // Slot 4: ColaTV anchor #1
   if(!slots.link4 && colaAnchors[0]) slots.link4={type:"redirect",url:colaAnchors[0]};
-  // Slot 5: ColaTV anchor #2
   if(!slots.link5 && colaAnchors[1]) slots.link5={type:"redirect",url:colaAnchors[1]};
-  // Slot 6: ppv extra #1
   if(!slots.link6 && ppvExtra[0]?.iframe) slots.link6={type:"iframe",url:ppvExtra[0].iframe};
-  // Slot 7: ppv extra #2
   if(!slots.link7 && ppvExtra[1]?.iframe) slots.link7={type:"iframe",url:ppvExtra[1].iframe};
-  // Slot 8: ColaTV anchor #3
   if(!slots.link8 && colaAnchors[2]) slots.link8={type:"redirect",url:colaAnchors[2]};
-  // Slot 9: ppv extra #3
   if(!slots.link9 && ppvExtra[2]?.iframe) slots.link9={type:"iframe",url:ppvExtra[2].iframe};
-
   return slots;
 }
 
@@ -479,66 +454,102 @@ async function saveAll(){
   }catch(e){ console.error(e); toast("Save failed",true); btn.textContent="💾 Save to GitHub"; btn.disabled=false; }
 }
 
-/* ---------- auth + boot ---------- */
-async function verifyGitHub(owner,repo,token){
-  try{
-    const r=await fetch(`https://api.github.com/repos/${owner}/${repo}`,{headers:{Authorization:`Bearer ${token}`}});
-    return r.ok;
-  }catch{ return false; }
+/* ---------- auth + boot (token-only) ---------- */
+async function ghFetch(url, token) {
+  return fetch(url, { headers: { Authorization: `Bearer ${token}` } });
 }
-async function unlock(){
-  const token=document.getElementById("tokenInput").value.trim();
-  const owner=document.getElementById("ownerInput").value.trim();
-  const repo=document.getElementById("repoInput").value.trim();
-  const branch=document.getElementById("branchInput").value.trim()||"main";
-  const errEl=document.getElementById("lockErr");
-  errEl.style.display="none";
 
-  if(!token||!owner||!repo){
-    errEl.textContent="Token, owner, and repo are required.";
-    errEl.style.display="block";
+async function discoverRepo(token) {
+  // 1) who is this token?
+  const uRes = await ghFetch("https://api.github.com/user", token);
+  if (!uRes.ok) return null;
+  const user = await uRes.json();
+  const owner = user.login;
+
+  // 2) does this user have a repo named EXPECTED_REPO_NAME?
+  const rRes = await ghFetch(
+    `https://api.github.com/user/repos?per_page=100&type=owner`,
+    token
+  );
+  if (!rRes.ok) return null;
+  const repos = await rRes.json();
+  if (!Array.isArray(repos)) return null;
+
+  const match = repos.find(r => r && r.name === EXPECTED_REPO_NAME);
+  if (!match) return null;
+
+  return {
+    owner,
+    repo: match.name,
+    branch: match.default_branch || "main",
+    token
+  };
+}
+
+async function unlock() {
+  const token = document.getElementById("tokenInput").value.trim();
+  const errEl = document.getElementById("lockErr");
+  errEl.style.display = "none";
+
+  if (!token) {
+    errEl.textContent = "Token is required.";
+    errEl.style.display = "block";
     return;
   }
 
-  const btn=document.getElementById("unlockBtn");
-  btn.disabled=true; btn.textContent="Checking…";
-  const ok=await verifyGitHub(owner,repo,token);
-  btn.disabled=false; btn.textContent="Unlock";
-  if(!ok){
-    errEl.textContent="Invalid token or repo not accessible.";
-    errEl.style.display="block";
+  const btn = document.getElementById("unlockBtn");
+  btn.disabled = true; btn.textContent = "Checking…";
+
+  const env = await discoverRepo(token);
+
+  btn.disabled = false; btn.textContent = "Unlock";
+
+  if (!env) {
+    errEl.textContent = `Token can't access a repo named "${EXPECTED_REPO_NAME}".`;
+    errEl.style.display = "block";
     return;
   }
-  GITHUB={owner,repo,branch,token};
-  setEnv(GITHUB);
-  document.getElementById("lock").style.display="none";
-  document.getElementById("app").style.display="block";
+
+  GITHUB = env;
+  setEnv(env);
+  document.getElementById("lock").style.display = "none";
+  document.getElementById("app").style.display = "block";
   loadAll();
 }
-function lock(){ clearEnv(); GITHUB=null; location.reload(); }
 
-document.getElementById("unlockBtn").addEventListener("click",unlock);
-["tokenInput","ownerInput","repoInput","branchInput"].forEach(id=>{
-  document.getElementById(id).addEventListener("keydown",e=>{ if(e.key==="Enter") unlock(); });
+function lock() {
+  clearEnv();
+  GITHUB = null;
+  location.reload();
+}
+
+document.getElementById("unlockBtn").addEventListener("click", unlock);
+document.getElementById("tokenInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") unlock();
 });
-document.getElementById("saveBtn").addEventListener("click",saveAll);
-document.getElementById("refreshBtn").addEventListener("click",loadAll);
-document.getElementById("genAllBtn").addEventListener("click",generateAll);
-document.getElementById("logoutBtn").addEventListener("click",lock);
-window.onSlotInput=onSlotInput;
-window.generateFor=generateFor;
-window.filterCards=filterCards;
+document.getElementById("saveBtn").addEventListener("click", saveAll);
+document.getElementById("refreshBtn").addEventListener("click", loadAll);
+document.getElementById("genAllBtn").addEventListener("click", generateAll);
+document.getElementById("logoutBtn").addEventListener("click", lock);
+window.onSlotInput = onSlotInput;
+window.generateFor = generateFor;
+window.filterCards = filterCards;
 
-(async function boot(){
-  const saved=getEnv();
-  if(saved && saved.owner && saved.repo && saved.token){
-    const ok=await verifyGitHub(saved.owner,saved.repo,saved.token);
-    if(ok){
-      GITHUB=saved;
-      document.getElementById("lock").style.display="none";
-      document.getElementById("app").style.display="block";
+(async function boot() {
+  const saved = getEnv();
+  if (saved && saved.owner && saved.repo && saved.token) {
+    const ok = (await ghFetch(
+      `https://api.github.com/repos/${saved.owner}/${saved.repo}`,
+      saved.token
+    )).ok;
+    if (ok) {
+      GITHUB = saved;
+      document.getElementById("lock").style.display = "none";
+      document.getElementById("app").style.display = "block";
       loadAll();
-    } else clearEnv();
+    } else {
+      clearEnv();
+    }
   }
 })();
 </script>
