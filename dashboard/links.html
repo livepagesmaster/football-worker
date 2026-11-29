@@ -15,12 +15,10 @@
   #lock .err { color: #b91c1c; font-size: 12px; margin-top: 10px; display: none; }
 
   #app { display: none; }
-  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 10px; flex-wrap: wrap; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
   .topbar h1 { font-size: 22px; font-weight: 800; }
   .btn-save { background: #16a34a; color: #fff; padding: 10px 20px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; }
   .btn-save:disabled { opacity: 0.7; cursor: default; }
-
-  .hint-bar { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; font-size: 12px; padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; line-height: 1.5; }
 
   .tabs { display: flex; gap: 10px; margin-bottom: 16px; }
   .tab { padding: 8px 16px; background: #fff; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; font-weight: 600; color: #555; }
@@ -32,28 +30,17 @@
   .match-header h3 { font-size: 16px; margin: 0; }
   .match-header .meta { font-size: 12px; color: #666; margin-top: 4px; }
 
-  .status-pill {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 4px 10px; border-radius: 20px;
-    font-size: 11px; font-weight: 700;
-    text-transform: uppercase; letter-spacing: .3px;
-    white-space: nowrap; flex-shrink: 0;
-  }
-  .status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
-  .status-red    { background: #fee2e2; color: #b91c1c; }
-  .status-red    .status-dot { background: #dc2626; box-shadow: 0 0 6px rgba(220,38,38,.6); }
-  .status-green  { background: #dcfce7; color: #15803d; }
-  .status-green  .status-dot { background: #16a34a; box-shadow: 0 0 6px rgba(22,163,74,.6); }
-  .status-blue   { background: #dbeafe; color: #1d4ed8; }
-  .status-blue   .status-dot { background: #2563eb; box-shadow: 0 0 6px rgba(37,99,235,.6); }
-  .status-orange { background: #ffedd5; color: #c2410c; }
-  .status-orange .status-dot { background: #ea580c; box-shadow: 0 0 6px rgba(234,88,12,.6); }
+  .status-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .dot-red    { background: #dc2626; }
+  .dot-green  { background: #16a34a; }
+  .dot-blue   { background: #2563eb; }
+  .dot-orange { background: #ea580c; }
 
   .match-body { padding: 16px; display: none; }
   .match-item.open .match-body { display: block; }
   .input-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
   .input-group label { display: block; font-size: 12px; font-weight: 700; color: #555; margin-bottom: 6px; }
-  .input-group input { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; outline: none; }
+  .input-group input { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; outline: none; font-family: inherit; }
   .input-group input:focus { border-color: #2563eb; }
   .common-box { margin-bottom: 20px; background: #eff6ff; padding: 12px; border-radius: 8px; border: 1px solid #bfdbfe; }
   .common-box label { color: #1d4ed8; }
@@ -79,10 +66,6 @@
     <button class="btn-save" id="saveBtn">Save to Cloudflare</button>
   </div>
 
-  <div class="hint-bar">
-    Links are <strong>auto-filled</strong> when you save matches in the Match Selector. Edit any field here to override, then click <strong>Save</strong>.
-  </div>
-
   <div class="tabs">
     <div class="tab active" onclick="switchTab('football')">Football</div>
     <div class="tab" onclick="switchTab('cricket')">Cricket</div>
@@ -93,9 +76,6 @@
 </div>
 
 <script>
-/* ============================================================
-   No owner / branch / token / raw-url in source.
-   ============================================================ */
 const EXPECTED_REPO_NAME = "football-worker";
 const TOKEN_KEY = "gh_token_fw";
 const ENV_KEY   = "links_env_v1";
@@ -121,7 +101,6 @@ function clearEnv() { localStorage.removeItem(ENV_KEY); clearToken(); }
 function clearToken() { localStorage.removeItem(TOKEN_KEY); }
 function apiBase() { return `https://api.github.com/repos/${GITHUB.owner}/${GITHUB.repo}/contents/`; }
 
-/* ---------------- Unique ID ---------------- */
 function hashStr(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return (h>>>0).toString(36).slice(0,5);}
 function getBaseMatchId(m){ if(m.id) return String(m.id); const fw=(m.team1?.name||'match').split(' ')[0].toLowerCase().replace(/[^a-z0-9]/g,''); return fw||'match'; }
 function getMatchSignature(m){ return [m.team1?.name||'',m.team2?.name||'',m.time||'',m.league||'',m.type||''].join('|'); }
@@ -140,7 +119,6 @@ function assignUniqueIds(){
 }
 function getUniqueMatchId(m){ return matchIdMap.get(m)||getBaseMatchId(m); }
 
-/* ---------------- Auth ---------------- */
 async function ghFetch(url,token){ return fetch(url,{headers:{Authorization:`Bearer ${token}`}}); }
 async function discoverRepo(token){
     const uRes=await ghFetch("https://api.github.com/user",token); if(!uRes.ok) return null;
@@ -164,7 +142,6 @@ document.getElementById("unlockBtn").onclick=unlock;
 document.getElementById("tokenInput").addEventListener("keydown",e=>{ if(e.key==="Enter") unlock(); });
 function showApp(){ document.getElementById("lock").style.display="none"; document.getElementById("app").style.display="block"; loadData(); }
 
-/* ---------------- Data load ---------------- */
 async function loadData(){
     try{
         const [fb,cr,ot,linksRes]=await Promise.all([
@@ -186,10 +163,10 @@ function switchTab(tab){
     renderList();
 }
 
-/* ---------------- Classification (football only) ---------------- */
+/* Classification */
 function detectLinkType(url){ if(!url) return 'redirect'; const u=url.toLowerCase(); if(u.includes('.m3u8')) return 'hls'; if(u.includes('<iframe')||u.includes('embed')||u.includes('player')||u.includes('streamtape')) return 'iframe'; return 'redirect'; }
 function isPpv(url,type){ const u=String(url||'').toLowerCase(); if(u.includes('taifood-blog.asia')) return true; if(u.includes('ppvservices')||u.includes('ppv.st')) return true; if(type==='iframe') return true; return false; }
-function isCola(url,type){ const u=String(url||'').toLowerCase(); if(u.includes('hlsplayers.pages.dev')) return true; if(u.includes('colatv')) return true; if((type==='redirect'||type==='hls')&&!isPpv(u,type)) return true; return false; }
+function isCola(url,type){ const u=String(url||'').toLowerCase(); if(u.includes('colatv')) return true; if((type==='redirect'||type==='hls')&&!isPpv(u,type)) return true; return false; }
 function classifyLinks(mid){
     const saved=currentLinks[mid]||{};
     const items=[];
@@ -200,12 +177,11 @@ function classifyLinks(mid){
     items.forEach(e=>{ if(isCola(e.url,e.type)) hc=true; if(isPpv(e.url,e.type)) hp=true; });
     if(hc&&hp) return 'green'; if(hp) return 'blue'; if(hc) return 'orange'; return 'red';
 }
-function statusHtml(kind){
-    const m={red:{c:'status-red',l:'Empty'},green:{c:'status-green',l:'Cola + PPV'},blue:{c:'status-blue',l:'PPV only'},orange:{c:'status-orange',l:'Cola only'}}[kind]||{c:'status-red',l:'Empty'};
-    return `<span class="status-pill ${m.c}"><span class="status-dot"></span>${m.l}</span>`;
+function statusDot(kind){
+    const map={red:'dot-red',green:'dot-green',blue:'dot-blue',orange:'dot-orange'};
+    return `<span class="status-dot ${map[kind]||'dot-red'}"></span>`;
 }
 
-/* ---------------- Render ---------------- */
 function renderList(){
     const container=document.getElementById("matchesList");
     const matches=activeMatches[currentTab];
@@ -216,7 +192,7 @@ function renderList(){
     container.innerHTML=matches.map(m=>{
         const matchId=getUniqueMatchId(m); const safeId=matchId.replace(/[^a-zA-Z0-9]/g,'');
         const saved=currentLinks[matchId]||{};
-        const statusHtmlStr = isFootball ? statusHtml(classifyLinks(matchId)) : '';
+        const dotHtml = isFootball ? statusDot(classifyLinks(matchId)) : '';
 
         let rows='';
         for(let i=1;i<=slotCount;i++){
@@ -225,7 +201,7 @@ function renderList(){
             rows+=`<div class="input-group">
                 <label>Link ${i}</label>
                 <input type="text" id="link${i}-${safeId}" data-mid="${matchId}" data-slot="link${i}"
-                       value="${lUrl}" placeholder="Paste link here (m3u8, iframe, or redirect)"
+                       value="${lUrl}" placeholder="Paste link here"
                        oninput="onInputChange(this)">
             </div>`;
         }
@@ -237,7 +213,7 @@ function renderList(){
                     <h3>${m.team1.name} vs ${m.team2.name}</h3>
                     <div class="meta">${m.type||m.league} · ${m.time} (ID: ${matchId})</div>
                 </div>
-                ${statusHtmlStr}
+                ${dotHtml}
                 <span>▼</span>
             </div>
             <div class="match-body">
@@ -264,18 +240,22 @@ window.onInputChange=function(input){
     const safeId=mid.replace(/[^a-zA-Z0-9]/g,'');
     const card=document.getElementById(`card-${safeId}`);
     if(!card) return;
-    const pill=card.querySelector('.status-pill');
-    if(pill){ const tmp=document.createElement('div'); tmp.innerHTML=statusHtml(classifyLinks(mid)); pill.replaceWith(tmp.firstChild); }
+    const dot=card.querySelector('.status-dot');
+    if(dot){
+        const kind=classifyLinks(mid);
+        const tmp=document.createElement('div');
+        tmp.innerHTML=statusDot(kind);
+        dot.replaceWith(tmp.firstChild);
+    }
 };
 
-/* ---------------- Save (re-saveable without refresh) ---------------- */
 document.getElementById("saveBtn").onclick=async()=>{
     if(!GITHUB||isSaving) return;
     isSaving=true;
     const btn=document.getElementById("saveBtn");
     btn.textContent="Saving..."; btn.disabled=true;
 
-    // Safety sync from DOM
+    // Sync from DOM — only for slots currently rendered (7 for cricket/others, 9 for football)
     const allMatches=[...activeMatches.football,...activeMatches.cricket,...activeMatches.others];
     allMatches.forEach(m=>{
         const mid=getUniqueMatchId(m); const safeId=mid.replace(/[^a-zA-Z0-9]/g,'');
@@ -283,15 +263,18 @@ document.getElementById("saveBtn").onclick=async()=>{
         if(!currentLinks[mid]) currentLinks[mid]={};
         const c=document.getElementById(`common-${safeId}`).value.trim();
         currentLinks[mid].common=c?{type:detectLinkType(c),url:c}:null;
-        // football has 9, others 7 — read what exists
         for(let i=1;i<=9;i++){
             const el=document.getElementById(`link${i}-${safeId}`);
-            if(!el) continue;
+            if(!el) continue;   // <- only reads what exists in DOM
             const url=el.value.trim();
             if(url) currentLinks[mid][`link${i}`]={type:detectLinkType(url),url};
             else delete currentLinks[mid][`link${i}`];
         }
     });
+
+    // Remove keys from currentLinks whose match id is NOT in today's feed
+    const validIds=new Set(allMatches.map(m=>getUniqueMatchId(m)));
+    Object.keys(currentLinks).forEach(k=>{ if(!validIds.has(k)) delete currentLinks[k]; });
 
     try{
         const token=GITHUB.token;
@@ -318,7 +301,6 @@ document.getElementById("saveBtn").onclick=async()=>{
     finally{ isSaving=false; }
 };
 
-/* ---------------- Boot ---------------- */
 (async function boot(){
     const savedEnv=getEnv();
     const savedToken=getToken();
