@@ -15,56 +15,20 @@
         "code": "LIV"
       },
       "time": "26/11/29 17:45:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=everton",
       "links": [
-        {
-          "label": "Smooth",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/pl/2026-11-29/eve-liv"
-        },
-        {
-          "label": "HD",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/pl/2026-11-29/eve-liv_540p"
-        },
-        {
-          "label": "Link 1",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 2",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 3",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 4",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/pl/2026-11-29/eve-liv"
-        },
-        {
-          "label": "Link 5",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/pl/2026-11-29/eve-liv"
-        },
-        {
-          "label": "Link 6",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 7",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/pl/2026-11-29/eve-liv"
-        }
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -82,7 +46,7 @@
         "code": "NAP"
       },
       "time": "26/11/29 19:45:00",
-      "status": "Upcoming",
+      "status": "LIVE",
       "endTime": 2.2,
       "type": "Serie A",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=sassuolo",
@@ -113,7 +77,7 @@
         "code": "TOT"
       },
       "time": "26/11/29 19:50:00",
-      "status": "Upcoming",
+      "status": "LIVE",
       "endTime": 2.2,
       "type": "Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=sunderland",
@@ -131,17 +95,17 @@
         {
           "label": "Link 1",
           "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
+          "url": "https://live3.hztx2020.com/live/14040182_c117750bd7abdcc5b231fb381285ef31_autoChange.m3u8?auth_key=1795979008-0-0-ae2050bc86d9f01893d4d1bbd2a7433a"
         },
         {
           "label": "Link 2",
           "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
+          "url": "https://live3.hztx2020.com/live/14040182_c117750bd7abdcc5b231fb381285ef31_autoChange.m3u8?auth_key=1795979008-0-0-ae2050bc86d9f01893d4d1bbd2a7433a"
         },
         {
           "label": "Link 3",
           "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
+          "url": "https://live3.hztx2020.com/live/14040182_c117750bd7abdcc5b231fb381285ef31_autoChange.m3u8?auth_key=1795979008-0-0-ae2050bc86d9f01893d4d1bbd2a7433a"
         },
         {
           "label": "Link 4",
@@ -156,7 +120,7 @@
         {
           "label": "Link 6",
           "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
+          "url": "https://live3.hztx2020.com/live/14040182_c117750bd7abdcc5b231fb381285ef31_autoChange.m3u8?auth_key=1795979008-0-0-ae2050bc86d9f01893d4d1bbd2a7433a"
         },
         {
           "label": "Link 7",
@@ -180,7 +144,7 @@
         "code": "NEW"
       },
       "time": "26/11/29 19:50:00",
-      "status": "Upcoming",
+      "status": "LIVE",
       "endTime": 2.2,
       "type": "Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=brighton",
@@ -198,17 +162,17 @@
         {
           "label": "Link 1",
           "type": "hls",
-          "url": "https://live05.wecile.app/live/02456966.m3u8"
+          "url": "https://live1.hztx2020.com/live/14040174_d555116787968f9201334ac4a97a5b2b_autoChange.m3u8?auth_key=1795979008-0-0-9a8c1f2defd1db177e402d1fb64659cb"
         },
         {
           "label": "Link 2",
           "type": "hls",
-          "url": "https://live05.wecile.app/live/02456966.m3u8"
+          "url": "https://live1.hztx2020.com/live/14040174_d555116787968f9201334ac4a97a5b2b_autoChange.m3u8?auth_key=1795979008-0-0-9a8c1f2defd1db177e402d1fb64659cb"
         },
         {
           "label": "Link 3",
           "type": "hls",
-          "url": "https://live05.wecile.app/live/02456966.m3u8"
+          "url": "https://live1.hztx2020.com/live/14040174_d555116787968f9201334ac4a97a5b2b_autoChange.m3u8?auth_key=1795979008-0-0-9a8c1f2defd1db177e402d1fb64659cb"
         },
         {
           "label": "Link 4",
@@ -223,7 +187,7 @@
         {
           "label": "Link 6",
           "type": "hls",
-          "url": "https://live05.wecile.app/live/02456966.m3u8"
+          "url": "https://live1.hztx2020.com/live/14040174_d555116787968f9201334ac4a97a5b2b_autoChange.m3u8?auth_key=1795979008-0-0-9a8c1f2defd1db177e402d1fb64659cb"
         },
         {
           "label": "Link 7",
@@ -247,7 +211,7 @@
         "code": "A B"
       },
       "time": "26/11/29 19:50:00",
-      "status": "Upcoming",
+      "status": "LIVE",
       "endTime": 2.2,
       "type": "Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=fulham",
@@ -265,17 +229,17 @@
         {
           "label": "Link 1",
           "type": "hls",
-          "url": "https://live05.wecile.app/live/08552895.m3u8"
+          "url": "https://live2.hztx2020.com/live/14040177_74cf40958e4400c7626628c0e2fceda0_autoChange.m3u8?auth_key=1795979008-0-0-31682dca7e245eb69901fbb17717236a"
         },
         {
           "label": "Link 2",
           "type": "hls",
-          "url": "https://live05.wecile.app/live/08552895.m3u8"
+          "url": "https://live2.hztx2020.com/live/14040177_74cf40958e4400c7626628c0e2fceda0_autoChange.m3u8?auth_key=1795979008-0-0-31682dca7e245eb69901fbb17717236a"
         },
         {
           "label": "Link 3",
           "type": "hls",
-          "url": "https://live05.wecile.app/live/08552895.m3u8"
+          "url": "https://live2.hztx2020.com/live/14040177_74cf40958e4400c7626628c0e2fceda0_autoChange.m3u8?auth_key=1795979008-0-0-31682dca7e245eb69901fbb17717236a"
         },
         {
           "label": "Link 4",
@@ -290,7 +254,7 @@
         {
           "label": "Link 6",
           "type": "hls",
-          "url": "https://live05.wecile.app/live/08552895.m3u8"
+          "url": "https://live2.hztx2020.com/live/14040177_74cf40958e4400c7626628c0e2fceda0_autoChange.m3u8?auth_key=1795979008-0-0-31682dca7e245eb69901fbb17717236a"
         },
         {
           "label": "Link 7",
@@ -399,17 +363,17 @@
         {
           "label": "Link 1",
           "type": "hls",
-          "url": "https://live05.wecile.app/live/08552895.m3u8"
+          "url": "https://live05.wecile.app/live/33982309.m3u8"
         },
         {
           "label": "Link 2",
           "type": "hls",
-          "url": "https://live05.wecile.app/live/08552895.m3u8"
+          "url": "https://live05.wecile.app/live/33982309.m3u8"
         },
         {
           "label": "Link 3",
           "type": "hls",
-          "url": "https://live05.wecile.app/live/08552895.m3u8"
+          "url": "https://live05.wecile.app/live/33982309.m3u8"
         },
         {
           "label": "Link 4",
@@ -424,7 +388,7 @@
         {
           "label": "Link 6",
           "type": "hls",
-          "url": "https://live05.wecile.app/live/08552895.m3u8"
+          "url": "https://live05.wecile.app/live/33982309.m3u8"
         },
         {
           "label": "Link 7",
@@ -501,68 +465,6 @@
       ]
     },
     {
-      "id": "vitria",
-      "team1": {
-        "name": "Vitória",
-        "img": "https://img.singhs.com.np/team/7733.png",
-        "img_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/7733.png",
-        "code": "VIT"
-      },
-      "team2": {
-        "name": "Santos",
-        "img": "https://img.singhs.com.np/team/8514.png",
-        "img_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/8514.png",
-        "code": "SAN"
-      },
-      "time": "26/11/30 00:45:00",
-      "status": "Upcoming",
-      "endTime": 2.2,
-      "type": "Série A",
-      "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=vitria",
-      "links": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ]
-    },
-    {
-      "id": "como",
-      "team1": {
-        "name": "Como",
-        "img": "https://img.singhs.com.np/team/10171.png",
-        "img_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/10171.png",
-        "code": "COM"
-      },
-      "team2": {
-        "name": "Juventus",
-        "img": "https://img.singhs.com.np/team/9885.png",
-        "img_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/9885.png",
-        "code": "JUV"
-      },
-      "time": "26/11/30 01:30:00",
-      "status": "Upcoming",
-      "endTime": 2.2,
-      "type": "Serie A",
-      "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=como",
-      "links": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ]
-    },
-    {
       "id": "lyon",
       "team1": {
         "name": "Lyon",
@@ -582,51 +484,15 @@
       "type": "Ligue 1",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=lyon",
       "links": [
-        {
-          "label": "Smooth",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/ligue1/2026-11-29/lyon-mon"
-        },
-        {
-          "label": "HD",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/ligue1/2026-11-29/lyon-mon_540p"
-        },
-        {
-          "label": "Link 1",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/16226575.m3u8"
-        },
-        {
-          "label": "Link 2",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/16226575.m3u8"
-        },
-        {
-          "label": "Link 3",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/16226575.m3u8"
-        },
-        {
-          "label": "Link 4",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/ligue1/2026-11-29/lyon-mon"
-        },
-        {
-          "label": "Link 5",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/ligue1/2026-11-29/lyon-mon"
-        },
-        {
-          "label": "Link 6",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/16226575.m3u8"
-        },
-        {
-          "label": "Link 7",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/ligue1/2026-11-29/lyon-mon"
-        }
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
