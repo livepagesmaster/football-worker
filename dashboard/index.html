@@ -133,6 +133,10 @@ const SELECTED_PATH = "data/selected.json";
 const API_BASE = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${SELECTED_PATH}`;
 const TOKEN_KEY = "gh_token_fw";
 
+// Read links.json from the Cloudflare Pages URL (CORS-safe, same as Link Manager).
+const LINKS_READ_URL = "https://football-feed.pages.dev/links.json";
+const LINKS_WRITE_PATH = "data/links.json";
+
 const QUICK_LEAGUES = ["Champions League", "Premier League", "Bundesliga", "LaLiga", "Serie A", "Ligue 1", "Liga Portugal", "Brasileirão", "Saudi Pro League", "MLS"];
 const WOMEN_KEYWORDS = ["women", "wsl", "nwsl", "(w)", " w ", "femminile", "féminine", "femenina"];
 
@@ -328,11 +332,12 @@ function clearAllSelection() { if (!selectedMatches.length) return; if (!confirm
       "Save failed".
 
    SAFETY GUARDS:
+   - links.json is READ from the Cloudflare Pages URL (CORS-safe).
    - If the current links.json can't be read, ABORT the write so
      cricket/other links can never be wiped by an empty base.
-   - Entries written by this selector are tagged `_source: "football"`.
-   - Cleanup deletes ONLY tagged football entries that are no longer
-     selected. Cricket / other / manual entries are never deleted here.
+   - A 404 is treated as "no file yet" → start from {}.
+   - Entries written here are tagged `_source: "football"`.
+   - Cleanup deletes ONLY tagged football entries no longer selected.
    ============================================================ */
 
 async function getFileSha(apiUrl, token) {
@@ -412,19 +417,19 @@ async function syncLinks() {
   const token = getToken();
   if (!token) return { ok: false, err: "no token" };
 
-  const linksPath = "data/links.json";
-  const linksApi = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${linksPath}`;
+  const linksApi = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${LINKS_WRITE_PATH}`;
 
-  // READ-GUARD: if we cannot read the current links.json, abort the write.
-  // Otherwise a transient read failure would replace the file with football-only
-  // entries and silently wipe cricket / other / manual links.
+  // READ-GUARD: fetch current links.json from the Cloudflare Pages URL.
+  // - 404 → treat as "no file yet" → {} (fresh repo can still save).
+  // - network error / non-OK / non-404 → abort to avoid wiping other sports.
   let links = null;
   try {
-    const r = await fetchWithTimeout(`https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/${linksPath}?t=${Date.now()}`, { cache: "no-store" }, 12000);
-    if (r.ok) links = await r.json();
+    const r = await fetchWithTimeout(`${LINKS_READ_URL}?t=${Date.now()}`, { cache: "no-store" }, 12000);
+    if (r.status === 404) links = {};
+    else if (r.ok) links = await r.json();
   } catch {}
 
-  if (!links || typeof links !== "object") {
+  if (links === null || typeof links !== "object") {
     return { ok: false, err: "could not read current links.json — aborted to avoid wiping other sports" };
   }
 
@@ -452,7 +457,6 @@ async function syncLinks() {
     return p.length < 2 ? [norm(name), ""] : [norm(p[0]), norm(p[1])];
   };
 
-  // ---- PPV: requires real team evidence; time is a boost, not a qualifier ----
   const findPpv = (mf) => {
     const t1 = norm(mf.team1), t2 = norm(mf.team2), ko = startTs(mf.start);
     const t1t = t1.split(" ").filter(x => x.length > 2);
@@ -493,7 +497,6 @@ async function syncLinks() {
     return scored.map(x => x.s);
   };
 
-  // ---- ColaTV: tolerant matching on real field names ----
   const findCola = (mf) => {
     const t1 = norm(mf.team1), t2 = norm(mf.team2);
     const ko = startTs(mf.start);
@@ -594,7 +597,7 @@ async function syncLinks() {
     links[matchSlug] = entry;
   });
 
-  // CLEANUP: only stale tagged football entries. Cricket / other / manual untouched.
+  // Cleanup: only stale tagged football entries. Cricket / other / manual untouched.
   Object.keys(links).forEach(slug => {
     if (activeSlugs.has(slug)) return;
     if (links[slug] && links[slug]._source === "football") delete links[slug];
