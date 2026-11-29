@@ -46,7 +46,7 @@
         "code": "NAP"
       },
       "time": "26/11/29 19:45:00",
-      "status": "LIVE",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Serie A",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=sassuolo",
@@ -77,7 +77,7 @@
         "code": "TOT"
       },
       "time": "26/11/29 19:50:00",
-      "status": "LIVE",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=sunderland",
@@ -144,7 +144,7 @@
         "code": "NEW"
       },
       "time": "26/11/29 19:50:00",
-      "status": "LIVE",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=brighton",
@@ -211,7 +211,7 @@
         "code": "A B"
       },
       "time": "26/11/29 19:50:00",
-      "status": "LIVE",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=fulham",
@@ -278,7 +278,7 @@
         "code": "BAR"
       },
       "time": "26/11/29 21:00:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "LaLiga",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=deportivo",
@@ -345,7 +345,7 @@
         "code": "MAN"
       },
       "time": "26/11/29 22:15:00",
-      "status": "Upcoming",
+      "status": "LIVE",
       "endTime": 2.2,
       "type": "Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=arsenal",
