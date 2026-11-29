@@ -154,35 +154,15 @@
       "type": "Série A",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=vitria",
       "links": [
-        {
-          "label": "Smooth",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/eredivisie/2026-11-29/nec-twe"
-        },
-        {
-          "label": "HD",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/eredivisie/2026-11-29/nec-twe_540p"
-        },
         null,
         null,
         null,
-        {
-          "label": "Link 4",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/eredivisie/2026-11-29/nec-twe"
-        },
-        {
-          "label": "Link 5",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/eredivisie/2026-11-29/nec-twe"
-        },
         null,
-        {
-          "label": "Link 7",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/eredivisie/2026-11-29/nec-twe"
-        }
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     }
   ]
