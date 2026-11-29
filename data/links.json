@@ -79,5 +79,11 @@
   },
   "vitria": {
     "common": null
+  },
+  "fc": {
+    "common": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/87547578.m3u8"
+    }
   }
 }
