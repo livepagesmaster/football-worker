@@ -82,51 +82,15 @@
       "type": "Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=sunderland",
       "links": [
-        {
-          "label": "Smooth",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/pl/2026-11-29/sun-tot"
-        },
-        {
-          "label": "HD",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/pl/2026-11-29/sun-tot_540p"
-        },
-        {
-          "label": "Link 1",
-          "type": "hls",
-          "url": "https://live3.hztx2020.com/live/14040182_c117750bd7abdcc5b231fb381285ef31_autoChange.m3u8?auth_key=1795979051-0-0-17bc7fa420fe8333129a0efdd652d226"
-        },
-        {
-          "label": "Link 2",
-          "type": "hls",
-          "url": "https://live3.hztx2020.com/live/14040182_c117750bd7abdcc5b231fb381285ef31_autoChange.m3u8?auth_key=1795979051-0-0-17bc7fa420fe8333129a0efdd652d226"
-        },
-        {
-          "label": "Link 3",
-          "type": "hls",
-          "url": "https://live3.hztx2020.com/live/14040182_c117750bd7abdcc5b231fb381285ef31_autoChange.m3u8?auth_key=1795979051-0-0-17bc7fa420fe8333129a0efdd652d226"
-        },
-        {
-          "label": "Link 4",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/pl/2026-11-29/sun-tot"
-        },
-        {
-          "label": "Link 5",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/pl/2026-11-29/sun-tot"
-        },
-        {
-          "label": "Link 6",
-          "type": "hls",
-          "url": "https://live3.hztx2020.com/live/14040182_c117750bd7abdcc5b231fb381285ef31_autoChange.m3u8?auth_key=1795979051-0-0-17bc7fa420fe8333129a0efdd652d226"
-        },
-        {
-          "label": "Link 7",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/pl/2026-11-29/sun-tot"
-        }
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -149,51 +113,15 @@
       "type": "Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=brighton",
       "links": [
-        {
-          "label": "Smooth",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/pl/2026-11-29/bha-new"
-        },
-        {
-          "label": "HD",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/pl/2026-11-29/bha-new_540p"
-        },
-        {
-          "label": "Link 1",
-          "type": "hls",
-          "url": "https://live1.hztx2020.com/live/14040174_d555116787968f9201334ac4a97a5b2b_autoChange.m3u8?auth_key=1795979051-0-0-643259bb38a2baaa6d42c04c3ec8ba37"
-        },
-        {
-          "label": "Link 2",
-          "type": "hls",
-          "url": "https://live1.hztx2020.com/live/14040174_d555116787968f9201334ac4a97a5b2b_autoChange.m3u8?auth_key=1795979051-0-0-643259bb38a2baaa6d42c04c3ec8ba37"
-        },
-        {
-          "label": "Link 3",
-          "type": "hls",
-          "url": "https://live1.hztx2020.com/live/14040174_d555116787968f9201334ac4a97a5b2b_autoChange.m3u8?auth_key=1795979051-0-0-643259bb38a2baaa6d42c04c3ec8ba37"
-        },
-        {
-          "label": "Link 4",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/pl/2026-11-29/bha-new"
-        },
-        {
-          "label": "Link 5",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/pl/2026-11-29/bha-new"
-        },
-        {
-          "label": "Link 6",
-          "type": "hls",
-          "url": "https://live1.hztx2020.com/live/14040174_d555116787968f9201334ac4a97a5b2b_autoChange.m3u8?auth_key=1795979051-0-0-643259bb38a2baaa6d42c04c3ec8ba37"
-        },
-        {
-          "label": "Link 7",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/pl/2026-11-29/bha-new"
-        }
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -216,51 +144,15 @@
       "type": "Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=fulham",
       "links": [
-        {
-          "label": "Smooth",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/pl/2026-11-29/ful-bou"
-        },
-        {
-          "label": "HD",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/pl/2026-11-29/ful-bou_540p"
-        },
-        {
-          "label": "Link 1",
-          "type": "hls",
-          "url": "https://live2.hztx2020.com/live/14040177_74cf40958e4400c7626628c0e2fceda0_autoChange.m3u8?auth_key=1795979051-0-0-3ad97308ca9a963106f93127045edde5"
-        },
-        {
-          "label": "Link 2",
-          "type": "hls",
-          "url": "https://live2.hztx2020.com/live/14040177_74cf40958e4400c7626628c0e2fceda0_autoChange.m3u8?auth_key=1795979051-0-0-3ad97308ca9a963106f93127045edde5"
-        },
-        {
-          "label": "Link 3",
-          "type": "hls",
-          "url": "https://live2.hztx2020.com/live/14040177_74cf40958e4400c7626628c0e2fceda0_autoChange.m3u8?auth_key=1795979051-0-0-3ad97308ca9a963106f93127045edde5"
-        },
-        {
-          "label": "Link 4",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/pl/2026-11-29/ful-bou"
-        },
-        {
-          "label": "Link 5",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/pl/2026-11-29/ful-bou"
-        },
-        {
-          "label": "Link 6",
-          "type": "hls",
-          "url": "https://live2.hztx2020.com/live/14040177_74cf40958e4400c7626628c0e2fceda0_autoChange.m3u8?auth_key=1795979051-0-0-3ad97308ca9a963106f93127045edde5"
-        },
-        {
-          "label": "Link 7",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/pl/2026-11-29/ful-bou"
-        }
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -283,51 +175,15 @@
       "type": "LaLiga",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=deportivo",
       "links": [
-        {
-          "label": "Smooth",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/laliga/2026-11-29/dep-bar"
-        },
-        {
-          "label": "HD",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/laliga/2026-11-29/dep-bar_540p"
-        },
-        {
-          "label": "Link 1",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/07428422.m3u8"
-        },
-        {
-          "label": "Link 2",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/07428422.m3u8"
-        },
-        {
-          "label": "Link 3",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/07428422.m3u8"
-        },
-        {
-          "label": "Link 4",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/laliga/2026-11-29/dep-bar"
-        },
-        {
-          "label": "Link 5",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/laliga/2026-11-29/dep-bar"
-        },
-        {
-          "label": "Link 6",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/07428422.m3u8"
-        },
-        {
-          "label": "Link 7",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/laliga/2026-11-29/dep-bar"
-        }
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -345,56 +201,20 @@
         "code": "MAN"
       },
       "time": "26/11/29 22:15:00",
-      "status": "LIVE",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=arsenal",
       "links": [
-        {
-          "label": "Smooth",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/pl/2026-11-29/ars-mci"
-        },
-        {
-          "label": "HD",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/pl/2026-11-29/ars-mci_540p"
-        },
-        {
-          "label": "Link 1",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 2",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 3",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 4",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/pl/2026-11-29/ars-mci"
-        },
-        {
-          "label": "Link 5",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/pl/2026-11-29/ars-mci"
-        },
-        {
-          "label": "Link 6",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 7",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/pl/2026-11-29/ars-mci"
-        }
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -412,56 +232,20 @@
         "code": "BAY"
       },
       "time": "26/11/30 00:15:00",
-      "status": "Upcoming",
+      "status": "LIVE",
       "endTime": 2.2,
       "type": "Bundesliga",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=borussia",
       "links": [
-        {
-          "label": "Smooth",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/bundesliga/2026-11-29/dor-b04"
-        },
-        {
-          "label": "HD",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/bundesliga/2026-11-29/dor-b04_540p"
-        },
-        {
-          "label": "Link 1",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/07428422.m3u8"
-        },
-        {
-          "label": "Link 2",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/07428422.m3u8"
-        },
-        {
-          "label": "Link 3",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/07428422.m3u8"
-        },
-        {
-          "label": "Link 4",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/bundesliga/2026-11-29/dor-b04"
-        },
-        {
-          "label": "Link 5",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/bundesliga/2026-11-29/dor-b04"
-        },
-        {
-          "label": "Link 6",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/07428422.m3u8"
-        },
-        {
-          "label": "Link 7",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/bundesliga/2026-11-29/dor-b04"
-        }
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -541,7 +325,7 @@
         "code": "SAN"
       },
       "time": "26/11/30 00:45:00",
-      "status": "Upcoming",
+      "status": "LIVE",
       "endTime": 2.2,
       "type": "Série A",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=vitria",
