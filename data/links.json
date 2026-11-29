@@ -29,5 +29,13 @@
       "type": "iframe",
       "url": "https://taifood-blog.asia/embed/247-fox-cricket"
     }
+  },
+  "newzealandb": {
+    "common": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/247-fox-cricket"
+    },
+    "_source": "cricket",
+    "_start": "2026-12-01T22:00:00.000Z"
   }
 }
