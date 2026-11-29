@@ -164,10 +164,19 @@ async function loadData(){
             fetch(FEEDS.others+"?t="+Date.now()).then(r=>r.json()).catch(()=>null),
             fetch(LINKS_URL+"?t="+Date.now()).catch(()=>null)
         ]);
+
+        // LOAD GUARD: if links.json can't be read, do NOT proceed.
+        // Rendering/saving from an empty base would wipe every existing link.
+        if(!linksRes || !linksRes.ok){
+            document.getElementById("matchesList").innerHTML='<div class="empty">Could not load links.json — reload the page before saving.</div>';
+            return;
+        }
+        currentLinks = await linksRes.json();
+        if(!currentLinks || typeof currentLinks !== "object") currentLinks = {};
+
         activeMatches.football=fb&&fb.matches?fb.matches:[];
         activeMatches.cricket=cr&&cr.matches?cr.matches:[];
         activeMatches.others=ot&&ot.matches?ot.matches:[];
-        currentLinks=(linksRes&&linksRes.ok)?await linksRes.json():{};
         assignUniqueIds(); renderList();
     }catch(e){ console.error(e); document.getElementById("matchesList").innerHTML='<div class="empty">Failed to load matches.</div>'; }
 }
@@ -248,7 +257,7 @@ window.toggleItem=function(safeId){ document.getElementById(`card-${safeId}`).cl
 window.onInputChange=function(input){
     const mid=input.dataset.mid, slot=input.dataset.slot, url=input.value.trim();
     if(!currentLinks[mid]) currentLinks[mid]={};
-    
+
     // If field is cleared -> delete the key
     if(url) currentLinks[mid][slot]={type:detectLinkType(url),url};
     else { if(slot==='common') currentLinks[mid][slot]=null; else delete currentLinks[mid][slot]; }
@@ -278,15 +287,30 @@ document.getElementById("saveBtn").onclick=async()=>{
             const el=document.getElementById(`link${i}-${safeId}`);
             if(!el) continue;
             const url=el.value.trim();
-            // If input cleared -> delete the link key so it disappears from links.json
             if(url) currentLinks[mid][`link${i}`]={type:detectLinkType(url),url};
             else delete currentLinks[mid][`link${i}`];
         }
+        // Preserve tag if this is an existing football entry.
+        if(currentLinks[mid] && (currentLinks[mid]._source === "football" || activeMatches.football.includes(m))) {
+            currentLinks[mid]._source = "football";
+        }
     });
 
-    // Remove keys from links.json whose match ID is not in the current active widgets
-    const validIds=new Set(allMatches.map(m=>getUniqueMatchId(m)));
-    Object.keys(currentLinks).forEach(k=>{ if(!validIds.has(k)) delete currentLinks[k]; });
+    // CLEANUP — only stale FOOTBALL entries. Cricket / other / manual are never deleted.
+    const footballIds = new Set(activeMatches.football.map(m => getUniqueMatchId(m)));
+    const cricketIds  = new Set(activeMatches.cricket.map(m => getUniqueMatchId(m)));
+    const otherIds    = new Set(activeMatches.others.map(m => getUniqueMatchId(m)));
+
+    Object.keys(currentLinks).forEach(k => {
+        const entry = currentLinks[k] || {};
+        // Never touch cricket/other keys.
+        if (cricketIds.has(k) || otherIds.has(k)) return;
+        // Only consider football-tagged entries or active football ids.
+        const isFootball = entry._source === "football" || footballIds.has(k);
+        if (!isFootball) return;
+        // Stale football: no longer selected → remove.
+        if (!footballIds.has(k)) delete currentLinks[k];
+    });
 
     try{
         const token=GITHUB.token;
