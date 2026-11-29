@@ -19,5 +19,33 @@
       "url": "https://live05.wecile.app/live/87547578.m3u8"
     },
     "_source": "football"
+  },
+  "newzealand": {
+    "common": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/247-willow"
+    },
+    "_source": "cricket"
+  },
+  "newzealanda": {
+    "common": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/247-willow"
+    },
+    "_source": "cricket"
+  },
+  "pakistan": {
+    "common": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/247-willow"
+    },
+    "_source": "cricket"
+  },
+  "australia": {
+    "common": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/247-willow"
+    },
+    "_source": "cricket"
   }
 }
