@@ -327,6 +327,12 @@ function clearAllSelection() { if (!selectedMatches.length) return; if (!confirm
    2) syncLinks():  runs AFTER the match save succeeds, fire-and-forget.
       Fetches PPV/Cola feeds, updates data/links.json. Any failure
       here is reported as a soft notice, never "Save failed".
+
+   CLEANUP RULE:
+   Only entries this selector wrote as football (tagged
+   `_source: "football"`) and that are no longer selected are removed.
+   Cricket / other / manual entries are NEVER deleted here, regardless
+   of feed state, ended matches, or fetch failures.
    ============================================================ */
 
 async function getFileSha(apiUrl, token) {
@@ -415,6 +421,7 @@ async function syncLinks() {
     if (r.ok) links = await r.json();
   } catch {}
 
+  // Kept for compatibility / potential future use, but no longer drives deletion.
   let cricketIds = new Set(), otherIds = new Set();
   try {
     const cr = await fetchWithTimeout('https://live-pages-be0.pages.dev/cricket-feed.json?t=' + Date.now(), {}, 10000).then(r => r.json());
@@ -465,7 +472,6 @@ async function syncLinks() {
 
       const partial = [...t1t, ...t2t].filter(x => p1.includes(x) || p2.includes(x)).length;
 
-      // HARD GATE: no exact team and no real token overlap → reject immediately.
       if (exactCount === 0 && partial === 0) return;
 
       let sc = 0;
@@ -552,7 +558,6 @@ async function syncLinks() {
 
     const cola = findCola(mf);
 
-    // Extract a real URL only. Reject placeholder values like "https".
     const asUrl = v => { const m = String(v || "").match(/https?:\/\/[^\s"'<>]+/); return m ? m[0] : null; };
 
     let colaMain = asUrl(cola?.videoUrl) || asUrl(cola?.video_url);
@@ -576,27 +581,31 @@ async function syncLinks() {
     const hasPpv  = !!(ppvMain || ppvSub);
     const hasCola = !!colaMain;
 
+    let entry;
     if (!hasPpv && !hasCola) {
-      links[matchSlug] = { common: null };
-      return;
-    }
-
-    if (hasPpv !== hasCola) {
+      entry = { common: null };
+    } else if (hasPpv !== hasCola) {
       const one = hasPpv
         ? { type: "iframe", url: ppvMain || ppvSub }
         : { type: "hls",    url: colaMain };
-      links[matchSlug] = { common: one };
-      return;
+      entry = { common: one };
+    } else {
+      for (let i = 0; i < 9; i++) if (proposals[i]) slot[`link${i + 1}`] = proposals[i];
+      entry = slot;
     }
 
-    for (let i = 0; i < 9; i++) if (proposals[i]) slot[`link${i + 1}`] = proposals[i];
-    links[matchSlug] = slot;
+    // Tag as football so cleanup only ever removes entries the selector wrote.
+    entry._source = "football";
+    links[matchSlug] = entry;
   });
 
+  // CLEANUP: only remove stale FOOTBALL entries (tagged _source: "football").
+  // Cricket / other / manual entries are never deleted here.
   Object.keys(links).forEach(slug => {
     if (activeSlugs.has(slug)) return;
-    if (cricketIds.has(slug) || otherIds.has(slug)) return;
-    delete links[slug];
+    if (links[slug] && links[slug]._source === "football") {
+      delete links[slug];
+    }
   });
 
   const sha = await getFileSha(linksApi, token);
