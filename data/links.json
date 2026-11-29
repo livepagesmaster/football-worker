@@ -36,7 +36,8 @@
     "link9": {
       "type": "iframe",
       "url": "https://taifood-blog.asia/embed/pl/2026-11-29/eve-liv"
-    }
+    },
+    "_source": "football"
   },
   "deportivo": {
     "common": null,
@@ -75,15 +76,18 @@
     "link9": {
       "type": "iframe",
       "url": "https://taifood-blog.asia/embed/laliga/2026-11-29/dep-bar"
-    }
+    },
+    "_source": "football"
   },
   "vitria": {
-    "common": null
+    "common": null,
+    "_source": "football"
   },
   "fc": {
     "common": {
       "type": "hls",
       "url": "https://live05.wecile.app/live/87547578.m3u8"
-    }
+    },
+    "_source": "football"
   }
 }
