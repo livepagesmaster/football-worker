@@ -8,6 +8,7 @@ on:
     paths:
       - 'data/selected.json'
       - 'data/all-matches.json'
+      - 'data/links.json'
 
 permissions:
   contents: write
