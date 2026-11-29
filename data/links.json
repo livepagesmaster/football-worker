@@ -1,1 +1,25 @@
-{}
+{
+  "everton": {
+    "common": null,
+    "link1": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/eve-liv"
+    },
+    "link2": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/eve-liv_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/90865415.m3u8"
+    }
+  }
+}
