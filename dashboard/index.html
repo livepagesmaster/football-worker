@@ -302,7 +302,7 @@ function removeFromSelection(eid) { selectedIds.delete(String(eid)); selectedMat
 function clearAllSelection() { if (!selectedMatches.length) return; if (!confirm(`Clear all ${selectedMatches.length} selected matches?`)) return; selectedIds.clear(); selectedMatches = []; pendingSave = true; updateCounter(); updateMySelButton(); renderModalBody(); render(); toast("Cleared — click Save to apply"); }
 
 /* ============================================================
-   SAVE — auto-fills links.json from ppv.st + ColaTV (raw URLs only)
+   SAVE — auto-fills links.json AND deletes links for removed matches
    ============================================================ */
 async function saveSelection() {
   const token = getToken();
@@ -379,6 +379,8 @@ async function saveSelection() {
     return bestScore >= 5 ? best : null;
   };
 
+  const activeSlugs = new Set();
+
   selectedMatches.forEach((mf, idx) => {
     const t1Raw = (mf.team1 || "match").trim();
     const baseSlug = t1Raw.split(" ")[0].toLowerCase().replace(/[^a-z0-9]/g, "") || "match";
@@ -386,8 +388,9 @@ async function saveSelection() {
     const sameBaseCount = earlier.filter(x => ((x.team1 || "match").trim().split(" ")[0].toLowerCase().replace(/[^a-z0-9]/g, "") || "match") === baseSlug).length;
     const matchSlug = sameBaseCount > 0 ? `${baseSlug}-${sameBaseCount + 1}` : baseSlug;
 
-    const existing = links[matchSlug] || {};
-    const slot = { ...existing };
+    activeSlugs.add(matchSlug);
+
+    const slot = { common: null }; // Wipes old links for this match
 
     const ppv = findPpv(mf);
     const ppvMain = ppv[0]?.iframe || null;
@@ -395,13 +398,11 @@ async function saveSelection() {
     const ppvExtra = ppv.slice(1);
 
     const cola = findCola(mf);
-    // RAW URLs — no wrapper, no query strip
     const colaMain = cola?.videoUrl || null;
     const colaAnchors = (cola?.anchorAppointmentVoList || [])
       .filter(a => a && a.playStreamAddress2)
       .map(a => a.playStreamAddress2);
 
-    // Build proposals for 9 slots
     const proposals = [
       ppvMain ? { type: "iframe", url: ppvMain } : null,
       (ppvSub || ppvMain) ? { type: "iframe", url: ppvSub || ppvMain } : null,
@@ -414,33 +415,30 @@ async function saveSelection() {
       ppvExtra[2]?.iframe ? { type: "iframe", url: ppvExtra[2].iframe } : null
     ];
 
-    // Count non-null proposals
     const nonNull = proposals.filter(Boolean);
 
     if (nonNull.length === 0) {
-      // nothing found — leave existing untouched
-      links[matchSlug] = slot;
+      links[matchSlug] = { common: null };
       return;
     }
 
     if (nonNull.length === 1) {
-      // exactly one link → put in common, clear link1..link9
       slot.common = nonNull[0];
-      for (let i = 1; i <= 9; i++) slot[`link${i}`] = null;
       links[matchSlug] = slot;
       return;
     }
 
-    // 2+ links → fill link1..link9, common untouched (preserve any manual common)
     for (let i = 0; i < 9; i++) {
-      const key = `link${i + 1}`;
-      const prop = proposals[i];
-      if (!prop) continue;
-      const cur = slot[key];
-      const curUrl = cur ? (typeof cur === "string" ? cur : (cur.url || "")) : "";
-      if (!curUrl) slot[key] = prop;   // only fill empty
+      if (proposals[i]) slot[`link${i + 1}`] = proposals[i];
     }
     links[matchSlug] = slot;
+  });
+
+  // ** CLEANUP ** - Delete any links for matches that are no longer selected
+  Object.keys(links).forEach(slug => {
+    if (!activeSlugs.has(slug)) {
+      delete links[slug];
+    }
   });
 
   btn.textContent = "Saving…";
@@ -457,7 +455,7 @@ async function saveSelection() {
     method: "PUT",
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      message: "Auto-fill links for selected matches",
+      message: "Sync links with selected matches",
       content: linksContent, branch: BRANCH,
       ...(linksSha ? { sha: linksSha } : {})
     })
