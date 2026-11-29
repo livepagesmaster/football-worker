@@ -25,9 +25,31 @@
   .tab.active { background: #2563eb; color: #fff; border-color: #2563eb; }
 
   .match-item { background: #fff; border: 1px solid #e0e0e0; border-radius: 10px; margin-bottom: 12px; overflow: hidden; }
-  .match-header { padding: 16px; background: #f9fafb; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+  .match-header { padding: 16px; background: #f9fafb; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 10px; }
+  .match-header .title-wrap { flex: 1; min-width: 0; }
   .match-header h3 { font-size: 16px; margin: 0; }
   .match-header .meta { font-size: 12px; color: #666; margin-top: 4px; }
+
+  /* === status pill === */
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 20px;
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .3px;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .status-dot {
+    width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0;
+  }
+  .status-red    { background: #fee2e2; color: #b91c1c; }
+  .status-red    .status-dot { background: #dc2626; box-shadow: 0 0 6px rgba(220,38,38,.6); }
+  .status-green  { background: #dcfce7; color: #15803d; }
+  .status-green  .status-dot { background: #16a34a; box-shadow: 0 0 6px rgba(22,163,74,.6); }
+  .status-blue   { background: #dbeafe; color: #1d4ed8; }
+  .status-blue   .status-dot { background: #2563eb; box-shadow: 0 0 6px rgba(37,99,235,.6); }
+  .status-orange { background: #ffedd5; color: #c2410c; }
+  .status-orange .status-dot { background: #ea580c; box-shadow: 0 0 6px rgba(234,88,12,.6); }
+
   .match-body { padding: 16px; display: none; }
   .match-item.open .match-body { display: block; }
   .input-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
@@ -68,8 +90,7 @@
 
 <script>
 /* ============================================================
-   No owner / branch / token / raw-url in source. Only the repo
-   NAME is kept (needed to pick which repo the token grants).
+   No owner / branch / token / raw-url in source.
    ============================================================ */
 const EXPECTED_REPO_NAME = "football-worker";
 const TOKEN_KEY = "gh_token_fw";
@@ -87,6 +108,7 @@ let currentLinks = {};
 let currentTab = 'football';
 let matchIdMap = new Map();
 let GITHUB = null; // { owner, repo, branch, token }
+let isSaving = false;
 
 function getToken() { return localStorage.getItem(TOKEN_KEY); }
 function getEnv() {
@@ -143,13 +165,11 @@ async function ghFetch(url, token) {
 }
 
 async function discoverRepo(token) {
-    // GET /user -> username
     const uRes = await ghFetch("https://api.github.com/user", token);
     if (!uRes.ok) return null;
     const user = await uRes.json();
     const owner = user.login;
 
-    // find repo by name among owner's repos
     const rRes = await ghFetch(`https://api.github.com/user/repos?per_page=100&type=owner`, token);
     if (!rRes.ok) return null;
     const repos = await rRes.json();
@@ -228,6 +248,74 @@ function switchTab(tab) {
     renderList();
 }
 
+/* ---------------- Status classification (football only) ---------------- */
+
+function classifyLinks(matchId) {
+    const saved = currentLinks[matchId] || {};
+
+    // gather all non-empty link entries (excluding common)
+    const entries = [];
+    for (let i = 1; i <= 9; i++) {
+        const v = saved[`link${i}`];
+        if (!v) continue;
+        const url = typeof v === 'string' ? v : (v.url || '');
+        if (!url) continue;
+        entries.push({ url, type: v.type || detectLinkType(url) });
+    }
+
+    // common also counts as a filled slot
+    const commonV = saved.common;
+    const commonUrl = commonV ? (typeof commonV === 'string' ? commonV : (commonV.url || '')) : '';
+    if (commonUrl) entries.push({ url: commonUrl, type: commonV.type || detectLinkType(commonUrl) });
+
+    if (entries.length === 0) return 'red';
+
+    // classify each entry
+    let hasCola = false, hasPpv = false;
+    for (const e of entries) {
+        if (isColaLike(e.url, e.type)) hasCola = true;
+        if (isPpvLike(e.url, e.type)) hasPpv = true;
+    }
+
+    if (hasCola && hasPpv) return 'green';
+    if (hasPpv) return 'blue';
+    if (hasCola) return 'orange';
+    return 'red'; // filled but unrecognised — treat as empty-ish
+}
+
+function isColaLike(url, type) {
+    const u = String(url || '').toLowerCase();
+    // ColaTV links go through hlsplayers player wrapper or are redirect/hls
+    if (u.includes('hlsplayers.pages.dev')) return true;
+    if (u.includes('colatv')) return true;
+    // any non-iframe redirect/hls that isn't from ppv.st embed domain → consider cola-side
+    if (type === 'redirect' || type === 'hls') {
+        if (!u.includes('taifood-blog.asia') && !u.includes('ppvservices')) return true;
+    }
+    return false;
+}
+
+function isPpvLike(url, type) {
+    const u = String(url || '').toLowerCase();
+    // ppv.st streams come as iframes on these embed hosts
+    if (u.includes('taifood-blog.asia')) return true;
+    if (u.includes('ppvservices') || u.includes('ppv.st')) return true;
+    if (u.includes('embed')) return true;
+    if (type === 'iframe') return true;
+    return false;
+}
+
+function statusPillHtml(kind) {
+    const map = {
+        red:    { cls: 'status-red',    label: 'Empty' },
+        green:  { cls: 'status-green',  label: 'Cola + PPV' },
+        blue:   { cls: 'status-blue',   label: 'PPV only' },
+        orange: { cls: 'status-orange', label: 'Cola only' },
+    };
+    const m = map[kind] || map.red;
+    return `<span class="status-pill ${m.cls}"><span class="status-dot"></span>${m.label}</span>`;
+}
+
 /* ---------------- Rendering ---------------- */
 
 function renderList() {
@@ -239,10 +327,15 @@ function renderList() {
         return;
     }
 
+    const isFootball = currentTab === 'football';
+
     container.innerHTML = matches.map(m => {
         const matchId = getUniqueMatchId(m);
         const safeId = matchId.replace(/[^a-zA-Z0-9]/g, '');
         const saved = currentLinks[matchId] || {};
+
+        const statusKind = isFootball ? classifyLinks(matchId) : null;
+        const statusHtml = isFootball ? statusPillHtml(statusKind) : '';
 
         let rowsHtml = '';
         for(let i=1; i<=9; i++) {
@@ -252,7 +345,9 @@ function renderList() {
             rowsHtml += `
                 <div class="input-group">
                     <label>Link ${i}</label>
-                    <input type="text" id="link${i}-${safeId}" value="${lUrl}" placeholder="Paste link here (m3u8, iframe, or redirect)">
+                    <input type="text" id="link${i}-${safeId}" data-mid="${matchId}" data-slot="link${i}"
+                           value="${lUrl}" placeholder="Paste link here (m3u8, iframe, or redirect)"
+                           oninput="onInputChange(this)">
                 </div>
             `;
         }
@@ -260,19 +355,22 @@ function renderList() {
         const commonUrl = saved.common?.url || (typeof saved.common === 'string' ? saved.common : '');
 
         return `
-            <div class="match-item" id="card-${safeId}">
+            <div class="match-item" id="card-${safeId}" data-mid="${matchId}">
                 <div class="match-header" onclick="toggleItem('${safeId}')">
-                    <div>
+                    <div class="title-wrap">
                         <h3>${m.team1.name} vs ${m.team2.name}</h3>
                         <div class="meta">${m.type || m.league} · ${m.time} (ID: ${matchId})</div>
                     </div>
+                    ${statusHtml}
                     <span>▼</span>
                 </div>
                 <div class="match-body">
                     <div class="common-box">
                         <div class="input-group">
                             <label>Common Link (Overrides all 9 links below)</label>
-                            <input type="text" id="common-${safeId}" value="${commonUrl}" placeholder="Paste common link here...">
+                            <input type="text" id="common-${safeId}" data-mid="${matchId}" data-slot="common"
+                                   value="${commonUrl}" placeholder="Paste common link here..."
+                                   oninput="onInputChange(this)">
                         </div>
                     </div>
                     <div class="input-grid">
@@ -288,6 +386,37 @@ window.toggleItem = function(safeId) {
     document.getElementById(`card-${safeId}`).classList.toggle('open');
 }
 
+/* live update status + in-memory links on every keystroke */
+window.onInputChange = function(input) {
+    const mid = input.dataset.mid;
+    const slot = input.dataset.slot;
+    const url = input.value.trim();
+
+    if (!currentLinks[mid]) currentLinks[mid] = {};
+    if (url) {
+        currentLinks[mid][slot] = { type: detectLinkType(url), url };
+    } else {
+        if (slot === 'common') currentLinks[mid][slot] = null;
+        else delete currentLinks[mid][slot];
+    }
+
+    if (currentTab !== 'football') return;
+
+    const safeId = mid.replace(/[^a-zA-Z0-9]/g, '');
+    const card = document.getElementById(`card-${safeId}`);
+    if (!card) return;
+
+    const kind = classifyLinks(mid);
+    const pillHost = card.querySelector('.status-pill');
+    if (pillHost) {
+        const newHtml = statusPillHtml(kind);
+        // replace pill
+        const tmp = document.createElement('div');
+        tmp.innerHTML = newHtml;
+        pillHost.replaceWith(tmp.firstChild);
+    }
+};
+
 /* ---------------- Save ---------------- */
 
 function detectLinkType(url) {
@@ -298,34 +427,39 @@ function detectLinkType(url) {
     return 'redirect';
 }
 
-document.getElementById("saveBtn").onclick = () => {
-    if (!GITHUB) return;
+document.getElementById("saveBtn").onclick = async () => {
+    if (!GITHUB || isSaving) return;
+    isSaving = true;
     const btn = document.getElementById("saveBtn");
-    const oldText = btn.textContent;
     btn.textContent = "Saving...";
     btn.disabled = true;
 
+    // Safety sync: also pull any DOM inputs (in case inline change missed)
     Object.values(activeMatches).flat().forEach(m => {
         const matchId = getUniqueMatchId(m);
         const safeId = matchId.replace(/[^a-zA-Z0-9]/g, '');
-
-        if(document.getElementById(`common-${safeId}`)) {
-            const commonUrl = document.getElementById(`common-${safeId}`).value.trim();
-            const linkData = {
-                common: commonUrl ? { type: detectLinkType(commonUrl), url: commonUrl } : null
-            };
-            for(let i=1; i<=9; i++) {
-                const inputEl = document.getElementById(`link${i}-${safeId}`);
-                if (inputEl) {
-                    const url = inputEl.value.trim();
-                    linkData[`link${i}`] = url ? { type: detectLinkType(url), url } : null;
-                }
-            }
-            currentLinks[matchId] = linkData;
+        const commonEl = document.getElementById(`common-${safeId}`);
+        if (!commonEl) return;
+        if (!currentLinks[matchId]) currentLinks[matchId] = {};
+        const commonUrl = commonEl.value.trim();
+        currentLinks[matchId].common = commonUrl ? { type: detectLinkType(commonUrl), url: commonUrl } : null;
+        for (let i = 1; i <= 9; i++) {
+            const el = document.getElementById(`link${i}-${safeId}`);
+            if (!el) continue;
+            const url = el.value.trim();
+            if (url) currentLinks[matchId][`link${i}`] = { type: detectLinkType(url), url };
+            else delete currentLinks[matchId][`link${i}`];
         }
     });
 
-    pushToGitHub(currentLinks);
+    try {
+        await pushToGitHub(currentLinks);
+    } finally {
+        // Always re-enable, always restore label — no refresh needed
+        isSaving = false;
+        btn.disabled = false;
+        btn.textContent = "Save to Cloudflare";
+    }
 };
 
 async function pushToGitHub(dataObj) {
@@ -333,7 +467,6 @@ async function pushToGitHub(dataObj) {
     const content = btoa(unescape(encodeURIComponent(JSON.stringify(dataObj, null, 2))));
     const filePath = "data/links.json";
     const btn = document.getElementById("saveBtn");
-    const oldText = "Save to Cloudflare";
 
     try {
         const getRes = await fetch(`${apiBase()}${filePath}?ref=${GITHUB.branch}`, { headers: { Authorization: `Bearer ${token}` } });
@@ -348,23 +481,23 @@ async function pushToGitHub(dataObj) {
 
         if(putRes.ok) {
             btn.textContent = "Saved!";
-            setTimeout(() => { btn.textContent = oldText; btn.disabled = false; }, 2000);
+            // small delay so the user sees confirmation, then back to normal
+            setTimeout(() => {
+                btn.textContent = "Save to Cloudflare";
+                btn.disabled = false;
+            }, 1200);
         } else {
             alert("Failed to save links.");
-            btn.textContent = oldText;
-            btn.disabled = false;
         }
     } catch(e) {
+        console.error(e);
         alert("Network error.");
-        btn.textContent = oldText;
-        btn.disabled = false;
     }
 }
 
 /* ---------------- Boot ---------------- */
 
 (async function boot() {
-    // Prefer saved env; else fall back to raw token (old key), auto-discovering owner/repo
     const savedEnv = getEnv();
     const savedToken = getToken();
 
