@@ -98,8 +98,6 @@ const FEEDS = {
 };
 const LINKS_URL = 'https://football-feed.pages.dev/links.json';
 
-const RETAIN_MS = 24 * 60 * 60 * 1000; // keep finished cricket/other entries for 24h after start
-
 let activeMatches = { football: [], cricket: [], others: [] };
 let feedOk = { football: false, cricket: false, others: false };
 let currentLinks = {};
@@ -114,26 +112,6 @@ function setEnv(o) { localStorage.setItem(ENV_KEY, JSON.stringify(o)); }
 function clearEnv() { localStorage.removeItem(ENV_KEY); clearToken(); }
 function clearToken() { localStorage.removeItem(TOKEN_KEY); }
 function apiBase() { return `https://api.github.com/repos/${GITHUB.owner}/${GITHUB.repo}/contents/`; }
-
-/* Convert a feed time string into a UTC ISO string.
-   Feed time format: "YY/MM/DD HH:MM:SS" in Nepal local (UTC+5:45).
-   Falls back to Date.parse for ISO strings. */
-function parseFeedTime(t) {
-    if (!t) return null;
-    const m = String(t).trim().match(/^(\d{2})\/(\d{2})\/(\d{2})\s+(\d{2}):(\d{2})(?::(\d{2}))?$/);
-    if (!m) {
-        const iso = Date.parse(t);
-        return isFinite(iso) ? new Date(iso).toISOString() : null;
-    }
-    const year = 2000 + parseInt(m[1], 10);
-    const month = parseInt(m[2], 10) - 1;
-    const day = parseInt(m[3], 10);
-    const hh = parseInt(m[4], 10);
-    const mm = parseInt(m[5], 10);
-    const ss = parseInt(m[6] || '0', 10);
-    const utcMs = Date.UTC(year, month, day, hh, mm, ss) - (5 * 60 + 45) * 60 * 1000;
-    return new Date(utcMs).toISOString();
-}
 
 function hashStr(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return (h>>>0).toString(36).slice(0,5);}
 function getBaseMatchId(m){ if(m.id) return String(m.id); const fw=(m.team1?.name||'match').split(' ')[0].toLowerCase().replace(/[^a-z0-9]/g,''); return fw||'match'; }
@@ -185,6 +163,7 @@ async function loadData(){
             fetch(LINKS_URL+"?t="+Date.now()).catch(()=>null)
         ]);
 
+        // LOAD GUARD: if links.json can't be read, do NOT proceed.
         if(!linksRes || !linksRes.ok){
             document.getElementById("matchesList").innerHTML='<div class="empty">Could not load links.json — reload the page before saving.</div>';
             return;
@@ -192,6 +171,7 @@ async function loadData(){
         currentLinks = await linksRes.json();
         if(!currentLinks || typeof currentLinks !== "object") currentLinks = {};
 
+        // Track which feeds loaded successfully this run. Prune uses this.
         feedOk.football = !!(fb && Array.isArray(fb.matches));
         feedOk.cricket  = !!(cr && Array.isArray(cr.matches));
         feedOk.others   = !!(ot && Array.isArray(ot.matches));
@@ -297,6 +277,7 @@ document.getElementById("saveBtn").onclick=async()=>{
     const btn=document.getElementById("saveBtn");
     btn.textContent="Saving..."; btn.disabled=true;
 
+    // Write field values from all three tabs into currentLinks, tagging source.
     const allMatches=[...activeMatches.football,...activeMatches.cricket,...activeMatches.others];
     allMatches.forEach(m=>{
         const mid=getUniqueMatchId(m); const safeId=mid.replace(/[^a-zA-Z0-9]/g,'');
@@ -308,15 +289,7 @@ document.getElementById("saveBtn").onclick=async()=>{
         else if (activeMatches.cricket.includes(m)) source = 'cricket';
         else if (activeMatches.others.includes(m)) source = 'others';
 
-        // Use parseFeedTime so "26/11/29 19:00:00" (Nepal) becomes a valid UTC ISO.
-        const startIso = parseFeedTime(m.start || m.match_time_iso || m.time || null);
-
-        if (source === 'cricket' || source === 'others') {
-            currentLinks[mid]._source = source;
-            if (startIso) currentLinks[mid]._start = startIso;
-        } else if (source === 'football') {
-            currentLinks[mid]._source = 'football';
-        }
+        if (source) currentLinks[mid]._source = source;
 
         const c=document.getElementById(`common-${safeId}`).value.trim();
         currentLinks[mid].common=c?{type:detectLinkType(c),url:c}:null;
@@ -329,40 +302,45 @@ document.getElementById("saveBtn").onclick=async()=>{
         }
     });
 
-    // CLEANUP
+    // CLEANUP — your rule: in feed → keep; not in feed → delete.
+    // Per source, only when that feed loaded successfully this run.
+    // Untagged orphans: delete only if in NO feed AND all three feeds loaded OK.
     const footballIds = new Set(activeMatches.football.map(m => getUniqueMatchId(m)));
     const cricketIds  = new Set(activeMatches.cricket.map(m => getUniqueMatchId(m)));
     const otherIds    = new Set(activeMatches.others.map(m => getUniqueMatchId(m)));
-    const now = Date.now();
+    const allFeedsOk  = feedOk.football && feedOk.cricket && feedOk.others;
 
     Object.keys(currentLinks).forEach(k => {
         const entry = currentLinks[k] || {};
+        const inFootball = footballIds.has(k);
+        const inCricket  = cricketIds.has(k);
+        const inOthers   = otherIds.has(k);
 
         // 1. Football: delete stale tagged entries no longer selected.
-        if (entry._source === 'football' || footballIds.has(k)) {
-            if (!footballIds.has(k)) delete currentLinks[k];
+        if (entry._source === 'football' || inFootball) {
+            if (!inFootball) delete currentLinks[k];
             return;
         }
 
-        // 2. Cricket: delete only if feed loaded, id missing, and start is >24h past.
-        if (entry._source === 'cricket' || cricketIds.has(k)) {
-            if (cricketIds.has(k)) return;
-            if (!feedOk.cricket) return;
-            const s = Date.parse(entry._start || '');
-            if (isFinite(s) && (now - s > RETAIN_MS)) delete currentLinks[k];
+        // 2. Cricket: keep if in feed; delete if not (only when feed loaded OK).
+        if (entry._source === 'cricket') {
+            if (!inCricket && feedOk.cricket) delete currentLinks[k];
             return;
         }
 
         // 3. Others: same rule.
-        if (entry._source === 'others' || otherIds.has(k)) {
-            if (otherIds.has(k)) return;
-            if (!feedOk.others) return;
-            const s = Date.parse(entry._start || '');
-            if (isFinite(s) && (now - s > RETAIN_MS)) delete currentLinks[k];
+        if (entry._source === 'others') {
+            if (!inOthers && feedOk.others) delete currentLinks[k];
             return;
         }
 
-        // 4. Anything else → leave alone.
+        // 4. Untagged orphan: delete only if in NO feed and all feeds loaded OK.
+        if (!inFootball && !inCricket && !inOthers && allFeedsOk) {
+            delete currentLinks[k];
+            return;
+        }
+
+        // 5. Anything else → leave alone.
     });
 
     try{
