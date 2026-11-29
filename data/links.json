@@ -302,7 +302,10 @@
     "_source": "football"
   },
   "vitria": {
-    "common": null,
+    "common": {
+      "type": "redirect",
+      "url": "https://sporrtsonline.top/channels/bra/br3.php"
+    },
     "_source": "football"
   },
   "como": {
