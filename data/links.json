@@ -1,1 +1,14 @@
-{}
+{
+  "newzealand": {
+    "common": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/247-willow"
+    }
+  },
+  "pakistan": {
+    "common": null
+  },
+  "australia": {
+    "common": null
+  }
+}
