@@ -163,7 +163,6 @@ async function loadData(){
             fetch(LINKS_URL+"?t="+Date.now()).catch(()=>null)
         ]);
 
-        // LOAD GUARD: if links.json can't be read, do NOT proceed.
         if(!linksRes || !linksRes.ok){
             document.getElementById("matchesList").innerHTML='<div class="empty">Could not load links.json — reload the page before saving.</div>';
             return;
@@ -171,7 +170,6 @@ async function loadData(){
         currentLinks = await linksRes.json();
         if(!currentLinks || typeof currentLinks !== "object") currentLinks = {};
 
-        // Track which feeds loaded successfully this run. Prune uses this.
         feedOk.football = !!(fb && Array.isArray(fb.matches));
         feedOk.cricket  = !!(cr && Array.isArray(cr.matches));
         feedOk.others   = !!(ot && Array.isArray(ot.matches));
@@ -277,7 +275,6 @@ document.getElementById("saveBtn").onclick=async()=>{
     const btn=document.getElementById("saveBtn");
     btn.textContent="Saving..."; btn.disabled=true;
 
-    // Write field values from all three tabs into currentLinks, tagging source.
     const allMatches=[...activeMatches.football,...activeMatches.cricket,...activeMatches.others];
     allMatches.forEach(m=>{
         const mid=getUniqueMatchId(m); const safeId=mid.replace(/[^a-zA-Z0-9]/g,'');
@@ -302,45 +299,14 @@ document.getElementById("saveBtn").onclick=async()=>{
         }
     });
 
-    // CLEANUP — your rule: in feed → keep; not in feed → delete.
-    // Per source, only when that feed loaded successfully this run.
-    // Untagged orphans: delete only if in NO feed AND all three feeds loaded OK.
+    // CLEANUP — FOOTBALL ONLY.
+    // Cricket / other / untagged / manual entries are NEVER deleted here.
     const footballIds = new Set(activeMatches.football.map(m => getUniqueMatchId(m)));
-    const cricketIds  = new Set(activeMatches.cricket.map(m => getUniqueMatchId(m)));
-    const otherIds    = new Set(activeMatches.others.map(m => getUniqueMatchId(m)));
-    const allFeedsOk  = feedOk.football && feedOk.cricket && feedOk.others;
-
     Object.keys(currentLinks).forEach(k => {
         const entry = currentLinks[k] || {};
-        const inFootball = footballIds.has(k);
-        const inCricket  = cricketIds.has(k);
-        const inOthers   = otherIds.has(k);
-
-        // 1. Football: delete stale tagged entries no longer selected.
-        if (entry._source === 'football' || inFootball) {
-            if (!inFootball) delete currentLinks[k];
-            return;
-        }
-
-        // 2. Cricket: keep if in feed; delete if not (only when feed loaded OK).
-        if (entry._source === 'cricket') {
-            if (!inCricket && feedOk.cricket) delete currentLinks[k];
-            return;
-        }
-
-        // 3. Others: same rule.
-        if (entry._source === 'others') {
-            if (!inOthers && feedOk.others) delete currentLinks[k];
-            return;
-        }
-
-        // 4. Untagged orphan: delete only if in NO feed and all feeds loaded OK.
-        if (!inFootball && !inCricket && !inOthers && allFeedsOk) {
+        if (entry._source === 'football' && !footballIds.has(k)) {
             delete currentLinks[k];
-            return;
         }
-
-        // 5. Anything else → leave alone.
     });
 
     try{
