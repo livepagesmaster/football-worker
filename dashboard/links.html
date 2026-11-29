@@ -30,18 +30,39 @@
   .match-header h3 { font-size: 16px; margin: 0; }
   .match-header .meta { font-size: 12px; color: #666; margin-top: 4px; }
 
-  .status-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-  .dot-red    { background: #dc2626; }
-  .dot-green  { background: #16a34a; }
-  .dot-blue   { background: #2563eb; }
-  .dot-orange { background: #ea580c; }
+  /* === status pill (same as before) === */
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 20px;
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .3px;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .status-dot {
+    width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0;
+  }
+  .status-red    { background: #fee2e2; color: #b91c1c; }
+  .status-red    .status-dot { background: #dc2626; }
+  .status-green  { background: #dcfce7; color: #15803d; }
+  .status-green  .status-dot { background: #16a34a; }
+  .status-blue   { background: #dbeafe; color: #1d4ed8; }
+  .status-blue   .status-dot { background: #2563eb; }
+  .status-orange { background: #ffedd5; color: #c2410c; }
+  .status-orange .status-dot { background: #ea580c; }
 
   .match-body { padding: 16px; display: none; }
   .match-item.open .match-body { display: block; }
   .input-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
   .input-group label { display: block; font-size: 12px; font-weight: 700; color: #555; margin-bottom: 6px; }
-  .input-group input { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; outline: none; font-family: inherit; }
+  .input-group input { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; outline: none; font-family: inherit; transition: border-color .15s; }
   .input-group input:focus { border-color: #2563eb; }
+
+  /* coloured border-left based on what's inside */
+  .input-group.ppv input   { border-left: 4px solid #16a34a; }   /* green - ppv.st */
+  .input-group.cola input  { border-left: 4px solid #2563eb; }   /* blue  - ColaTV */
+  .input-group.other input { border-left: 4px solid #7c3aed; }   /* purple - unrecognised */
+  .input-group.empty input { border-left: 4px solid #e5e7eb; }   /* light grey - empty */
+
   .common-box { margin-bottom: 20px; background: #eff6ff; padding: 12px; border-radius: 8px; border: 1px solid #bfdbfe; }
   .common-box label { color: #1d4ed8; }
 
@@ -163,10 +184,11 @@ function switchTab(tab){
     renderList();
 }
 
-/* Classification */
+/* ==== classification ==== */
 function detectLinkType(url){ if(!url) return 'redirect'; const u=url.toLowerCase(); if(u.includes('.m3u8')) return 'hls'; if(u.includes('<iframe')||u.includes('embed')||u.includes('player')||u.includes('streamtape')) return 'iframe'; return 'redirect'; }
 function isPpv(url,type){ const u=String(url||'').toLowerCase(); if(u.includes('taifood-blog.asia')) return true; if(u.includes('ppvservices')||u.includes('ppv.st')) return true; if(type==='iframe') return true; return false; }
 function isCola(url,type){ const u=String(url||'').toLowerCase(); if(u.includes('colatv')) return true; if((type==='redirect'||type==='hls')&&!isPpv(u,type)) return true; return false; }
+function classifyLink(url,type){ if(!url) return 'empty'; if(isPpv(url,type)) return 'ppv'; if(isCola(url,type)) return 'cola'; return 'other'; }
 function classifyLinks(mid){
     const saved=currentLinks[mid]||{};
     const items=[];
@@ -177,9 +199,9 @@ function classifyLinks(mid){
     items.forEach(e=>{ if(isCola(e.url,e.type)) hc=true; if(isPpv(e.url,e.type)) hp=true; });
     if(hc&&hp) return 'green'; if(hp) return 'blue'; if(hc) return 'orange'; return 'red';
 }
-function statusDot(kind){
-    const map={red:'dot-red',green:'dot-green',blue:'dot-blue',orange:'dot-orange'};
-    return `<span class="status-dot ${map[kind]||'dot-red'}"></span>`;
+function statusPill(kind){
+    const m={red:{c:'status-red',l:'Empty'},green:{c:'status-green',l:'Cola + PPV'},blue:{c:'status-blue',l:'PPV only'},orange:{c:'status-orange',l:'Cola only'}}[kind]||{c:'status-red',l:'Empty'};
+    return `<span class="status-pill ${m.c}"><span class="status-dot"></span>${m.l}</span>`;
 }
 
 function renderList(){
@@ -192,13 +214,15 @@ function renderList(){
     container.innerHTML=matches.map(m=>{
         const matchId=getUniqueMatchId(m); const safeId=matchId.replace(/[^a-zA-Z0-9]/g,'');
         const saved=currentLinks[matchId]||{};
-        const dotHtml = isFootball ? statusDot(classifyLinks(matchId)) : '';
+        const pillHtml = isFootball ? statusPill(classifyLinks(matchId)) : '';
 
         let rows='';
         for(let i=1;i<=slotCount;i++){
             const lo=saved[`link${i}`]||{url:''};
             const lUrl=typeof lo==='string'?lo:(lo.url||'');
-            rows+=`<div class="input-group">
+            const lType=lo.type||detectLinkType(lUrl);
+            const cls=classifyLink(lUrl,lType);   // empty | ppv | cola | other
+            rows+=`<div class="input-group ${cls}" id="grp${i}-${safeId}">
                 <label>Link ${i}</label>
                 <input type="text" id="link${i}-${safeId}" data-mid="${matchId}" data-slot="link${i}"
                        value="${lUrl}" placeholder="Paste link here"
@@ -206,6 +230,8 @@ function renderList(){
             </div>`;
         }
         const commonUrl=saved.common?.url||(typeof saved.common==='string'?saved.common:'');
+        const commonType=saved.common?.type||detectLinkType(commonUrl);
+        const commonCls=commonUrl?classifyLink(commonUrl,commonType):'empty';
 
         return `<div class="match-item" id="card-${safeId}" data-mid="${matchId}">
             <div class="match-header" onclick="toggleItem('${safeId}')">
@@ -213,12 +239,12 @@ function renderList(){
                     <h3>${m.team1.name} vs ${m.team2.name}</h3>
                     <div class="meta">${m.type||m.league} · ${m.time} (ID: ${matchId})</div>
                 </div>
-                ${dotHtml}
+                ${pillHtml}
                 <span>▼</span>
             </div>
             <div class="match-body">
                 <div class="common-box">
-                    <div class="input-group">
+                    <div class="input-group ${commonCls}" id="grpcommon-${safeId}">
                         <label>Common Link (Overrides all ${slotCount} links below)</label>
                         <input type="text" id="common-${safeId}" data-mid="${matchId}" data-slot="common"
                                value="${commonUrl}" placeholder="Paste common link here..."
@@ -236,16 +262,24 @@ window.onInputChange=function(input){
     if(!currentLinks[mid]) currentLinks[mid]={};
     if(url) currentLinks[mid][slot]={type:detectLinkType(url),url};
     else { if(slot==='common') currentLinks[mid][slot]=null; else delete currentLinks[mid][slot]; }
-    if(currentTab!=='football') return;
+
+    // update border colour on the input group
     const safeId=mid.replace(/[^a-zA-Z0-9]/g,'');
+    const grp=document.getElementById(`grp${slot.replace('link','')}-${safeId}`) || document.getElementById(`grp${slot}-${safeId}`);
+    if(grp){
+        const type=detectLinkType(url);
+        const cls=classifyLink(url,type);
+        grp.className=`input-group ${cls}`;
+    }
+
+    if(currentTab!=='football') return;
     const card=document.getElementById(`card-${safeId}`);
     if(!card) return;
-    const dot=card.querySelector('.status-dot');
-    if(dot){
-        const kind=classifyLinks(mid);
+    const pill=card.querySelector('.status-pill');
+    if(pill){
         const tmp=document.createElement('div');
-        tmp.innerHTML=statusDot(kind);
-        dot.replaceWith(tmp.firstChild);
+        tmp.innerHTML=statusPill(classifyLinks(mid));
+        pill.replaceWith(tmp.firstChild);
     }
 };
 
@@ -255,7 +289,6 @@ document.getElementById("saveBtn").onclick=async()=>{
     const btn=document.getElementById("saveBtn");
     btn.textContent="Saving..."; btn.disabled=true;
 
-    // Sync from DOM — only for slots currently rendered (7 for cricket/others, 9 for football)
     const allMatches=[...activeMatches.football,...activeMatches.cricket,...activeMatches.others];
     allMatches.forEach(m=>{
         const mid=getUniqueMatchId(m); const safeId=mid.replace(/[^a-zA-Z0-9]/g,'');
@@ -265,14 +298,14 @@ document.getElementById("saveBtn").onclick=async()=>{
         currentLinks[mid].common=c?{type:detectLinkType(c),url:c}:null;
         for(let i=1;i<=9;i++){
             const el=document.getElementById(`link${i}-${safeId}`);
-            if(!el) continue;   // <- only reads what exists in DOM
+            if(!el) continue;   // 7-slot tabs → 8/9 never touched
             const url=el.value.trim();
             if(url) currentLinks[mid][`link${i}`]={type:detectLinkType(url),url};
             else delete currentLinks[mid][`link${i}`];
         }
     });
 
-    // Remove keys from currentLinks whose match id is NOT in today's feed
+    // remove stale keys
     const validIds=new Set(allMatches.map(m=>getUniqueMatchId(m)));
     Object.keys(currentLinks).forEach(k=>{ if(!validIds.has(k)) delete currentLinks[k]; });
 
