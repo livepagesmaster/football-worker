@@ -30,11 +30,16 @@
     }
   },
   "newzealand-1w6zo": {
-    "common": {
+    "common": null,
+    "_source": "cricket",
+    "_start": "2026-11-30T22:00:00.000Z",
+    "link1": {
       "type": "iframe",
       "url": "https://taifood-blog.asia/embed/247-fox-cricket"
     },
-    "_source": "cricket",
-    "_start": "2026-11-30T22:00:00.000Z"
+    "link2": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/247-fox-cricket"
+    }
   }
 }
