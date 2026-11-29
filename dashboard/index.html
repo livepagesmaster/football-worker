@@ -12,6 +12,7 @@
   #lock h1 { font-size: 20px; margin-bottom: 6px; font-weight: 700; }
   #lock input { width: 100%; padding: 12px 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; font-family: inherit; outline: none; margin-bottom: 12px;}
   #lock button { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
+  #lock .err { color: #b91c1c; font-size: 12px; margin-top: 10px; display: none; }
   #app { display: none; padding: 20px; max-width: 900px; margin: 0 auto; }
   .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
   .topbar h1 { font-size: 22px; font-weight: 800; }
@@ -78,11 +79,12 @@
 
 <div id="lock">
   <div class="box">
-    <div class="lock-icon">🔒</div>
+    <div class="lock-icon" style="font-size:32px; margin-bottom:10px;">🔒</div>
     <h1>Match Selector</h1>
     <p style="margin-bottom:20px; font-size:14px; color:#666;">Enter token to unlock</p>
     <input type="password" id="tokenInput" placeholder="ghp_...">
     <button id="unlockBtn">Unlock</button>
+    <div class="err" id="lockErr"></div>
   </div>
 </div>
 
@@ -155,10 +157,12 @@ async function verifyToken(token) { try { const r = await fetch(`https://api.git
 
 async function unlock() {
   const input = document.getElementById("tokenInput"), btn = document.getElementById("unlockBtn");
-  const token = input.value.trim(); if (!token) return alert("Enter token");
+  const errEl = document.getElementById("lockErr");
+  errEl.style.display = "none";
+  const token = input.value.trim(); if (!token) { errEl.textContent = "Token is required."; errEl.style.display = "block"; return; }
   btn.disabled = true; btn.textContent = "Checking…";
   const ok = await verifyToken(token); btn.disabled = false; btn.textContent = "Unlock";
-  if (!ok) return alert("Invalid token");
+  if (!ok) { errEl.textContent = "Invalid token."; errEl.style.display = "block"; return; }
   setToken(token); showDashboard();
 }
 
@@ -180,17 +184,17 @@ function render() {
   const q = document.getElementById("search").value.trim().toLowerCase(), onlySelected = document.getElementById("onlySelected").checked;
   const content = document.getElementById("content"), countEl = document.getElementById("resultCount");
   const searching = q.length > 0; let list = allMatches;
-  
+
   if (searching) list = list.filter(m => ((m.team1 || "") + " " + (m.team2 || "") + " " + (m.league || "")).toLowerCase().includes(q));
   if (!searching || !/women|wsl|nwsl|femminile|féminine|femenina/i.test(q)) list = list.filter(m => !isWomenLeague(m.league || ""));
   if (onlySelected) list = list.filter(m => selectedIds.has(String(m.event_id)));
-  
+
   if (!searching && !onlySelected) { content.innerHTML = `<div class="empty">Start typing above, or tap a league chip to browse.</div>`; countEl.textContent = ""; updateCounter(); return; }
   if (!list.length) { content.innerHTML = `<div class="empty">No matches found.</div>`; countEl.textContent = "0 results"; updateCounter(); return; }
 
   const sorted = [...list].sort((a, b) => { const ta = parseStart(a.start), tb = parseStart(b.start); if (ta !== tb) return ta - tb; return (a.team1 || "").localeCompare(b.team1 || ""); });
   const MAX_RESULTS = 500, truncated = sorted.length > MAX_RESULTS, show = truncated ? sorted.slice(0, MAX_RESULTS) : sorted;
-  
+
   const rows = show.map(m => {
     const checked = selectedIds.has(String(m.event_id)) ? "checked" : "";
     return `
@@ -236,7 +240,7 @@ function renderModalBody() {
   title.textContent = `My Selection (${selectedMatches.length})`;
   foot.textContent = `${selectedMatches.length} matches selected`;
 
-  if (!selectedMatches.length) { body.innerHTML = `<div class="modal-empty">No matches selected yet.</div>`; return; }
+  if (!selectedMatches.length) { body.innerHTML = `<div class="empty" style="padding:20px;">No matches selected yet.</div>`; return; }
 
   body.innerHTML = [...selectedMatches].sort((a,b) => parseStart(a.start) - parseStart(b.start)).map(m => `
       <div class="sel-item">
@@ -255,7 +259,7 @@ function renderModalBody() {
 function editMatch(eid) {
   const m = selectedMatches.find(x => String(x.event_id) === String(eid));
   if (!m) return;
-  
+
   const body = document.getElementById("modalBody");
   body.innerHTML = `
     <div class="edit-form">
@@ -293,9 +297,7 @@ function editMatch(eid) {
 function applyEdit(eid) {
   const idx = selectedMatches.findIndex(m => String(m.event_id) === String(eid));
   if (idx === -1) return;
-
   const get = id => document.getElementById(id).value.trim();
-
   selectedMatches[idx] = {
     ...selectedMatches[idx],
     team1: get("ef-team1"),
@@ -308,7 +310,6 @@ function applyEdit(eid) {
     redirect_url: get("ef-redirect"),
     _custom: true,
   };
-
   pendingSave = true;
   renderModalBody();
   updateMySelButton();
@@ -318,24 +319,204 @@ function applyEdit(eid) {
 function removeFromSelection(eid) { selectedIds.delete(String(eid)); selectedMatches = selectedMatches.filter(s => String(s.event_id) !== String(eid)); pendingSave = true; updateCounter(); updateMySelButton(); renderModalBody(); render(); }
 function clearAllSelection() { if (!selectedMatches.length) return; if (!confirm(`Clear all ${selectedMatches.length} selected matches?`)) return; selectedIds.clear(); selectedMatches = []; pendingSave = true; updateCounter(); updateMySelButton(); renderModalBody(); render(); toast("Cleared — click Save to apply"); }
 
+/* ============================================================
+   SAVE with AUTO-FILL from ppv.st + ColaTV (no MD5, no repo change)
+   ============================================================ */
 async function saveSelection() {
-  const token = getToken(); if (!token) return lock();
-  const btn = document.getElementById("saveBtn"); btn.disabled = true; btn.textContent = "Saving…";
-  
+  const token = getToken();
+  if (!token) return lock();
+
+  const btn = document.getElementById("saveBtn");
+  btn.disabled = true; btn.textContent = "Auto-filling…";
+
+  // ---------- Load existing links.json ----------
+  let links = {};
+  try {
+    const r = await fetch(
+      `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/data/links.json?t=${Date.now()}`,
+      { cache: "no-store" }
+    );
+    if (r.ok) links = await r.json();
+  } catch {}
+
+  // ---------- Fetch both link sources ----------
+  const [ppvR, colaR] = await Promise.allSettled([
+    fetch("https://api.ppv.st/api/streams?t=" + Date.now(), { cache: "no-store" }).then(r => r.json()),
+    fetch("https://api20.colatv88xd.cc/api/matches?t=" + Date.now(), { cache: "no-store" }).then(r => r.json())
+  ]);
+
+  let ppvStreams = [];
+  if (ppvR.status === "fulfilled" && ppvR.value?.streams) {
+    ppvR.value.streams.forEach(cat => (cat.streams || []).forEach(s => ppvStreams.push(s)));
+  }
+  let colaMatches = [];
+  if (colaR.status === "fulfilled" && colaR.value?.data) {
+    colaMatches = Object.values(colaR.value.data).flat();
+  }
+
+  // ---------- Helpers ----------
+  const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/\b(fc|cf|afc|sc|ac|club|de|the)\b/g, " ")
+    .replace(/\bunited\b/g, "utd")
+    .replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+
+  const parseMFTime = t => {
+    if (!t) return new Date(0);
+    const m = String(t).match(/^(\d{2})\/(\d{2})\/(\d{2})\s+(\d{2}):(\d{2}):(\d{2})/);
+    if (!m) return new Date(t);
+    return new Date(2000 + parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10),
+                    parseInt(m[4], 10), parseInt(m[5], 10), parseInt(m[6], 10));
+  };
+  const startTs = iso => Math.floor(new Date(iso).getTime() / 1000);
+
+  const ppvTeams = name => {
+    const p = String(name || "").split(/\s+(?:at|vs\.?|v)\s+/i);
+    return p.length < 2 ? [norm(name), ""] : [norm(p[0]), norm(p[1])];
+  };
+
+  const findPpv = (mf) => {
+    const t1 = norm(mf.team1), t2 = norm(mf.team2);
+    const ko = startTs(mf.start);
+    const scored = [];
+    ppvStreams.forEach(s => {
+      const [p1, p2] = ppvTeams(s.name);
+      let sc = 0;
+      if (p1 === t1 || p1 === t2) sc += 2;
+      if (p2 === t1 || p2 === t2) sc += 2;
+      [t1, t2].forEach(t => { if (!t) return; const tk = t.split(" ").filter(Boolean); if (tk.some(x => p1.includes(x) || p2.includes(x))) sc += 1; });
+      if (s.starts_at && ko) { const d = Math.abs(s.starts_at - ko) / 60; if (d <= 20) sc += 3; else if (d <= 60) sc += 1; }
+      if ((s.category_name || "").toLowerCase().includes("football") && !(s.category_name || "").toLowerCase().includes("american")) sc += 2;
+      if (sc >= 4) scored.push({ s, sc });
+    });
+    scored.sort((a, b) => b.sc - a.sc);
+    return scored.map(x => x.s);
+  };
+
+  const findCola = (mf) => {
+    const t1 = norm(mf.team1), t2 = norm(mf.team2);
+    const ko = startTs(mf.start);
+    let best = null, bestScore = 0;
+    colaMatches.forEach(c => {
+      const c1 = norm(c.homeTeamName), c2 = norm(c.awayTeamName);
+      let sc = 0;
+      if (c1 === t1 || c1 === t2) sc += 2;
+      if (c2 === t1 || c2 === t2) sc += 2;
+      if ((c1 === t1 && c2 === t2) || (c1 === t2 && c2 === t1)) sc += 3;
+      [t1, t2].forEach(t => { if (!t) return; const tk = t.split(" ").filter(Boolean); if (tk.some(x => c1.includes(x) || c2.includes(x))) sc += 1; });
+      const ck = Number(c.matchTime || 0);
+      if (ck && ko) { const d = Math.abs(ck - ko) / 60; if (d <= 20) sc += 3; }
+      if (sc > bestScore) { bestScore = sc; best = c; }
+    });
+    return bestScore >= 5 ? best : null;
+  };
+
+  // ---------- Write links for each selected match ----------
+  selectedMatches.forEach((mf, idx) => {
+    // Slug MUST match build_feed.py generation
+    const t1Raw = (mf.team1 || "match").trim();
+    const baseSlug = t1Raw.split(" ")[0].toLowerCase().replace(/[^a-z0-9]/g, "") || "match";
+    const earlier = selectedMatches.slice(0, idx);
+    const sameBaseCount = earlier.filter(x => {
+      const s = (x.team1 || "match").trim().split(" ")[0].toLowerCase().replace(/[^a-z0-9]/g, "") || "match";
+      return s === baseSlug;
+    }).length;
+    const matchSlug = sameBaseCount > 0 ? `${baseSlug}-${sameBaseCount + 1}` : baseSlug;
+
+    const existing = links[matchSlug] || {};
+    const slot = { ...existing };
+
+    const ppv = findPpv(mf);
+    const ppvMain = ppv[0]?.iframe || null;
+    const ppvSub = ppv[0]?.substreams?.[0]?.iframe || ppvMain;
+    const ppvExtra = ppv.slice(1);
+
+    const cola = findCola(mf);
+    const PLAYER = "https://hlsplayers.pages.dev/player3?url=";
+    const cleanCola = u => { if (!u) return null; const q = u.indexOf("?"); return q !== -1 ? u.substring(0, q) : u; };
+    const colaMain = cola?.videoUrl ? `${PLAYER}${cleanCola(cola.videoUrl)}` : null;
+    const colaAnchors = (cola?.anchorAppointmentVoList || [])
+      .filter(a => a && a.playStreamAddress2)
+      .map(a => `${PLAYER}${cleanCola(a.playStreamAddress2)}`);
+
+    const proposals = [
+      ppvMain ? { type: "iframe", url: ppvMain } : null,
+      (ppvSub || ppvMain) ? { type: "iframe", url: ppvSub || ppvMain } : null,
+      colaMain ? { type: "redirect", url: colaMain } : null,
+      colaAnchors[0] ? { type: "redirect", url: colaAnchors[0] } : null,
+      colaAnchors[1] ? { type: "redirect", url: colaAnchors[1] } : null,
+      ppvExtra[0]?.iframe ? { type: "iframe", url: ppvExtra[0].iframe } : null,
+      ppvExtra[1]?.iframe ? { type: "iframe", url: ppvExtra[1].iframe } : null,
+      colaAnchors[2] ? { type: "redirect", url: colaAnchors[2] } : null,
+      ppvExtra[2]?.iframe ? { type: "iframe", url: ppvExtra[2].iframe } : null
+    ];
+
+    for (let i = 0; i < 9; i++) {
+      const key = `link${i + 1}`;
+      const prop = proposals[i];
+      if (!prop) continue;
+      const cur = slot[key];
+      const curUrl = cur ? (typeof cur === "string" ? cur : (cur.url || "")) : "";
+      if (!curUrl) slot[key] = prop;
+    }
+
+    links[matchSlug] = slot;
+  });
+
+  btn.textContent = "Saving…";
+
+  // ---------- Push links.json ----------
+  const linksPath = "data/links.json";
+  const linksApi = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${linksPath}`;
+  const linksContent = btoa(unescape(encodeURIComponent(JSON.stringify(links, null, 2))));
+  let linksSha;
+  try {
+    const r = await fetch(`${linksApi}?ref=${BRANCH}`, { headers: { Authorization: `Bearer ${token}` } });
+    if (r.ok) linksSha = (await r.json()).sha;
+  } catch {}
+  await fetch(linksApi, {
+    method: "PUT",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      message: "Auto-fill links for selected matches",
+      content: linksContent,
+      branch: BRANCH,
+      ...(linksSha ? { sha: linksSha } : {})
+    })
+  }).catch(() => {});
+
+  // ---------- Push selected.json ----------
   const payload = { matches: selectedMatches, updated_at: new Date().toISOString() };
   const content = btoa(unescape(encodeURIComponent(JSON.stringify(payload, null, 2))));
   let sha;
-  try { const r = await fetch(`${API_BASE}?ref=${BRANCH}`, { headers: { Authorization: `Bearer ${token}` } }); if (r.ok) sha = (await r.json()).sha; } catch {}
-
-  const body = { message: "Update selection", content, branch: BRANCH, ...(sha ? { sha } : {}) };
   try {
-    const r = await fetch(API_BASE, { method: "PUT", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    if (r.ok) { pendingSave = false; toast("Saved — widget will update within a minute"); } else { toast("Save failed", true); }
-  } catch (e) { toast("Save failed", true); }
+    const r = await fetch(`${API_BASE}?ref=${BRANCH}`, { headers: { Authorization: `Bearer ${token}` } });
+    if (r.ok) sha = (await r.json()).sha;
+  } catch {}
+
+  try {
+    const r = await fetch(API_BASE, {
+      method: "PUT",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: "Update selection",
+        content,
+        branch: BRANCH,
+        ...(sha ? { sha } : {})
+      })
+    });
+    if (r.ok) {
+      pendingSave = false;
+      toast("Saved — links auto-filled & feed rebuilds in a minute");
+    } else toast("Save failed", true);
+  } catch { toast("Save failed", true); }
   btn.disabled = false; btn.textContent = "Save";
 }
 
-async function init() { document.getElementById("content").innerHTML = `<div class="loading">Loading matches…</div>`; try { await loadSelected(); await loadAll(); } catch (e) { return; } buildQuickFilters(); updateMySelButton(); setTimeout(() => document.getElementById("search").focus(), 100); render(); }
+async function init() {
+  document.getElementById("content").innerHTML = `<div class="loading">Loading matches…</div>`;
+  try { await loadSelected(); await loadAll(); } catch (e) { return; }
+  buildQuickFilters(); updateMySelButton(); setTimeout(() => document.getElementById("search").focus(), 100); render();
+}
 
 document.getElementById("unlockBtn").addEventListener("click", unlock);
 document.getElementById("tokenInput").addEventListener("keydown", e => { if (e.key === "Enter") unlock(); });
@@ -349,7 +530,7 @@ document.getElementById("modalClearBtn").addEventListener("click", clearAllSelec
 document.getElementById("modalBackdrop").addEventListener("click", e => { if (e.target.id === "modalBackdrop") closeModal(); });
 window.toggleMatch = toggleMatch; window.removeFromSelection = removeFromSelection; window.editMatch = editMatch; window.applyEdit = applyEdit; window.renderModalBody = renderModalBody;
 
-if(getToken()) { fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}`, { headers: { Authorization: `Bearer ${getToken()}` } }).then(r => { if(r.ok) showDashboard(); else clearToken(); }); }
+if (getToken()) { fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}`, { headers: { Authorization: `Bearer ${getToken()}` } }).then(r => { if (r.ok) showDashboard(); else clearToken(); }); }
 </script>
 </body>
 </html>
