@@ -9,6 +9,18 @@
       "type": "iframe",
       "url": "https://taifood-blog.asia/embed/pl/2026-11-29/eve-liv_540p"
     },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    },
     "link6": {
       "type": "iframe",
       "url": "https://taifood-blog.asia/embed/pl/2026-11-29/eve-liv"
@@ -17,9 +29,75 @@
       "type": "iframe",
       "url": "https://taifood-blog.asia/embed/pl/2026-11-29/eve-liv"
     },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    },
     "link9": {
       "type": "iframe",
       "url": "https://taifood-blog.asia/embed/pl/2026-11-29/eve-liv"
+    }
+  },
+  "deportivo": {
+    "common": null,
+    "link1": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/laliga/2026-11-29/dep-bar"
+    },
+    "link2": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/laliga/2026-11-29/dep-bar_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/07428422.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/07428422.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/07428422.m3u8"
+    },
+    "link6": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/laliga/2026-11-29/dep-bar"
+    },
+    "link7": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/laliga/2026-11-29/dep-bar"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/07428422.m3u8"
+    },
+    "link9": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/laliga/2026-11-29/dep-bar"
+    }
+  },
+  "vitria": {
+    "common": null,
+    "link1": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/eredivisie/2026-11-29/nec-twe"
+    },
+    "link2": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/eredivisie/2026-11-29/nec-twe_540p"
+    },
+    "link6": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/eredivisie/2026-11-29/nec-twe"
+    },
+    "link7": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/eredivisie/2026-11-29/nec-twe"
+    },
+    "link9": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/eredivisie/2026-11-29/nec-twe"
     }
   }
 }
