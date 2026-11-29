@@ -89,5 +89,17 @@
       "url": "https://live05.wecile.app/live/87547578.m3u8"
     },
     "_source": "football"
+  },
+  "australia": {
+    "common": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/247-fox-cricket"
+    }
+  },
+  "newzealand": {
+    "common": null
+  },
+  "pakistan": {
+    "common": null
   }
 }
