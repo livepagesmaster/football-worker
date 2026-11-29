@@ -78,26 +78,6 @@
     }
   },
   "vitria": {
-    "common": null,
-    "link1": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/eredivisie/2026-11-29/nec-twe"
-    },
-    "link2": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/eredivisie/2026-11-29/nec-twe_540p"
-    },
-    "link6": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/eredivisie/2026-11-29/nec-twe"
-    },
-    "link7": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/eredivisie/2026-11-29/nec-twe"
-    },
-    "link9": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/eredivisie/2026-11-29/nec-twe"
-    }
+    "common": null
   }
 }
