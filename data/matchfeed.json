@@ -633,41 +633,13 @@
       "type": "Liga Portugal",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=fc",
       "links": [
-        {
-          "label": "Smooth",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/ucl/2026-11-04/fcp-nap"
-        },
-        {
-          "label": "HD",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/ucl/2026-11-04/fcp-nap"
-        },
-        {
-          "label": "Link 1",
-          "type": "hls",
-          "url": "https://live05.miekgo.app/live/33860426.m3u8"
-        },
-        {
-          "label": "Link 2",
-          "type": "hls",
-          "url": "https://live05.miekgo.app/live/33860426.m3u8"
-        },
-        {
-          "label": "Link 3",
-          "type": "hls",
-          "url": "https://live05.miekgo.app/live/33860426.m3u8"
-        },
-        {
-          "label": "Link 4",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/ucl/2026-11-04/fcp-nap"
-        },
-        {
-          "label": "Link 5",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/ucl/2026-11-04/fcp-nap"
-        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
         null,
         null
       ]
