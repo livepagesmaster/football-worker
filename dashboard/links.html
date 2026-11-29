@@ -15,13 +15,12 @@
   #lock .err { color: #b91c1c; font-size: 12px; margin-top: 10px; display: none; }
 
   #app { display: none; }
-  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 10px; flex-wrap: wrap; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 10px; flex-wrap: wrap; }
   .topbar h1 { font-size: 22px; font-weight: 800; }
-  .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
   .btn-save { background: #16a34a; color: #fff; padding: 10px 20px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; }
   .btn-save:disabled { opacity: 0.7; cursor: default; }
-  .btn-auto { background: #7c3aed; color: #fff; padding: 10px 20px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; }
-  .btn-auto:disabled { opacity: 0.7; cursor: default; }
+
+  .hint-bar { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; font-size: 12px; padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; line-height: 1.5; }
 
   .tabs { display: flex; gap: 10px; margin-bottom: 16px; }
   .tab { padding: 8px 16px; background: #fff; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; font-weight: 600; color: #555; }
@@ -55,11 +54,9 @@
   .input-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
   .input-group label { display: block; font-size: 12px; font-weight: 700; color: #555; margin-bottom: 6px; }
   .input-group input { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; outline: none; }
+  .input-group input:focus { border-color: #2563eb; }
   .common-box { margin-bottom: 20px; background: #eff6ff; padding: 12px; border-radius: 8px; border: 1px solid #bfdbfe; }
   .common-box label { color: #1d4ed8; }
-  .auto-row { display: flex; gap: 8px; margin-bottom: 16px; }
-  .auto-row button { background: #7c3aed; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 13px; }
-  .auto-row button:disabled { opacity: .6; cursor: default; }
 
   .empty { text-align: center; padding: 40px; color: #888; background: #fff; border-radius: 10px; border: 1px dashed #ccc; }
 </style>
@@ -79,10 +76,11 @@
 <div id="app" class="wrap">
   <div class="topbar">
     <h1>Manage Stream Links</h1>
-    <div class="topbar-actions">
-      <button class="btn-auto" id="autoAllBtn">⚡ Auto-fill all (empty)</button>
-      <button class="btn-save" id="saveBtn">Save to Cloudflare</button>
-    </div>
+    <button class="btn-save" id="saveBtn">Save to Cloudflare</button>
+  </div>
+
+  <div class="hint-bar">
+    Links are <strong>auto-filled</strong> when you save matches in the Match Selector. Edit any field here to override, then click <strong>Save</strong>.
   </div>
 
   <div class="tabs">
@@ -95,7 +93,9 @@
 </div>
 
 <script>
-/* ============================================================ */
+/* ============================================================
+   No owner / branch / token / raw-url in source.
+   ============================================================ */
 const EXPECTED_REPO_NAME = "football-worker";
 const TOKEN_KEY = "gh_token_fw";
 const ENV_KEY   = "links_env_v1";
@@ -106,9 +106,6 @@ const FEEDS = {
     others: 'https://live-pages-be0.pages.dev/other-feed.json'
 };
 const LINKS_URL = 'https://football-feed.pages.dev/links.json';
-const PPV_API = 'https://api.ppv.st/api/streams';
-const COLATV_API = 'https://api20.colatv88xd.cc/api/matches';
-const TIME_TOLERANCE_MIN = 20;
 
 let activeMatches = { football: [], cricket: [], others: [] };
 let currentLinks = {};
@@ -116,9 +113,6 @@ let currentTab = 'football';
 let matchIdMap = new Map();
 let GITHUB = null;
 let isSaving = false;
-
-let ppvStreams = [];
-let colatvMatches = [];
 
 function getToken() { return localStorage.getItem(TOKEN_KEY); }
 function getEnv() { try { const raw = localStorage.getItem(ENV_KEY); return raw ? JSON.parse(raw) : null; } catch { return null; } }
@@ -173,22 +167,16 @@ function showApp(){ document.getElementById("lock").style.display="none"; docume
 /* ---------------- Data load ---------------- */
 async function loadData(){
     try{
-        const [fb,cr,ot,linksRes,ppvRes,colaRes]=await Promise.all([
+        const [fb,cr,ot,linksRes]=await Promise.all([
             fetch(FEEDS.football+"?t="+Date.now()).then(r=>r.json()).catch(()=>null),
             fetch(FEEDS.cricket+"?t="+Date.now()).then(r=>r.json()).catch(()=>null),
             fetch(FEEDS.others+"?t="+Date.now()).then(r=>r.json()).catch(()=>null),
-            fetch(LINKS_URL+"?t="+Date.now()).catch(()=>null),
-            fetch(PPV_API+"?t="+Date.now()).then(r=>r.json()).catch(()=>null),
-            fetch(COLATV_API+"?t="+Date.now()).then(r=>r.json()).catch(()=>null)
+            fetch(LINKS_URL+"?t="+Date.now()).catch(()=>null)
         ]);
         activeMatches.football=fb&&fb.matches?fb.matches:[];
         activeMatches.cricket=cr&&cr.matches?cr.matches:[];
         activeMatches.others=ot&&ot.matches?ot.matches:[];
         currentLinks=(linksRes&&linksRes.ok)?await linksRes.json():{};
-        ppvStreams=[];
-        if(ppvRes&&ppvRes.streams) ppvRes.streams.forEach(c=>(c.streams||[]).forEach(s=>ppvStreams.push(s)));
-        colatvMatches=[];
-        if(colaRes&&colaRes.data) colatvMatches=Object.values(colaRes.data).flat();
         assignUniqueIds(); renderList();
     }catch(e){ console.error(e); document.getElementById("matchesList").innerHTML='<div class="empty">Failed to load matches.</div>'; }
 }
@@ -198,84 +186,7 @@ function switchTab(tab){
     renderList();
 }
 
-/* ---------------- Fuzzy match ---------------- */
-function norm(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\b(fc|cf|afc|sc|ac|club|de|the)\b/g," ").replace(/\bunited\b/g,"utd").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim(); }
-function ppvTeams(name){ const p=String(name||"").split(/\s+(?:at|vs\.?|v)\s+/i); return p.length<2?[norm(name),""]:[norm(p[0]),norm(p[1])]; }
-function parseTime(t){ if(!t) return new Date(0); const m=String(t).match(/^(\d{2})\/(\d{2})\/(\d{2})\s+(\d{2}):(\d{2}):(\d{2})/); if(!m) return new Date(t); return new Date(2000+parseInt(m[1],10),parseInt(m[2],10)-1,parseInt(m[3],10),parseInt(m[4],10),parseInt(m[5],10),parseInt(m[6],10)); }
-function findPpv(mf){
-    if(!ppvStreams.length) return [];
-    const t1=norm(mf.team1?.name),t2=norm(mf.team2?.name);
-    const ko=Math.floor(parseTime(mf.time).getTime()/1000);
-    const scored=[];
-    ppvStreams.forEach(s=>{
-        const [p1,p2]=ppvTeams(s.name);
-        let sc=0;
-        if(p1===t1||p1===t2) sc+=2; if(p2===t1||p2===t2) sc+=2;
-        [t1,t2].forEach(t=>{ if(!t) return; const tk=t.split(" ").filter(Boolean); if(tk.some(x=>p1.includes(x)||p2.includes(x))) sc+=1; });
-        if(s.starts_at&&ko){ const d=Math.abs(s.starts_at-ko)/60; if(d<=TIME_TOLERANCE_MIN) sc+=3; else if(d<=TIME_TOLERANCE_MIN*3) sc+=1; }
-        if((s.category_name||"").toLowerCase().includes("football") && !(s.category_name||"").toLowerCase().includes("american")) sc+=2;
-        if(sc>=4) scored.push({s,sc});
-    });
-    scored.sort((a,b)=>b.sc-a.sc);
-    return scored.map(x=>x.s);
-}
-function findCola(mf){
-    if(!colatvMatches.length) return null;
-    const t1=norm(mf.team1?.name),t2=norm(mf.team2?.name);
-    const ko=Math.floor(parseTime(mf.time).getTime()/1000);
-    let best=null,bestScore=0;
-    colatvMatches.forEach(c=>{
-        const c1=norm(c.homeTeamName),c2=norm(c.awayTeamName);
-        let sc=0;
-        if(c1===t1||c1===t2) sc+=2; if(c2===t1||c2===t2) sc+=2;
-        if((c1===t1&&c2===t2)||(c1===t2&&c2===t1)) sc+=3;
-        [t1,t2].forEach(t=>{ if(!t) return; const tk=t.split(" ").filter(Boolean); if(tk.some(x=>c1.includes(x)||c2.includes(x))) sc+=1; });
-        const ck=Number(c.matchTime||0);
-        if(ck&&ko){ const d=Math.abs(ck-ko)/60; if(d<=TIME_TOLERANCE_MIN) sc+=3; }
-        if(sc>bestScore){ bestScore=sc; best=c; }
-    });
-    return bestScore>=5?best:null;
-}
-
-/* ---------------- Auto-fill (never overwrite non-empty) ---------------- */
-function buildAutoSlots(mf, existing){
-    const out={ ...existing };
-    const cleanCola=(u)=>{ if(!u) return null; const q=u.indexOf("?"); return q!==-1?u.substring(0,q):u; };
-    const PLAYER="https://hlsplayers.pages.dev/player3?url=";
-
-    const ppv=findPpv(mf);
-    const ppvMain=ppv[0]?.iframe||null;
-    const ppvSub=ppv[0]?.substreams?.[0]?.iframe||ppvMain;
-    const ppvExtra=ppv.slice(1);
-
-    const cola=findCola(mf);
-    const colaMain=cola?.videoUrl?`${PLAYER}${cleanCola(cola.videoUrl)}`:null;
-    const colaAnchors=(cola?.anchorAppointmentVoList||[]).filter(a=>a&&a.playStreamAddress2).map(a=>`${PLAYER}${cleanCola(a.playStreamAddress2)}`);
-
-    const proposals = [
-        ppvMain ? {type:"iframe",url:ppvMain} : null,                         // link1 smooth
-        (ppvSub||ppvMain) ? {type:"iframe",url:ppvSub||ppvMain} : null,       // link2 hd
-        colaMain ? {type:"redirect",url:colaMain} : null,                     // link3
-        colaAnchors[0] ? {type:"redirect",url:colaAnchors[0]} : null,         // link4
-        colaAnchors[1] ? {type:"redirect",url:colaAnchors[1]} : null,         // link5
-        ppvExtra[0]?.iframe ? {type:"iframe",url:ppvExtra[0].iframe} : null,  // link6
-        ppvExtra[1]?.iframe ? {type:"iframe",url:ppvExtra[1].iframe} : null,  // link7
-        colaAnchors[2] ? {type:"redirect",url:colaAnchors[2]} : null,         // link8
-        ppvExtra[2]?.iframe ? {type:"iframe",url:ppvExtra[2].iframe} : null   // link9
-    ];
-
-    for(let i=0;i<9;i++){
-        const slot=`link${i+1}`;
-        const prop=proposals[i];
-        if(!prop) continue;
-        const cur=out[slot];
-        const curUrl = cur ? (typeof cur==='string'?cur:(cur.url||'')) : '';
-        if(!curUrl) out[slot]=prop;  // only fill if empty
-    }
-    return out;
-}
-
-/* ---------------- Classification ---------------- */
+/* ---------------- Classification (football only) ---------------- */
 function detectLinkType(url){ if(!url) return 'redirect'; const u=url.toLowerCase(); if(u.includes('.m3u8')) return 'hls'; if(u.includes('<iframe')||u.includes('embed')||u.includes('player')||u.includes('streamtape')) return 'iframe'; return 'redirect'; }
 function isPpv(url,type){ const u=String(url||'').toLowerCase(); if(u.includes('taifood-blog.asia')) return true; if(u.includes('ppvservices')||u.includes('ppv.st')) return true; if(type==='iframe') return true; return false; }
 function isCola(url,type){ const u=String(url||'').toLowerCase(); if(u.includes('hlsplayers.pages.dev')) return true; if(u.includes('colatv')) return true; if((type==='redirect'||type==='hls')&&!isPpv(u,type)) return true; return false; }
@@ -300,6 +211,7 @@ function renderList(){
     const matches=activeMatches[currentTab];
     if(matches.length===0){ container.innerHTML=`<div class="empty">No ${currentTab} matches on widget right now.</div>`; return; }
     const isFootball=currentTab==='football';
+    const slotCount = isFootball ? 9 : 7;
 
     container.innerHTML=matches.map(m=>{
         const matchId=getUniqueMatchId(m); const safeId=matchId.replace(/[^a-zA-Z0-9]/g,'');
@@ -307,7 +219,7 @@ function renderList(){
         const statusHtmlStr = isFootball ? statusHtml(classifyLinks(matchId)) : '';
 
         let rows='';
-        for(let i=1;i<=9;i++){
+        for(let i=1;i<=slotCount;i++){
             const lo=saved[`link${i}`]||{url:''};
             const lUrl=typeof lo==='string'?lo:(lo.url||'');
             rows+=`<div class="input-group">
@@ -329,10 +241,9 @@ function renderList(){
                 <span>▼</span>
             </div>
             <div class="match-body">
-                ${isFootball ? `<div class="auto-row"><button onclick="autoFillOne('${matchId}', event)">⚡ Auto-fill this match (empty slots)</button></div>` : ''}
                 <div class="common-box">
                     <div class="input-group">
-                        <label>Common Link (Overrides all 9 links below)</label>
+                        <label>Common Link (Overrides all ${slotCount} links below)</label>
                         <input type="text" id="common-${safeId}" data-mid="${matchId}" data-slot="common"
                                value="${commonUrl}" placeholder="Paste common link here..."
                                oninput="onInputChange(this)">
@@ -356,45 +267,6 @@ window.onInputChange=function(input){
     const pill=card.querySelector('.status-pill');
     if(pill){ const tmp=document.createElement('div'); tmp.innerHTML=statusHtml(classifyLinks(mid)); pill.replaceWith(tmp.firstChild); }
 };
-window.autoFillOne=async function(mid, ev){
-    if(ev) ev.stopPropagation();
-    const mf=activeMatches.football.find(m=>getUniqueMatchId(m)===mid);
-    if(!mf) return;
-    const btn = ev && ev.target ? ev.target : null;
-    if(btn){ btn.disabled=true; btn.textContent='⚡ Working…'; }
-    const existing=currentLinks[mid]||{};
-    const filled=buildAutoSlots(mf, existing);
-    currentLinks[mid]=filled;
-    // update DOM inputs
-    const safeId=mid.replace(/[^a-zA-Z0-9]/g,'');
-    for(let i=1;i<=9;i++){
-        const el=document.getElementById(`link${i}-${safeId}`);
-        if(!el) continue;
-        const v=filled[`link${i}`]; el.value=v?(v.url||''):'';
-    }
-    const pill=document.querySelector(`#card-${safeId} .status-pill`);
-    if(pill){ const tmp=document.createElement('div'); tmp.innerHTML=statusHtml(classifyLinks(mid)); pill.replaceWith(tmp.firstChild); }
-    if(btn){ btn.disabled=false; btn.textContent='⚡ Auto-fill this match (empty slots)'; }
-};
-window.autoFillAll=async function(){
-    const btn=document.getElementById('autoAllBtn'); btn.disabled=true; btn.textContent='⚡ Working…';
-    // ensure APIs loaded (in case some failed earlier)
-    if(!ppvStreams.length || !colatvMatches.length){
-        const [ppvRes,colaRes]=await Promise.all([
-            fetch(PPV_API+"?t="+Date.now()).then(r=>r.json()).catch(()=>null),
-            fetch(COLATV_API+"?t="+Date.now()).then(r=>r.json()).catch(()=>null)
-        ]);
-        if(ppvRes&&ppvRes.streams) ppvStreams=[]; if(ppvRes&&ppvRes.streams) ppvRes.streams.forEach(c=>(c.streams||[]).forEach(s=>ppvStreams.push(s)));
-        if(colaRes&&colaRes.data) colatvMatches=Object.values(colaRes.data).flat();
-    }
-    activeMatches.football.forEach(mf=>{
-        const mid=getUniqueMatchId(mf);
-        currentLinks[mid]=buildAutoSlots(mf, currentLinks[mid]||{});
-    });
-    renderList();
-    btn.disabled=false; btn.textContent='⚡ Auto-fill all (empty)';
-};
-document.getElementById('autoAllBtn').onclick=window.autoFillAll;
 
 /* ---------------- Save (re-saveable without refresh) ---------------- */
 document.getElementById("saveBtn").onclick=async()=>{
@@ -404,12 +276,14 @@ document.getElementById("saveBtn").onclick=async()=>{
     btn.textContent="Saving..."; btn.disabled=true;
 
     // Safety sync from DOM
-    Object.values(activeMatches).flat().forEach(m=>{
+    const allMatches=[...activeMatches.football,...activeMatches.cricket,...activeMatches.others];
+    allMatches.forEach(m=>{
         const mid=getUniqueMatchId(m); const safeId=mid.replace(/[^a-zA-Z0-9]/g,'');
         if(!document.getElementById(`common-${safeId}`)) return;
         if(!currentLinks[mid]) currentLinks[mid]={};
         const c=document.getElementById(`common-${safeId}`).value.trim();
         currentLinks[mid].common=c?{type:detectLinkType(c),url:c}:null;
+        // football has 9, others 7 — read what exists
         for(let i=1;i<=9;i++){
             const el=document.getElementById(`link${i}-${safeId}`);
             if(!el) continue;
