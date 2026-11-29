@@ -303,7 +303,6 @@ function clearAllSelection() { if (!selectedMatches.length) return; if (!confirm
 
 /* ============================================================
    SAVE — auto-fills links.json AND deletes links for removed football matches
-   (Does NOT touch cricket or others)
    ============================================================ */
 async function saveSelection() {
   const token = getToken();
@@ -318,7 +317,6 @@ async function saveSelection() {
     if (r.ok) links = await r.json();
   } catch {}
 
-  // Fetch cricket and other feeds so we know which IDs NOT to delete from links.json
   let cricketIds = new Set(), otherIds = new Set();
   try {
     const cr = await fetch('https://live-pages-be0.pages.dev/cricket-feed.json?t=' + Date.now()).then(r => r.json());
@@ -402,29 +400,39 @@ async function saveSelection() {
 
     activeSlugs.add(matchSlug);
 
-    const slot = { common: null }; // Wipes old links for this match
+    const slot = { common: null };
 
     const ppv = findPpv(mf);
     const ppvMain = ppv[0]?.iframe || null;
     const ppvSub  = ppv[0]?.substreams?.[0]?.iframe || ppvMain;
-    const ppvExtra = ppv.slice(1);
 
     const cola = findCola(mf);
-    const colaMain = cola?.videoUrl || null;
-    const colaAnchors = (cola?.anchorAppointmentVoList || [])
-      .filter(a => a && a.playStreamAddress2)
-      .map(a => a.playStreamAddress2);
+    
+    // Extract Cola Main URL safely
+    let colaMain = cola?.videoUrl || null;
+    if (colaMain) {
+        // Sometimes the API returns "https" only or wraps it. 
+        // We just take the first URL-like string, or use playStreamAddress2 if videoUrl is broken.
+        if (colaMain.length < 15 && cola?.playStreamAddress2) {
+            colaMain = cola.playStreamAddress2;
+        }
+        // Strip any HTML wrapper if present
+        const matchUrl = colaMain.match(/https?:\/\/[^\s"'<>]+/);
+        colaMain = matchUrl ? matchUrl[0] : null;
+    }
 
     const proposals = [
-      ppvMain ? { type: "iframe", url: ppvMain } : null,
-      (ppvSub || ppvMain) ? { type: "iframe", url: ppvSub || ppvMain } : null,
-      colaMain ? { type: "hls", url: colaMain } : null,
-      colaAnchors[0] ? { type: "hls", url: colaAnchors[0] } : null,
-      colaAnchors[1] ? { type: "hls", url: colaAnchors[1] } : null,
-      ppvExtra[0]?.iframe ? { type: "iframe", url: ppvExtra[0].iframe } : null,
-      ppvExtra[1]?.iframe ? { type: "iframe", url: ppvExtra[1].iframe } : null,
-      colaAnchors[2] ? { type: "hls", url: colaAnchors[2] } : null,
-      ppvExtra[2]?.iframe ? { type: "iframe", url: ppvExtra[2].iframe } : null
+      ppvMain ? { type: "iframe", url: ppvMain } : null,        // 1. Smooth (PPV Main)
+      (ppvSub || ppvMain) ? { type: "iframe", url: ppvSub || ppvMain } : null, // 2. HD (PPV 540p or Main)
+      
+      // --- The 1-7 format you requested ---
+      colaMain ? { type: "hls", url: colaMain } : null,         // 3. Link 1: Cola Main
+      colaMain ? { type: "hls", url: colaMain } : null,         // 4. Link 2: Cola Main
+      colaMain ? { type: "hls", url: colaMain } : null,         // 5. Link 3: Cola Main
+      ppvMain ? { type: "iframe", url: ppvMain } : null,        // 6. Link 4: PPV Main
+      ppvMain ? { type: "iframe", url: ppvMain } : null,        // 7. Link 5: PPV Main
+      colaMain ? { type: "hls", url: colaMain } : null,         // 8. Link 6: Cola Main
+      ppvMain ? { type: "iframe", url: ppvMain } : null         // 9. Link 7: PPV Main
     ];
 
     const nonNull = proposals.filter(Boolean);
@@ -446,15 +454,10 @@ async function saveSelection() {
     links[matchSlug] = slot;
   });
 
-  // ** CLEANUP ** - Delete stale football links, but LEAVE cricket/others alone
+  // CLEANUP — Delete old football links, leave cricket/others alone
   Object.keys(links).forEach(slug => {
-    // If it's in our active football list, keep it.
     if (activeSlugs.has(slug)) return;
-    
-    // If it matches a cricket or other match ID, keep it.
     if (cricketIds.has(slug) || otherIds.has(slug)) return;
-    
-    // Otherwise, it's an old football match. Delete it.
     delete links[slug];
   });
 
