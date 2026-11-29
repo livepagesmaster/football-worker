@@ -2,7 +2,7 @@ name: Build Widget Feed
 
 on:
   schedule:
-    - cron: '5 * * * *'      # 5 min after each scrape
+    - cron: '5 * * * *'
   workflow_dispatch:
   push:
     paths:
@@ -39,7 +39,7 @@ jobs:
             git commit -m "Rebuild widget feed"
             git push
           fi
-          
+
       - name: Upload matchfeed to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
