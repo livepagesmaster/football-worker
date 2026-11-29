@@ -30,7 +30,6 @@
   .match-header h3 { font-size: 16px; margin: 0; }
   .match-header .meta { font-size: 12px; color: #666; margin-top: 4px; }
 
-  /* status pill */
   .status-pill {
     display: inline-flex; align-items: center; gap: 6px;
     padding: 4px 10px; border-radius: 20px;
@@ -38,9 +37,7 @@
     text-transform: uppercase; letter-spacing: .3px;
     white-space: nowrap; flex-shrink: 0;
   }
-  .status-dot {
-    width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0;
-  }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
   .status-red    { background: #fee2e2; color: #b91c1c; }
   .status-red    .status-dot { background: #dc2626; }
   .status-green  { background: #dcfce7; color: #15803d; }
@@ -104,7 +101,7 @@ const LINKS_URL = 'https://football-feed.pages.dev/links.json';
 const RETAIN_MS = 24 * 60 * 60 * 1000; // keep finished cricket/other entries for 24h after start
 
 let activeMatches = { football: [], cricket: [], others: [] };
-let feedOk = { football: false, cricket: false, others: false }; // did each feed load successfully this run?
+let feedOk = { football: false, cricket: false, others: false };
 let currentLinks = {};
 let currentTab = 'football';
 let matchIdMap = new Map();
@@ -117,6 +114,26 @@ function setEnv(o) { localStorage.setItem(ENV_KEY, JSON.stringify(o)); }
 function clearEnv() { localStorage.removeItem(ENV_KEY); clearToken(); }
 function clearToken() { localStorage.removeItem(TOKEN_KEY); }
 function apiBase() { return `https://api.github.com/repos/${GITHUB.owner}/${GITHUB.repo}/contents/`; }
+
+/* Convert a feed time string into a UTC ISO string.
+   Feed time format: "YY/MM/DD HH:MM:SS" in Nepal local (UTC+5:45).
+   Falls back to Date.parse for ISO strings. */
+function parseFeedTime(t) {
+    if (!t) return null;
+    const m = String(t).trim().match(/^(\d{2})\/(\d{2})\/(\d{2})\s+(\d{2}):(\d{2})(?::(\d{2}))?$/);
+    if (!m) {
+        const iso = Date.parse(t);
+        return isFinite(iso) ? new Date(iso).toISOString() : null;
+    }
+    const year = 2000 + parseInt(m[1], 10);
+    const month = parseInt(m[2], 10) - 1;
+    const day = parseInt(m[3], 10);
+    const hh = parseInt(m[4], 10);
+    const mm = parseInt(m[5], 10);
+    const ss = parseInt(m[6] || '0', 10);
+    const utcMs = Date.UTC(year, month, day, hh, mm, ss) - (5 * 60 + 45) * 60 * 1000;
+    return new Date(utcMs).toISOString();
+}
 
 function hashStr(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return (h>>>0).toString(36).slice(0,5);}
 function getBaseMatchId(m){ if(m.id) return String(m.id); const fw=(m.team1?.name||'match').split(' ')[0].toLowerCase().replace(/[^a-z0-9]/g,''); return fw||'match'; }
@@ -168,7 +185,6 @@ async function loadData(){
             fetch(LINKS_URL+"?t="+Date.now()).catch(()=>null)
         ]);
 
-        // LOAD GUARD: if links.json can't be read, do NOT proceed.
         if(!linksRes || !linksRes.ok){
             document.getElementById("matchesList").innerHTML='<div class="empty">Could not load links.json — reload the page before saving.</div>';
             return;
@@ -176,7 +192,6 @@ async function loadData(){
         currentLinks = await linksRes.json();
         if(!currentLinks || typeof currentLinks !== "object") currentLinks = {};
 
-        // Track which feeds loaded successfully — used by the prune logic.
         feedOk.football = !!(fb && Array.isArray(fb.matches));
         feedOk.cricket  = !!(cr && Array.isArray(cr.matches));
         feedOk.others   = !!(ot && Array.isArray(ot.matches));
@@ -194,7 +209,6 @@ function switchTab(tab){
     renderList();
 }
 
-/* classification */
 function detectLinkType(url){ if(!url) return 'redirect'; const u=url.toLowerCase(); if(u.includes('.m3u8')) return 'hls'; if(u.includes('<iframe')||u.includes('embed')||u.includes('player')||u.includes('streamtape')) return 'iframe'; return 'redirect'; }
 function isPpv(url,type){ const u=String(url||'').toLowerCase(); if(u.includes('taifood-blog.asia')) return true; if(u.includes('ppvservices')||u.includes('ppv.st')) return true; if(type==='iframe') return true; return false; }
 function isCola(url,type){ const u=String(url||'').toLowerCase(); if(u.includes('colatv')) return true; if((type==='redirect'||type==='hls')&&!isPpv(u,type)) return true; return false; }
@@ -283,21 +297,20 @@ document.getElementById("saveBtn").onclick=async()=>{
     const btn=document.getElementById("saveBtn");
     btn.textContent="Saving..."; btn.disabled=true;
 
-    // Write field values from all three tabs into currentLinks, tagging source + start time.
     const allMatches=[...activeMatches.football,...activeMatches.cricket,...activeMatches.others];
     allMatches.forEach(m=>{
         const mid=getUniqueMatchId(m); const safeId=mid.replace(/[^a-zA-Z0-9]/g,'');
         if(!document.getElementById(`common-${safeId}`)) return;
         if(!currentLinks[mid]) currentLinks[mid]={};
 
-        // Which source this match belongs to.
         let source = null;
         if (activeMatches.football.includes(m)) source = 'football';
         else if (activeMatches.cricket.includes(m)) source = 'cricket';
         else if (activeMatches.others.includes(m)) source = 'others';
 
-        // Save start time for prune logic (cricket/other only; football is selection-based).
-        const startIso = m.start || m.match_time_iso || null; // feeds carry different field names; try both
+        // Use parseFeedTime so "26/11/29 19:00:00" (Nepal) becomes a valid UTC ISO.
+        const startIso = parseFeedTime(m.start || m.match_time_iso || m.time || null);
+
         if (source === 'cricket' || source === 'others') {
             currentLinks[mid]._source = source;
             if (startIso) currentLinks[mid]._start = startIso;
@@ -333,14 +346,14 @@ document.getElementById("saveBtn").onclick=async()=>{
 
         // 2. Cricket: delete only if feed loaded, id missing, and start is >24h past.
         if (entry._source === 'cricket' || cricketIds.has(k)) {
-            if (cricketIds.has(k)) return;                       // still in feed → keep
-            if (!feedOk.cricket) return;                         // feed failed → keep
+            if (cricketIds.has(k)) return;
+            if (!feedOk.cricket) return;
             const s = Date.parse(entry._start || '');
             if (isFinite(s) && (now - s > RETAIN_MS)) delete currentLinks[k];
             return;
         }
 
-        // 3. Others: same rule as cricket.
+        // 3. Others: same rule.
         if (entry._source === 'others' || otherIds.has(k)) {
             if (otherIds.has(k)) return;
             if (!feedOk.others) return;
@@ -349,7 +362,7 @@ document.getElementById("saveBtn").onclick=async()=>{
             return;
         }
 
-        // 4. Anything else (manual/legacy untagged) → leave alone.
+        // 4. Anything else → leave alone.
     });
 
     try{
