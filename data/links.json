@@ -27,13 +27,6 @@
     },
     "_source": "cricket"
   },
-  "newzealanda": {
-    "common": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/247-willow"
-    },
-    "_source": "cricket"
-  },
   "pakistan": {
     "common": {
       "type": "iframe",
