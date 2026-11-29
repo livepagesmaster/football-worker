@@ -61,7 +61,6 @@
   .sel-item .sel-actions button { font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 5px; cursor: pointer; border: none; min-width: 68px; }
   .btn-edit { background: #dbeafe; color: #1e40af; }
   .btn-remove { background: #fee2e2; color: #b91c1c; }
-  
   .edit-form { padding: 4px 0; }
   .edit-form label { display: block; font-size: 12px; font-weight: 700; color: #555; margin-bottom: 4px; margin-top: 10px; }
   .edit-form input { width: 100%; padding: 9px 12px; border: 1px solid #ddd; border-radius: 7px; font-size: 13px; font-family: inherit; outline: none; }
@@ -70,7 +69,6 @@
   .edit-form .form-actions button { padding: 8px 16px; border: none; border-radius: 7px; font-size: 13px; font-weight: 700; cursor: pointer; }
   .btn-cancel { background: #e5e7eb; color: #444; }
   .btn-apply { background: #2563eb; color: #fff; }
-  
   .modal-foot { padding: 12px 20px; border-top: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #666; }
   .modal-foot .danger { background: #fee2e2; color: #b91c1c; border: none; border-radius: 6px; padding: 8px 14px; font-weight: 700; font-size: 13px; cursor: pointer; }
 </style>
@@ -79,7 +77,7 @@
 
 <div id="lock">
   <div class="box">
-    <div class="lock-icon" style="font-size:32px; margin-bottom:10px;">🔒</div>
+    <div style="font-size:32px; margin-bottom:10px;">🔒</div>
     <h1>Match Selector</h1>
     <p style="margin-bottom:20px; font-size:14px; color:#666;">Enter token to unlock</p>
     <input type="password" id="tokenInput" placeholder="ghp_...">
@@ -239,9 +237,7 @@ function renderModalBody() {
   const title = document.getElementById("modalTitle"), foot = document.getElementById("modalFootLeft"), body = document.getElementById("modalBody");
   title.textContent = `My Selection (${selectedMatches.length})`;
   foot.textContent = `${selectedMatches.length} matches selected`;
-
   if (!selectedMatches.length) { body.innerHTML = `<div class="empty" style="padding:20px;">No matches selected yet.</div>`; return; }
-
   body.innerHTML = [...selectedMatches].sort((a,b) => parseStart(a.start) - parseStart(b.start)).map(m => `
       <div class="sel-item">
         <div class="sel-info">
@@ -259,7 +255,6 @@ function renderModalBody() {
 function editMatch(eid) {
   const m = selectedMatches.find(x => String(x.event_id) === String(eid));
   if (!m) return;
-
   const body = document.getElementById("modalBody");
   body.innerHTML = `
     <div class="edit-form">
@@ -275,14 +270,8 @@ function editMatch(eid) {
       <label>League</label>
       <input id="ef-league" type="text" value="${escapeHtml(m.league || "")}">
       <div class="row">
-        <div>
-          <label>Start (ISO)</label>
-          <input id="ef-start" type="text" value="${escapeHtml(m.start || "")}" placeholder="2026-10-16T08:30Z">
-        </div>
-        <div>
-          <label>Duration (hours)</label>
-          <input id="ef-duration" type="text" value="${escapeHtml(String(m.duration ?? "2.2"))}">
-        </div>
+        <div><label>Start (ISO)</label><input id="ef-start" type="text" value="${escapeHtml(m.start || "")}" placeholder="2026-10-16T08:30Z"></div>
+        <div><label>Duration (hours)</label><input id="ef-duration" type="text" value="${escapeHtml(String(m.duration ?? "2.2"))}"></div>
       </div>
       <label>Redirect URL (stream link)</label>
       <input id="ef-redirect" type="text" value="${escapeHtml(m.redirect_url || "")}" placeholder="https://...">
@@ -300,27 +289,20 @@ function applyEdit(eid) {
   const get = id => document.getElementById(id).value.trim();
   selectedMatches[idx] = {
     ...selectedMatches[idx],
-    team1: get("ef-team1"),
-    team1_logo: get("ef-team1_logo"),
-    team2: get("ef-team2"),
-    team2_logo: get("ef-team2_logo"),
-    league: get("ef-league"),
-    start: get("ef-start"),
+    team1: get("ef-team1"), team1_logo: get("ef-team1_logo"),
+    team2: get("ef-team2"), team2_logo: get("ef-team2_logo"),
+    league: get("ef-league"), start: get("ef-start"),
     duration: parseFloat(get("ef-duration")) || 2.2,
-    redirect_url: get("ef-redirect"),
-    _custom: true,
+    redirect_url: get("ef-redirect"), _custom: true,
   };
-  pendingSave = true;
-  renderModalBody();
-  updateMySelButton();
-  toast("Updated — click Save to apply");
+  pendingSave = true; renderModalBody(); updateMySelButton(); toast("Updated — click Save to apply");
 }
 
 function removeFromSelection(eid) { selectedIds.delete(String(eid)); selectedMatches = selectedMatches.filter(s => String(s.event_id) !== String(eid)); pendingSave = true; updateCounter(); updateMySelButton(); renderModalBody(); render(); }
 function clearAllSelection() { if (!selectedMatches.length) return; if (!confirm(`Clear all ${selectedMatches.length} selected matches?`)) return; selectedIds.clear(); selectedMatches = []; pendingSave = true; updateCounter(); updateMySelButton(); renderModalBody(); render(); toast("Cleared — click Save to apply"); }
 
 /* ============================================================
-   SAVE with AUTO-FILL from ppv.st + ColaTV (no MD5, no repo change)
+   SAVE — auto-fills links.json from ppv.st + ColaTV (raw URLs only)
    ============================================================ */
 async function saveSelection() {
   const token = getToken();
@@ -329,17 +311,12 @@ async function saveSelection() {
   const btn = document.getElementById("saveBtn");
   btn.disabled = true; btn.textContent = "Auto-filling…";
 
-  // ---------- Load existing links.json ----------
   let links = {};
   try {
-    const r = await fetch(
-      `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/data/links.json?t=${Date.now()}`,
-      { cache: "no-store" }
-    );
+    const r = await fetch(`https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/data/links.json?t=${Date.now()}`, { cache: "no-store" });
     if (r.ok) links = await r.json();
   } catch {}
 
-  // ---------- Fetch both link sources ----------
   const [ppvR, colaR] = await Promise.allSettled([
     fetch("https://api.ppv.st/api/streams?t=" + Date.now(), { cache: "no-store" }).then(r => r.json()),
     fetch("https://api20.colatv88xd.cc/api/matches?t=" + Date.now(), { cache: "no-store" }).then(r => r.json())
@@ -354,19 +331,11 @@ async function saveSelection() {
     colaMatches = Object.values(colaR.value.data).flat();
   }
 
-  // ---------- Helpers ----------
   const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .replace(/\b(fc|cf|afc|sc|ac|club|de|the)\b/g, " ")
     .replace(/\bunited\b/g, "utd")
     .replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 
-  const parseMFTime = t => {
-    if (!t) return new Date(0);
-    const m = String(t).match(/^(\d{2})\/(\d{2})\/(\d{2})\s+(\d{2}):(\d{2}):(\d{2})/);
-    if (!m) return new Date(t);
-    return new Date(2000 + parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10),
-                    parseInt(m[4], 10), parseInt(m[5], 10), parseInt(m[6], 10));
-  };
   const startTs = iso => Math.floor(new Date(iso).getTime() / 1000);
 
   const ppvTeams = name => {
@@ -410,16 +379,11 @@ async function saveSelection() {
     return bestScore >= 5 ? best : null;
   };
 
-  // ---------- Write links for each selected match ----------
   selectedMatches.forEach((mf, idx) => {
-    // Slug MUST match build_feed.py generation
     const t1Raw = (mf.team1 || "match").trim();
     const baseSlug = t1Raw.split(" ")[0].toLowerCase().replace(/[^a-z0-9]/g, "") || "match";
     const earlier = selectedMatches.slice(0, idx);
-    const sameBaseCount = earlier.filter(x => {
-      const s = (x.team1 || "match").trim().split(" ")[0].toLowerCase().replace(/[^a-z0-9]/g, "") || "match";
-      return s === baseSlug;
-    }).length;
+    const sameBaseCount = earlier.filter(x => ((x.team1 || "match").trim().split(" ")[0].toLowerCase().replace(/[^a-z0-9]/g, "") || "match") === baseSlug).length;
     const matchSlug = sameBaseCount > 0 ? `${baseSlug}-${sameBaseCount + 1}` : baseSlug;
 
     const existing = links[matchSlug] || {};
@@ -427,44 +391,60 @@ async function saveSelection() {
 
     const ppv = findPpv(mf);
     const ppvMain = ppv[0]?.iframe || null;
-    const ppvSub = ppv[0]?.substreams?.[0]?.iframe || ppvMain;
+    const ppvSub  = ppv[0]?.substreams?.[0]?.iframe || ppvMain;
     const ppvExtra = ppv.slice(1);
 
     const cola = findCola(mf);
-    const PLAYER = "https://hlsplayers.pages.dev/player3?url=";
-    const cleanCola = u => { if (!u) return null; const q = u.indexOf("?"); return q !== -1 ? u.substring(0, q) : u; };
-    const colaMain = cola?.videoUrl ? `${PLAYER}${cleanCola(cola.videoUrl)}` : null;
+    // RAW URLs — no wrapper, no query strip
+    const colaMain = cola?.videoUrl || null;
     const colaAnchors = (cola?.anchorAppointmentVoList || [])
       .filter(a => a && a.playStreamAddress2)
-      .map(a => `${PLAYER}${cleanCola(a.playStreamAddress2)}`);
+      .map(a => a.playStreamAddress2);
 
+    // Build proposals for 9 slots
     const proposals = [
       ppvMain ? { type: "iframe", url: ppvMain } : null,
       (ppvSub || ppvMain) ? { type: "iframe", url: ppvSub || ppvMain } : null,
-      colaMain ? { type: "redirect", url: colaMain } : null,
-      colaAnchors[0] ? { type: "redirect", url: colaAnchors[0] } : null,
-      colaAnchors[1] ? { type: "redirect", url: colaAnchors[1] } : null,
+      colaMain ? { type: "hls", url: colaMain } : null,
+      colaAnchors[0] ? { type: "hls", url: colaAnchors[0] } : null,
+      colaAnchors[1] ? { type: "hls", url: colaAnchors[1] } : null,
       ppvExtra[0]?.iframe ? { type: "iframe", url: ppvExtra[0].iframe } : null,
       ppvExtra[1]?.iframe ? { type: "iframe", url: ppvExtra[1].iframe } : null,
-      colaAnchors[2] ? { type: "redirect", url: colaAnchors[2] } : null,
+      colaAnchors[2] ? { type: "hls", url: colaAnchors[2] } : null,
       ppvExtra[2]?.iframe ? { type: "iframe", url: ppvExtra[2].iframe } : null
     ];
 
+    // Count non-null proposals
+    const nonNull = proposals.filter(Boolean);
+
+    if (nonNull.length === 0) {
+      // nothing found — leave existing untouched
+      links[matchSlug] = slot;
+      return;
+    }
+
+    if (nonNull.length === 1) {
+      // exactly one link → put in common, clear link1..link9
+      slot.common = nonNull[0];
+      for (let i = 1; i <= 9; i++) slot[`link${i}`] = null;
+      links[matchSlug] = slot;
+      return;
+    }
+
+    // 2+ links → fill link1..link9, common untouched (preserve any manual common)
     for (let i = 0; i < 9; i++) {
       const key = `link${i + 1}`;
       const prop = proposals[i];
       if (!prop) continue;
       const cur = slot[key];
       const curUrl = cur ? (typeof cur === "string" ? cur : (cur.url || "")) : "";
-      if (!curUrl) slot[key] = prop;
+      if (!curUrl) slot[key] = prop;   // only fill empty
     }
-
     links[matchSlug] = slot;
   });
 
   btn.textContent = "Saving…";
 
-  // ---------- Push links.json ----------
   const linksPath = "data/links.json";
   const linksApi = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${linksPath}`;
   const linksContent = btoa(unescape(encodeURIComponent(JSON.stringify(links, null, 2))));
@@ -478,13 +458,11 @@ async function saveSelection() {
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       message: "Auto-fill links for selected matches",
-      content: linksContent,
-      branch: BRANCH,
+      content: linksContent, branch: BRANCH,
       ...(linksSha ? { sha: linksSha } : {})
     })
   }).catch(() => {});
 
-  // ---------- Push selected.json ----------
   const payload = { matches: selectedMatches, updated_at: new Date().toISOString() };
   const content = btoa(unescape(encodeURIComponent(JSON.stringify(payload, null, 2))));
   let sha;
@@ -497,17 +475,10 @@ async function saveSelection() {
     const r = await fetch(API_BASE, {
       method: "PUT",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        message: "Update selection",
-        content,
-        branch: BRANCH,
-        ...(sha ? { sha } : {})
-      })
+      body: JSON.stringify({ message: "Update selection", content, branch: BRANCH, ...(sha ? { sha } : {}) })
     });
-    if (r.ok) {
-      pendingSave = false;
-      toast("Saved — links auto-filled & feed rebuilds in a minute");
-    } else toast("Save failed", true);
+    if (r.ok) { pendingSave = false; toast("Saved — links auto-filled & feed rebuilds in a minute"); }
+    else toast("Save failed", true);
   } catch { toast("Save failed", true); }
   btn.disabled = false; btn.textContent = "Save";
 }
