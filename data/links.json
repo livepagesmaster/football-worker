@@ -1,14 +1,25 @@
 {
-  "newzealand": {
-    "common": {
+  "everton": {
+    "common": null,
+    "link1": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/247-willow"
+      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/eve-liv"
+    },
+    "link2": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/eve-liv_540p"
+    },
+    "link6": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/eve-liv"
+    },
+    "link7": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/eve-liv"
+    },
+    "link9": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/eve-liv"
     }
-  },
-  "pakistan": {
-    "common": null
-  },
-  "australia": {
-    "common": null
   }
 }
