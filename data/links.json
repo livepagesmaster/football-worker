@@ -53,7 +53,10 @@
     "_source": "football"
   },
   "sunderland": {
-    "common": null,
+    "common": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/sun-tot"
+    },
     "link1": {
       "type": "iframe",
       "url": "https://taifood-blog.asia/embed/pl/2026-11-29/sun-tot"
@@ -93,7 +96,10 @@
     "_source": "football"
   },
   "brighton": {
-    "common": null,
+    "common": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/bha-new"
+    },
     "link1": {
       "type": "iframe",
       "url": "https://taifood-blog.asia/embed/pl/2026-11-29/bha-new"
@@ -133,7 +139,10 @@
     "_source": "football"
   },
   "fulham": {
-    "common": null,
+    "common": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/ful-bou"
+    },
     "link1": {
       "type": "iframe",
       "url": "https://taifood-blog.asia/embed/pl/2026-11-29/ful-bou"
