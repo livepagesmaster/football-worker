@@ -1,332 +1,382 @@
-{
-  "australia": {
-    "common": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/247-fox-cricket"
-    },
-    "_source": "cricket",
-    "_start": "2026-11-29T08:15:00.000Z"
-  },
-  "newzealand": {
-    "common": null,
-    "_source": "cricket",
-    "_start": "2026-11-29T22:00:00.000Z"
-  },
-  "pakistan": {
-    "common": {
-      "type": "redirect",
-      "url": "https://yakotv.pages.dev/ddf"
-    },
-    "_source": "cricket",
-    "_start": "2026-11-29T10:00:00.000Z"
-  },
-  "newzealanda": {
-    "common": null,
-    "_source": "cricket",
-    "_start": "2026-12-01T22:00:00.000Z",
-    "link1": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/247-fox-cricket"
-    },
-    "link2": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/247-fox-cricket"
-    }
-  },
-  "newzealandb": {
-    "common": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/247-fox-cricket"
-    },
-    "_source": "cricket",
-    "_start": "2026-12-01T22:00:00.000Z"
-  },
-  "everton": {
-    "common": null,
-    "_source": "football"
-  },
-  "sassuolo": {
-    "common": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/seriea/2026-11-29/sas-nap"
-    },
-    "_source": "football"
-  },
-  "sunderland": {
-    "common": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/sun-tot"
-    },
-    "link1": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/sun-tot"
-    },
-    "link2": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/sun-tot_540p"
-    },
-    "link3": {
-      "type": "hls",
-      "url": "https://live3.hztx2020.com/live/14040182_c117750bd7abdcc5b231fb381285ef31_autoChange.m3u8?auth_key=1795979051-0-0-17bc7fa420fe8333129a0efdd652d226"
-    },
-    "link4": {
-      "type": "hls",
-      "url": "https://live3.hztx2020.com/live/14040182_c117750bd7abdcc5b231fb381285ef31_autoChange.m3u8?auth_key=1795979051-0-0-17bc7fa420fe8333129a0efdd652d226"
-    },
-    "link5": {
-      "type": "hls",
-      "url": "https://live3.hztx2020.com/live/14040182_c117750bd7abdcc5b231fb381285ef31_autoChange.m3u8?auth_key=1795979051-0-0-17bc7fa420fe8333129a0efdd652d226"
-    },
-    "link6": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/sun-tot"
-    },
-    "link7": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/sun-tot"
-    },
-    "link8": {
-      "type": "hls",
-      "url": "https://live3.hztx2020.com/live/14040182_c117750bd7abdcc5b231fb381285ef31_autoChange.m3u8?auth_key=1795979051-0-0-17bc7fa420fe8333129a0efdd652d226"
-    },
-    "link9": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/sun-tot"
-    },
-    "_source": "football"
-  },
-  "brighton": {
-    "common": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/bha-new"
-    },
-    "link1": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/bha-new"
-    },
-    "link2": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/bha-new_540p"
-    },
-    "link3": {
-      "type": "hls",
-      "url": "https://live1.hztx2020.com/live/14040174_d555116787968f9201334ac4a97a5b2b_autoChange.m3u8?auth_key=1795979051-0-0-643259bb38a2baaa6d42c04c3ec8ba37"
-    },
-    "link4": {
-      "type": "hls",
-      "url": "https://live1.hztx2020.com/live/14040174_d555116787968f9201334ac4a97a5b2b_autoChange.m3u8?auth_key=1795979051-0-0-643259bb38a2baaa6d42c04c3ec8ba37"
-    },
-    "link5": {
-      "type": "hls",
-      "url": "https://live1.hztx2020.com/live/14040174_d555116787968f9201334ac4a97a5b2b_autoChange.m3u8?auth_key=1795979051-0-0-643259bb38a2baaa6d42c04c3ec8ba37"
-    },
-    "link6": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/bha-new"
-    },
-    "link7": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/bha-new"
-    },
-    "link8": {
-      "type": "hls",
-      "url": "https://live1.hztx2020.com/live/14040174_d555116787968f9201334ac4a97a5b2b_autoChange.m3u8?auth_key=1795979051-0-0-643259bb38a2baaa6d42c04c3ec8ba37"
-    },
-    "link9": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/bha-new"
-    },
-    "_source": "football"
-  },
-  "fulham": {
-    "common": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/ful-bou"
-    },
-    "link1": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/ful-bou"
-    },
-    "link2": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/ful-bou_540p"
-    },
-    "link3": {
-      "type": "hls",
-      "url": "https://live2.hztx2020.com/live/14040177_74cf40958e4400c7626628c0e2fceda0_autoChange.m3u8?auth_key=1795979051-0-0-3ad97308ca9a963106f93127045edde5"
-    },
-    "link4": {
-      "type": "hls",
-      "url": "https://live2.hztx2020.com/live/14040177_74cf40958e4400c7626628c0e2fceda0_autoChange.m3u8?auth_key=1795979051-0-0-3ad97308ca9a963106f93127045edde5"
-    },
-    "link5": {
-      "type": "hls",
-      "url": "https://live2.hztx2020.com/live/14040177_74cf40958e4400c7626628c0e2fceda0_autoChange.m3u8?auth_key=1795979051-0-0-3ad97308ca9a963106f93127045edde5"
-    },
-    "link6": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/ful-bou"
-    },
-    "link7": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/ful-bou"
-    },
-    "link8": {
-      "type": "hls",
-      "url": "https://live2.hztx2020.com/live/14040177_74cf40958e4400c7626628c0e2fceda0_autoChange.m3u8?auth_key=1795979051-0-0-3ad97308ca9a963106f93127045edde5"
-    },
-    "link9": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/ful-bou"
-    },
-    "_source": "football"
-  },
-  "deportivo": {
-    "common": null,
-    "link1": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/laliga/2026-11-29/dep-bar"
-    },
-    "link2": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/laliga/2026-11-29/dep-bar_540p"
-    },
-    "link3": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/07428422.m3u8"
-    },
-    "link4": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/07428422.m3u8"
-    },
-    "link5": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/07428422.m3u8"
-    },
-    "link6": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/laliga/2026-11-29/dep-bar"
-    },
-    "link7": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/laliga/2026-11-29/dep-bar"
-    },
-    "link8": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/07428422.m3u8"
-    },
-    "link9": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/laliga/2026-11-29/dep-bar"
-    },
-    "_source": "football"
-  },
-  "arsenal": {
-    "common": null,
-    "link1": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/ars-mci"
-    },
-    "link2": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/ars-mci_540p"
-    },
-    "link3": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
-    },
-    "link4": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
-    },
-    "link5": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
-    },
-    "link6": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/ars-mci"
-    },
-    "link7": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/ars-mci"
-    },
-    "link8": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
-    },
-    "link9": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-11-29/ars-mci"
-    },
-    "_source": "football"
-  },
-  "borussia": {
-    "common": null,
-    "link1": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/bundesliga/2026-11-29/dor-b04"
-    },
-    "link2": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/bundesliga/2026-11-29/dor-b04_540p"
-    },
-    "link3": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/07428422.m3u8"
-    },
-    "link4": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/07428422.m3u8"
-    },
-    "link5": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/07428422.m3u8"
-    },
-    "link6": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/bundesliga/2026-11-29/dor-b04"
-    },
-    "link7": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/bundesliga/2026-11-29/dor-b04"
-    },
-    "link8": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/07428422.m3u8"
-    },
-    "link9": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/bundesliga/2026-11-29/dor-b04"
-    },
-    "_source": "football"
-  },
-  "vitria": {
-    "common": {
-      "type": "redirect",
-      "url": "https://sporrtsonline.top/channels/bra/br3.php"
-    },
-    "_source": "football"
-  },
-  "como": {
-    "common": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/seriea/2026-11-29/como-juv"
-    },
-    "_source": "football"
-  },
-  "lyon": {
-    "common": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/16226575.m3u8"
-    },
-    "_source": "football"
-  },
-  "fc": {
-    "common": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/87547578.m3u8"
-    },
-    "_source": "football"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Link Manager</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f5f5f7; color: #222; padding: 20px; }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  #lock { display: flex; align-items: center; justify-content: center; min-height: 80vh; }
+  #lock .box { background: #fff; border: 1px solid #e0e0e0; border-radius: 14px; padding: 32px; width: 100%; max-width: 400px; text-align: center; }
+  #lock input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 12px; }
+  #lock button { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 700; cursor: pointer; }
+  #lock .err { color: #b91c1c; font-size: 12px; margin-top: 10px; display: none; }
+
+  #app { display: none; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .topbar h1 { font-size: 22px; font-weight: 800; }
+  .btn-save { background: #16a34a; color: #fff; padding: 10px 20px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; }
+  .btn-save:disabled { opacity: 0.7; cursor: default; }
+
+  .tabs { display: flex; gap: 10px; margin-bottom: 16px; }
+  .tab { padding: 8px 16px; background: #fff; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; font-weight: 600; color: #555; }
+  .tab.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+
+  .match-item { background: #fff; border: 1px solid #e0e0e0; border-radius: 10px; margin-bottom: 12px; overflow: hidden; }
+  .match-header { padding: 16px; background: #f9fafb; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 10px; }
+  .match-header .title-wrap { flex: 1; min-width: 0; }
+  .match-header h3 { font-size: 16px; margin: 0; }
+  .match-header .meta { font-size: 12px; color: #666; margin-top: 4px; }
+
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 20px;
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .3px;
+    white-space: nowrap; flex-shrink: 0;
   }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .status-red    { background: #fee2e2; color: #b91c1c; }
+  .status-red    .status-dot { background: #dc2626; }
+  .status-green  { background: #dcfce7; color: #15803d; }
+  .status-green  .status-dot { background: #16a34a; }
+  .status-blue   { background: #dbeafe; color: #1d4ed8; }
+  .status-blue   .status-dot { background: #2563eb; }
+  .status-orange { background: #ffedd5; color: #c2410c; }
+  .status-orange .status-dot { background: #ea580c; }
+
+  .match-body { padding: 16px; display: none; }
+  .match-item.open .match-body { display: block; }
+  .input-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
+  .input-group label { display: block; font-size: 12px; font-weight: 700; color: #555; margin-bottom: 6px; }
+  .input-group input { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; outline: none; font-family: inherit; }
+  .input-group input:focus { border-color: #2563eb; }
+  .common-box { margin-bottom: 20px; background: #eff6ff; padding: 12px; border-radius: 8px; border: 1px solid #bfdbfe; }
+  .common-box label { color: #1d4ed8; }
+
+  .empty { text-align: center; padding: 40px; color: #888; background: #fff; border-radius: 10px; border: 1px dashed #ccc; }
+</style>
+</head>
+<body>
+
+<div id="lock">
+  <div class="box">
+    <h1>Link Manager</h1>
+    <p style="margin-bottom:20px; color:#666; font-size:14px;">Enter token to unlock</p>
+    <input type="password" id="tokenInput" placeholder="ghp_...">
+    <button id="unlockBtn">Unlock</button>
+    <div class="err" id="lockErr"></div>
+  </div>
+</div>
+
+<div id="app" class="wrap">
+  <div class="topbar">
+    <h1>Manage Stream Links</h1>
+    <button class="btn-save" id="saveBtn">Save to Cloudflare</button>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('football')">Football</div>
+    <div class="tab" onclick="switchTab('cricket')">Cricket</div>
+    <div class="tab" onclick="switchTab('others')">Others</div>
+  </div>
+
+  <div id="matchesList"></div>
+</div>
+
+<script>
+const EXPECTED_REPO_NAME = "football-worker";
+const TOKEN_KEY = "gh_token_fw";
+const ENV_KEY   = "links_env_v1";
+
+const FEEDS = {
+    football: 'https://football-feed.pages.dev/matchfeed.json',
+    cricket: 'https://live-pages-be0.pages.dev/cricket-feed.json',
+    others: 'https://live-pages-be0.pages.dev/other-feed.json'
+};
+const LINKS_URL = 'https://football-feed.pages.dev/links.json';
+
+let activeMatches = { football: [], cricket: [], others: [] };
+let feedOk = { football: false, cricket: false, others: false };
+let currentLinks = {};
+let currentTab = 'football';
+let matchIdMap = new Map();
+let GITHUB = null;
+let isSaving = false;
+
+function getToken() { return localStorage.getItem(TOKEN_KEY); }
+function getEnv() { try { const raw = localStorage.getItem(ENV_KEY); return raw ? JSON.parse(raw) : null; } catch { return null; } }
+function setEnv(o) { localStorage.setItem(ENV_KEY, JSON.stringify(o)); }
+function clearEnv() { localStorage.removeItem(ENV_KEY); clearToken(); }
+function clearToken() { localStorage.removeItem(TOKEN_KEY); }
+function apiBase() { return `https://api.github.com/repos/${GITHUB.owner}/${GITHUB.repo}/contents/`; }
+
+function hashStr(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return (h>>>0).toString(36).slice(0,5);}
+function getBaseMatchId(m){ if(m.id) return String(m.id); const fw=(m.team1?.name||'match').split(' ')[0].toLowerCase().replace(/[^a-z0-9]/g,''); return fw||'match'; }
+function getMatchSignature(m){ return [m.team1?.name||'',m.team2?.name||'',m.time||'',m.league||'',m.type||''].join('|'); }
+function assignUniqueIds(){
+    matchIdMap=new Map(); const used=new Set();
+    Object.keys(activeMatches).forEach(tab=>{
+        activeMatches[tab].forEach(m=>{
+            const base=getBaseMatchId(m); let cand=base;
+            if(used.has(cand)){
+                const suf=hashStr(getMatchSignature(m)); cand=`${base}-${suf}`;
+                let n=2; while(used.has(cand)){ cand=`${base}-${suf}-${n}`; n++; }
+            }
+            used.add(cand); matchIdMap.set(m,cand);
+        });
+    });
 }
+function getUniqueMatchId(m){ return matchIdMap.get(m)||getBaseMatchId(m); }
+
+async function ghFetch(url,token){ return fetch(url,{headers:{Authorization:`Bearer ${token}`}}); }
+async function discoverRepo(token){
+    const uRes=await ghFetch("https://api.github.com/user",token); if(!uRes.ok) return null;
+    const user=await uRes.json(); const owner=user.login;
+    const rRes=await ghFetch(`https://api.github.com/user/repos?per_page=100&type=owner`,token); if(!rRes.ok) return null;
+    const repos=await rRes.json(); if(!Array.isArray(repos)) return null;
+    const match=repos.find(r=>r&&r.name===EXPECTED_REPO_NAME); if(!match) return null;
+    return { owner, repo: match.name, branch: match.default_branch||"main", token };
+}
+async function unlock(){
+    const token=document.getElementById("tokenInput").value.trim();
+    const errEl=document.getElementById("lockErr"); errEl.style.display="none";
+    if(!token){ errEl.textContent="Token is required."; errEl.style.display="block"; return; }
+    const btn=document.getElementById("unlockBtn"); btn.disabled=true; btn.textContent="Checking…";
+    const env=await discoverRepo(token);
+    btn.disabled=false; btn.textContent="Unlock";
+    if(!env){ errEl.textContent="Token can't access the expected repo."; errEl.style.display="block"; return; }
+    GITHUB=env; setEnv(env); localStorage.setItem(TOKEN_KEY,token); showApp();
+}
+document.getElementById("unlockBtn").onclick=unlock;
+document.getElementById("tokenInput").addEventListener("keydown",e=>{ if(e.key==="Enter") unlock(); });
+function showApp(){ document.getElementById("lock").style.display="none"; document.getElementById("app").style.display="block"; loadData(); }
+
+async function loadData(){
+    try{
+        const [fb,cr,ot,linksRes]=await Promise.all([
+            fetch(FEEDS.football+"?t="+Date.now()).then(r=>r.json()).catch(()=>null),
+            fetch(FEEDS.cricket+"?t="+Date.now()).then(r=>r.json()).catch(()=>null),
+            fetch(FEEDS.others+"?t="+Date.now()).then(r=>r.json()).catch(()=>null),
+            fetch(LINKS_URL+"?t="+Date.now()).catch(()=>null)
+        ]);
+
+        // LOAD GUARD: if links.json can't be read, do NOT proceed.
+        if(!linksRes || !linksRes.ok){
+            document.getElementById("matchesList").innerHTML='<div class="empty">Could not load links.json — reload the page before saving.</div>';
+            return;
+        }
+        currentLinks = await linksRes.json();
+        if(!currentLinks || typeof currentLinks !== "object") currentLinks = {};
+
+        // Track which feeds loaded successfully this run. Prune uses this.
+        feedOk.football = !!(fb && Array.isArray(fb.matches));
+        feedOk.cricket  = !!(cr && Array.isArray(cr.matches));
+        feedOk.others   = !!(ot && Array.isArray(ot.matches));
+
+        activeMatches.football = feedOk.football ? fb.matches : [];
+        activeMatches.cricket  = feedOk.cricket  ? cr.matches : [];
+        activeMatches.others   = feedOk.others   ? ot.matches : [];
+
+        assignUniqueIds(); renderList();
+    }catch(e){ console.error(e); document.getElementById("matchesList").innerHTML='<div class="empty">Failed to load matches.</div>'; }
+}
+function switchTab(tab){
+    currentTab=tab;
+    document.querySelectorAll('.tab').forEach((el,i)=>el.classList.toggle('active',['football','cricket','others'][i]===tab));
+    renderList();
+}
+
+function detectLinkType(url){ if(!url) return 'redirect'; const u=url.toLowerCase(); if(u.includes('.m3u8')) return 'hls'; if(u.includes('<iframe')||u.includes('embed')||u.includes('player')||u.includes('streamtape')) return 'iframe'; return 'redirect'; }
+function isPpv(url,type){ const u=String(url||'').toLowerCase(); if(u.includes('taifood-blog.asia')) return true; if(u.includes('ppvservices')||u.includes('ppv.st')) return true; if(type==='iframe') return true; return false; }
+function isCola(url,type){ const u=String(url||'').toLowerCase(); if(u.includes('colatv')) return true; if((type==='redirect'||type==='hls')&&!isPpv(u,type)) return true; return false; }
+function classifyLinks(mid){
+    const saved=currentLinks[mid]||{};
+    const items=[];
+    for(let i=1;i<=9;i++){ const v=saved[`link${i}`]; if(!v) continue; const u=typeof v==='string'?v:(v.url||''); if(u) items.push({url:u,type:v.type||detectLinkType(u)}); }
+    const c=saved.common; const cu=c?(typeof c==='string'?c:(c.url||'')):''; if(cu) items.push({url:cu,type:c.type||detectLinkType(cu)});
+    if(!items.length) return 'red';
+    let hc=false,hp=false;
+    items.forEach(e=>{ if(isCola(e.url,e.type)) hc=true; if(isPpv(e.url,e.type)) hp=true; });
+    if(hc&&hp) return 'green'; if(hp) return 'blue'; if(hc) return 'orange'; return 'red';
+}
+function statusPill(kind){
+    const m={red:{c:'status-red',l:'Empty'},green:{c:'status-green',l:'Cola + PPV'},blue:{c:'status-blue',l:'PPV only'},orange:{c:'status-orange',l:'Cola only'}}[kind]||{c:'status-red',l:'Empty'};
+    return `<span class="status-pill ${m.c}"><span class="status-dot"></span>${m.l}</span>`;
+}
+
+function renderList(){
+    const container=document.getElementById("matchesList");
+    const matches=activeMatches[currentTab];
+    if(matches.length===0){ container.innerHTML=`<div class="empty">No ${currentTab} matches on widget right now.</div>`; return; }
+    const isFootball=currentTab==='football';
+    const slotCount = isFootball ? 9 : 7;
+
+    container.innerHTML=matches.map(m=>{
+        const matchId=getUniqueMatchId(m); const safeId=matchId.replace(/[^a-zA-Z0-9]/g,'');
+        const saved=currentLinks[matchId]||{};
+        const pillHtml = isFootball ? statusPill(classifyLinks(matchId)) : '';
+
+        let rows='';
+        for(let i=1;i<=slotCount;i++){
+            const lo=saved[`link${i}`]||{url:''};
+            const lUrl=typeof lo==='string'?lo:(lo.url||'');
+            rows+=`<div class="input-group">
+                <label>Link ${i}</label>
+                <input type="text" id="link${i}-${safeId}" data-mid="${matchId}" data-slot="link${i}"
+                       value="${lUrl}" placeholder="Paste link here"
+                       oninput="onInputChange(this)">
+            </div>`;
+        }
+        const commonUrl=saved.common?.url||(typeof saved.common==='string'?saved.common:'');
+
+        return `<div class="match-item" id="card-${safeId}" data-mid="${matchId}">
+            <div class="match-header" onclick="toggleItem('${safeId}')">
+                <div class="title-wrap">
+                    <h3>${m.team1.name} vs ${m.team2.name}</h3>
+                    <div class="meta">${m.type||m.league} · ${m.time} (ID: ${matchId})</div>
+                </div>
+                ${pillHtml}
+                <span>▼</span>
+            </div>
+            <div class="match-body">
+                <div class="common-box">
+                    <div class="input-group">
+                        <label>Common Link (Overrides all ${slotCount} links below)</label>
+                        <input type="text" id="common-${safeId}" data-mid="${matchId}" data-slot="common"
+                               value="${commonUrl}" placeholder="Paste common link here..."
+                               oninput="onInputChange(this)">
+                    </div>
+                </div>
+                <div class="input-grid">${rows}</div>
+            </div>
+        </div>`;
+    }).join("");
+}
+window.toggleItem=function(safeId){ document.getElementById(`card-${safeId}`).classList.toggle('open'); };
+window.onInputChange=function(input){
+    const mid=input.dataset.mid, slot=input.dataset.slot, url=input.value.trim();
+    if(!currentLinks[mid]) currentLinks[mid]={};
+
+    if(url) currentLinks[mid][slot]={type:detectLinkType(url),url};
+    else { if(slot==='common') currentLinks[mid][slot]=null; else delete currentLinks[mid][slot]; }
+
+    if(currentTab!=='football') return;
+    const safeId=mid.replace(/[^a-zA-Z0-9]/g,'');
+    const card=document.getElementById(`card-${safeId}`);
+    if(!card) return;
+    const pill=card.querySelector('.status-pill');
+    if(pill){ const tmp=document.createElement('div'); tmp.innerHTML=statusPill(classifyLinks(mid)); pill.replaceWith(tmp.firstChild); }
+};
+
+document.getElementById("saveBtn").onclick=async()=>{
+    if(!GITHUB||isSaving) return;
+    isSaving=true;
+    const btn=document.getElementById("saveBtn");
+    btn.textContent="Saving..."; btn.disabled=true;
+
+    // Write field values from all three tabs into currentLinks, tagging source.
+    const allMatches=[...activeMatches.football,...activeMatches.cricket,...activeMatches.others];
+    allMatches.forEach(m=>{
+        const mid=getUniqueMatchId(m); const safeId=mid.replace(/[^a-zA-Z0-9]/g,'');
+        if(!document.getElementById(`common-${safeId}`)) return;
+        if(!currentLinks[mid]) currentLinks[mid]={};
+
+        let source = null;
+        if (activeMatches.football.includes(m)) source = 'football';
+        else if (activeMatches.cricket.includes(m)) source = 'cricket';
+        else if (activeMatches.others.includes(m)) source = 'others';
+
+        if (source) currentLinks[mid]._source = source;
+
+        const c=document.getElementById(`common-${safeId}`).value.trim();
+        currentLinks[mid].common=c?{type:detectLinkType(c),url:c}:null;
+        for(let i=1;i<=9;i++){
+            const el=document.getElementById(`link${i}-${safeId}`);
+            if(!el) continue;
+            const url=el.value.trim();
+            if(url) currentLinks[mid][`link${i}`]={type:detectLinkType(url),url};
+            else delete currentLinks[mid][`link${i}`];
+        }
+    });
+
+    // CLEANUP — your rule: in feed → keep; not in feed → delete.
+    // Per source, only when that feed loaded successfully this run.
+    // Untagged orphans: delete only if in NO feed AND all three feeds loaded OK.
+    const footballIds = new Set(activeMatches.football.map(m => getUniqueMatchId(m)));
+    const cricketIds  = new Set(activeMatches.cricket.map(m => getUniqueMatchId(m)));
+    const otherIds    = new Set(activeMatches.others.map(m => getUniqueMatchId(m)));
+    const allFeedsOk  = feedOk.football && feedOk.cricket && feedOk.others;
+
+    Object.keys(currentLinks).forEach(k => {
+        const entry = currentLinks[k] || {};
+        const inFootball = footballIds.has(k);
+        const inCricket  = cricketIds.has(k);
+        const inOthers   = otherIds.has(k);
+
+        // 1. Football: delete stale tagged entries no longer selected.
+        if (entry._source === 'football' || inFootball) {
+            if (!inFootball) delete currentLinks[k];
+            return;
+        }
+
+        // 2. Cricket: keep if in feed; delete if not (only when feed loaded OK).
+        if (entry._source === 'cricket') {
+            if (!inCricket && feedOk.cricket) delete currentLinks[k];
+            return;
+        }
+
+        // 3. Others: same rule.
+        if (entry._source === 'others') {
+            if (!inOthers && feedOk.others) delete currentLinks[k];
+            return;
+        }
+
+        // 4. Untagged orphan: delete only if in NO feed and all feeds loaded OK.
+        if (!inFootball && !inCricket && !inOthers && allFeedsOk) {
+            delete currentLinks[k];
+            return;
+        }
+
+        // 5. Anything else → leave alone.
+    });
+
+    try{
+        const token=GITHUB.token;
+        const content=btoa(unescape(encodeURIComponent(JSON.stringify(currentLinks,null,2))));
+        const filePath="data/links.json";
+
+        const getRes=await fetch(`${apiBase()}${filePath}?ref=${GITHUB.branch}`,{headers:{Authorization:`Bearer ${token}`}});
+        let sha; if(getRes.ok){ const j=await getRes.json(); sha=j.sha; }
+
+        const putRes=await fetch(`${apiBase()}${filePath}`,{
+            method:"PUT",
+            headers:{Authorization:`Bearer ${token}`,"Content-Type":"application/json"},
+            body:JSON.stringify({message:"Update stream links",content,branch:GITHUB.branch,sha})
+        });
+
+        if(putRes.ok){
+            btn.textContent="Saved!";
+            setTimeout(()=>{ btn.textContent="Save to Cloudflare"; btn.disabled=false; }, 1200);
+        } else {
+            alert("Failed to save links.");
+            btn.textContent="Save to Cloudflare"; btn.disabled=false;
+        }
+    }catch(e){ console.error(e); alert("Network error."); btn.textContent="Save to Cloudflare"; btn.disabled=false; }
+    finally{ isSaving=false; }
+};
+
+(async function boot(){
+    const savedEnv=getEnv();
+    const savedToken=getToken();
+    if(savedEnv&&savedEnv.owner&&savedEnv.repo&&savedEnv.token){
+        const ok=(await ghFetch(`https://api.github.com/repos/${savedEnv.owner}/${savedEnv.repo}`,savedEnv.token)).ok;
+        if(ok){ GITHUB=savedEnv; showApp(); return; } clearEnv();
+    }
+    if(savedToken){ const env=await discoverRepo(savedToken); if(env){ GITHUB=env; setEnv(env); showApp(); return; } clearToken(); }
+})();
+</script>
+</body>
+</html>
