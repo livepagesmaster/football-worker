@@ -13,7 +13,10 @@
     "_start": "2026-11-29T22:00:00.000Z"
   },
   "pakistan": {
-    "common": null,
+    "common": {
+      "type": "redirect",
+      "url": "https://yakotv.pages.dev/ddf"
+    },
     "_source": "cricket",
     "_start": "2026-11-29T10:00:00.000Z"
   },
