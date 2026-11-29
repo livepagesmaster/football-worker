@@ -16,5 +16,11 @@
       "type": "iframe",
       "url": "https://taifood-blog.asia/embed/247-fox-cricket"
     }
+  },
+  "newzealanda": {
+    "common": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/247-fox-cricket"
+    }
   }
 }
