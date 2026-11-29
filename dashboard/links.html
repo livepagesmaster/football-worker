@@ -248,8 +248,11 @@ window.toggleItem=function(safeId){ document.getElementById(`card-${safeId}`).cl
 window.onInputChange=function(input){
     const mid=input.dataset.mid, slot=input.dataset.slot, url=input.value.trim();
     if(!currentLinks[mid]) currentLinks[mid]={};
+    
+    // If field is cleared -> delete the key
     if(url) currentLinks[mid][slot]={type:detectLinkType(url),url};
     else { if(slot==='common') currentLinks[mid][slot]=null; else delete currentLinks[mid][slot]; }
+
     if(currentTab!=='football') return;
     const safeId=mid.replace(/[^a-zA-Z0-9]/g,'');
     const card=document.getElementById(`card-${safeId}`);
@@ -275,11 +278,13 @@ document.getElementById("saveBtn").onclick=async()=>{
             const el=document.getElementById(`link${i}-${safeId}`);
             if(!el) continue;
             const url=el.value.trim();
+            // If input cleared -> delete the link key so it disappears from links.json
             if(url) currentLinks[mid][`link${i}`]={type:detectLinkType(url),url};
             else delete currentLinks[mid][`link${i}`];
         }
     });
 
+    // Remove keys from links.json whose match ID is not in the current active widgets
     const validIds=new Set(allMatches.map(m=>getUniqueMatchId(m)));
     Object.keys(currentLinks).forEach(k=>{ if(!validIds.has(k)) delete currentLinks[k]; });
 
