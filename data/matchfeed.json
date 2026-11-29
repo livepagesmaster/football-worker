@@ -30,9 +30,21 @@
           "type": "iframe",
           "url": "https://taifood-blog.asia/embed/pl/2026-11-29/eve-liv_540p"
         },
-        null,
-        null,
-        null,
+        {
+          "label": "Link 1",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/33982309.m3u8"
+        },
+        {
+          "label": "Link 2",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/33982309.m3u8"
+        },
+        {
+          "label": "Link 3",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/33982309.m3u8"
+        },
         {
           "label": "Link 4",
           "type": "iframe",
@@ -43,11 +55,133 @@
           "type": "iframe",
           "url": "https://taifood-blog.asia/embed/pl/2026-11-29/eve-liv"
         },
-        null,
+        {
+          "label": "Link 6",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/33982309.m3u8"
+        },
         {
           "label": "Link 7",
           "type": "iframe",
           "url": "https://taifood-blog.asia/embed/pl/2026-11-29/eve-liv"
+        }
+      ]
+    },
+    {
+      "id": "deportivo",
+      "team1": {
+        "name": "Deportivo A Coruña",
+        "img": "https://img.singhs.com.np/team/9783.png",
+        "img_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/9783.png",
+        "code": "DAC"
+      },
+      "team2": {
+        "name": "Barcelona",
+        "img": "https://img.singhs.com.np/team/8634.png",
+        "img_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/8634.png",
+        "code": "BAR"
+      },
+      "time": "26/11/29 21:00:00",
+      "status": "Upcoming",
+      "endTime": 2.2,
+      "type": "LaLiga",
+      "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=deportivo",
+      "links": [
+        {
+          "label": "Smooth",
+          "type": "iframe",
+          "url": "https://taifood-blog.asia/embed/laliga/2026-11-29/dep-bar"
+        },
+        {
+          "label": "HD",
+          "type": "iframe",
+          "url": "https://taifood-blog.asia/embed/laliga/2026-11-29/dep-bar_540p"
+        },
+        {
+          "label": "Link 1",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/07428422.m3u8"
+        },
+        {
+          "label": "Link 2",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/07428422.m3u8"
+        },
+        {
+          "label": "Link 3",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/07428422.m3u8"
+        },
+        {
+          "label": "Link 4",
+          "type": "iframe",
+          "url": "https://taifood-blog.asia/embed/laliga/2026-11-29/dep-bar"
+        },
+        {
+          "label": "Link 5",
+          "type": "iframe",
+          "url": "https://taifood-blog.asia/embed/laliga/2026-11-29/dep-bar"
+        },
+        {
+          "label": "Link 6",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/07428422.m3u8"
+        },
+        {
+          "label": "Link 7",
+          "type": "iframe",
+          "url": "https://taifood-blog.asia/embed/laliga/2026-11-29/dep-bar"
+        }
+      ]
+    },
+    {
+      "id": "vitria",
+      "team1": {
+        "name": "Vitória",
+        "img": "https://img.singhs.com.np/team/7733.png",
+        "img_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/7733.png",
+        "code": "VIT"
+      },
+      "team2": {
+        "name": "Santos",
+        "img": "https://img.singhs.com.np/team/8514.png",
+        "img_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/8514.png",
+        "code": "SAN"
+      },
+      "time": "26/11/30 00:45:00",
+      "status": "Upcoming",
+      "endTime": 2.2,
+      "type": "Série A",
+      "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=vitria",
+      "links": [
+        {
+          "label": "Smooth",
+          "type": "iframe",
+          "url": "https://taifood-blog.asia/embed/eredivisie/2026-11-29/nec-twe"
+        },
+        {
+          "label": "HD",
+          "type": "iframe",
+          "url": "https://taifood-blog.asia/embed/eredivisie/2026-11-29/nec-twe_540p"
+        },
+        null,
+        null,
+        null,
+        {
+          "label": "Link 4",
+          "type": "iframe",
+          "url": "https://taifood-blog.asia/embed/eredivisie/2026-11-29/nec-twe"
+        },
+        {
+          "label": "Link 5",
+          "type": "iframe",
+          "url": "https://taifood-blog.asia/embed/eredivisie/2026-11-29/nec-twe"
+        },
+        null,
+        {
+          "label": "Link 7",
+          "type": "iframe",
+          "url": "https://taifood-blog.asia/embed/eredivisie/2026-11-29/nec-twe"
         }
       ]
     }
