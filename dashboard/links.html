@@ -3,341 +3,544 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Link Manager</title>
+<title>Football Links Dashboard</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f5f5f7; color: #222; padding: 20px; }
-  .wrap { max-width: 900px; margin: 0 auto; }
-  #lock { display: flex; align-items: center; justify-content: center; min-height: 80vh; }
-  #lock .box { background: #fff; border: 1px solid #e0e0e0; border-radius: 14px; padding: 32px; width: 100%; max-width: 400px; text-align: center; }
-  #lock input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 12px; }
-  #lock button { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 700; cursor: pointer; }
-  
-  #app { display: none; }
-  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-  .topbar h1 { font-size: 22px; font-weight: 800; }
-  .btn-save { background: #16a34a; color: #fff; padding: 10px 20px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; }
-  .btn-save:disabled { opacity: 0.7; cursor: default; }
-  
-  /* TABS */
-  .tabs { display: flex; gap: 10px; margin-bottom: 16px; }
-  .tab { padding: 8px 16px; background: #fff; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; font-weight: 600; color: #555; }
-  .tab.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+  :root {
+    --bg: #f1f5f9; --card: #ffffff; --text: #1e293b; --muted: #64748b;
+    --red: #e11d48; --red-hover: #be123c; --border: #e2e8f0;
+  }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 16px; }
+  .container { max-width: 680px; margin: 0 auto; }
 
-  .match-item { background: #fff; border: 1px solid #e0e0e0; border-radius: 10px; margin-bottom: 12px; overflow: hidden; }
-  .match-header { padding: 16px; background: #f9fafb; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
-  .match-header h3 { font-size: 16px; margin: 0; }
-  .match-header .meta { font-size: 12px; color: #666; margin-top: 4px; }
-  .match-body { padding: 16px; display: none; }
-  .match-item.open .match-body { display: block; }
-  .input-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
-  .input-group label { display: block; font-size: 12px; font-weight: 700; color: #555; margin-bottom: 6px; }
-  .input-group input { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; outline: none; }
-  .common-box { margin-bottom: 20px; background: #eff6ff; padding: 12px; border-radius: 8px; border: 1px solid #bfdbfe; }
-  .common-box label { color: #1d4ed8; }
-  
-  .empty { text-align: center; padding: 40px; color: #888; background: #fff; border-radius: 10px; border: 1px dashed #ccc; }
+  #lock { display: flex; align-items: center; justify-content: center; min-height: 80vh; }
+  #lock .box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px; width: 100%; max-width: 420px; }
+  #lock h1 { margin-bottom: 6px; font-size: 20px; }
+  #lock p { margin-bottom: 20px; font-size: 14px; color: #666; }
+  #lock label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 4px; margin-top: 10px; }
+  #lock input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 13px; outline: none; }
+  #lock input:focus { border-color: #2563eb; }
+  #lock button { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 700; cursor: pointer; margin-top: 16px; }
+  #lock .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  #lock .hint { font-size: 11px; color: #94a3b8; margin-top: 12px; line-height: 1.5; }
+  #lock .err { color: #b91c1c; font-size: 12px; margin-top: 10px; display: none; }
+
+  #app { display: none; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+  .topbar h1 { font-size: 20px; font-weight: 800; }
+  .topbar-right { display: flex; gap: 6px; flex-wrap: wrap; }
+  .btn { padding: 9px 14px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; }
+  .btn-red { background: var(--red); color: #fff; } .btn-red:hover { background: var(--red-hover); }
+  .btn-grey { background: #e2e8f0; color: #334155; }
+  .btn-blue { background: #2563eb; color: #fff; }
+  .btn:disabled { opacity: 0.6; cursor: default; }
+
+  .toolbar { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .toolbar input[type="text"] { flex: 1; min-width: 180px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; outline: none; }
+  .toolbar .count { font-size: 12px; font-weight: 600; color: var(--muted); }
+
+  .info-list { font-size: 12px; color: var(--muted); margin-bottom: 14px; list-style: inside disc; padding: 0 4px; }
+  .info-list li { margin-bottom: 4px; }
+
+  .match-card { background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .match-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+  .match-meta { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+  .match-meta .badge { display: inline-block; padding: 1px 6px; border-radius: 4px; font-family: monospace; font-size: 11px; margin-left: 4px; }
+  .badge-ok { background: #dcfce7; color: #15803d; }
+  .badge-warn { background: #fef3c7; color: #a16207; }
+  .badge-err { background: #fee2e2; color: #b91c1c; }
+
+  .preview { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+  .preview-title { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 10px; text-align: center; }
+  .preview-stack { display: flex; flex-direction: column; gap: 8px; }
+  .preview-btn { display: block; width: 100%; padding: 12px 16px; background: #FF073A; color: #fff; text-align: center; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 14px; transition: background .15s, transform .15s; }
+  .preview-btn:hover { background: #be123c; transform: translateY(-1px); }
+  .preview-btn.disabled { background: #4b5563; opacity: 0.55; cursor: not-allowed; transform: none; }
+
+  .edit-title { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px; }
+  .links-stack { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .link-row { display: flex; align-items: center; gap: 8px; }
+  .link-label { font-size: 11px; font-weight: 700; color: var(--muted); min-width: 56px; text-align: right; }
+  .link-input { flex: 1; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 12px; font-family: inherit; outline: none; background: #f8fafc; }
+  .link-input:focus { border-color: var(--red); background: #fff; }
+  .link-type { font-size: 10px; font-weight: 700; padding: 4px 6px; border-radius: 4px; background: #f1f5f9; color: #475569; min-width: 56px; text-align: center; }
+  .link-type.hls { background: #dcfce7; color: #15803d; }
+  .link-type.iframe { background: #dbeafe; color: #1d4ed8; }
+  .link-type.redirect { background: #fef3c7; color: #a16207; }
+  .link-type.empty { background: #f1f5f9; color: #94a3b8; }
+
+  .card-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px); background: #16a34a; color: #fff; padding: 12px 22px; border-radius: 8px; font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 300; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.error { background: #dc2626; }
+  .empty { text-align: center; padding: 40px 20px; color: var(--muted); background: var(--card); border-radius: 10px; }
 </style>
 </head>
 <body>
 
 <div id="lock">
   <div class="box">
-    <h1>Link Manager</h1>
-    <p style="margin-bottom:20px; color:#666; font-size:14px;">Enter token to unlock</p>
-    <input type="password" id="tokenInput" placeholder="ghp_...">
+    <h1>Football Links</h1>
+    <p>Enter GitHub token + repo details to unlock</p>
+
+    <label>GitHub token</label>
+    <input type="password" id="tokenInput" placeholder="ghp_..." autocomplete="off">
+
+    <div class="row">
+      <div>
+        <label>Repo owner</label>
+        <input type="text" id="ownerInput" placeholder="owner" autocomplete="off">
+      </div>
+      <div>
+        <label>Repo name</label>
+        <input type="text" id="repoInput" placeholder="repo" autocomplete="off">
+      </div>
+    </div>
+
+    <label>Branch</label>
+    <input type="text" id="branchInput" placeholder="main" autocomplete="off">
+
     <button id="unlockBtn">Unlock</button>
+    <div class="err" id="lockErr"></div>
+    <div class="hint">Stored locally in this browser only. Never sent anywhere except github.com.</div>
   </div>
 </div>
 
-<div id="app" class="wrap">
+<div id="app" class="container">
   <div class="topbar">
-    <h1>Manage Stream Links</h1>
-    <button class="btn-save" id="saveBtn">Save to Cloudflare</button>
-  </div>
-  
-  <div class="tabs">
-    <div class="tab active" onclick="switchTab('football')">Football</div>
-    <div class="tab" onclick="switchTab('cricket')">Cricket</div>
-    <div class="tab" onclick="switchTab('others')">Others</div>
+    <h1>🔴 Football Links</h1>
+    <div class="topbar-right">
+      <button class="btn btn-grey" id="refreshBtn">↻ Reload</button>
+      <button class="btn btn-blue" id="genAllBtn">⚡ Generate All</button>
+      <button class="btn btn-red" id="saveBtn">💾 Save to GitHub</button>
+      <button class="btn btn-grey" id="logoutBtn">Lock</button>
+    </div>
   </div>
 
-  <div id="matchesList"></div>
+  <div class="toolbar">
+    <input type="text" id="search" placeholder="Search team or league…" oninput="filterCards()">
+    <span class="count" id="count"></span>
+  </div>
+
+  <ul class="info-list">
+    <li><strong>Smooth</strong> = ppv.st main iframe · <strong>HD</strong> = ppv.st 540p substream (or main if absent)</li>
+    <li><strong>Link 1–3</strong> = ColaTV main + anchors · <strong>Link 4,5,7</strong> = ppv.st extra streams · <strong>Link 6</strong> = ColaTV anchor #3</li>
+    <li>Preview shows exactly what users see. Manual edits preserved — Generate only fills <strong>empty</strong> slots.</li>
+  </ul>
+
+  <div id="results"></div>
 </div>
+
+<div class="toast" id="toast"></div>
 
 <script>
-const REPO_OWNER = "livepagesmaster";
-const REPO_NAME  = "football-worker";
-const BRANCH     = "main";
-const API_BASE   = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/`;
-const TOKEN_KEY  = "gh_token_fw";
+/* ============================================================
+   CONFIG — no repo paths, no MD5. Just public feeds + APIs.
+   ============================================================ */
+const ENV_KEY = "links_dash_env_v1";
 
-const FEEDS = {
-    football: 'https://football-feed.pages.dev/matchfeed.json',
-    cricket: 'https://live-pages-be0.pages.dev/cricket-feed.json',
-    others: 'https://live-pages-be0.pages.dev/other-feed.json'
+function getEnv() {
+  try { const raw = localStorage.getItem(ENV_KEY); return raw ? JSON.parse(raw) : null; }
+  catch { return null; }
+}
+function setEnv(obj) { localStorage.setItem(ENV_KEY, JSON.stringify(obj)); }
+function clearEnv() { localStorage.removeItem(ENV_KEY); }
+
+const CONFIG = {
+  MATCHES_URL: "https://football-feed.pages.dev/matchfeed.json",
+  LINKS_URL:   "https://football-feed.pages.dev/links.json",
+  PPV_API:     "https://api.ppv.st/api/streams",
+  COLATV_API:  "https://api20.colatv88xd.cc/api/matches",
+  TIME_TOLERANCE_MIN: 20,
+  SLOT_LABELS: ["Smooth","HD","Link 1","Link 2","Link 3","Link 4","Link 5","Link 6","Link 7"]
 };
-const LINKS_URL = 'https://football-feed.pages.dev/links.json';
 
-let activeMatches = { football: [], cricket: [], others: [] };
-let currentLinks = {};
-let currentTab = 'football';
-let matchIdMap = new Map(); // match object -> unique id (stable per page load)
+let matchfeed = [];
+let links = {};
+let ppvStreams = [];
+let colatvMatches = [];
+let pendingEdits = {};
+let GITHUB = null; // { owner, repo, branch, token }
 
-function getToken() { return localStorage.getItem(TOKEN_KEY); }
-
-/* ---------------- Unique ID assignment ---------------- */
-
-function hashStr(s) {
-    let h = 0;
-    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
-    return (h >>> 0).toString(36).slice(0, 5);
+function ghApi(path) {
+  return `https://api.github.com/repos/${GITHUB.owner}/${GITHUB.repo}/contents/${path}`;
 }
 
-function getBaseMatchId(m) {
-    if (m.id) return String(m.id);
-    const firstWord = (m.team1?.name || 'match').split(' ')[0].toLowerCase().replace(/[^a-z0-9]/g, '');
-    return firstWord || 'match';
+/* ---------- utils ---------- */
+function toast(msg, isError=false) {
+  const t=document.getElementById("toast");
+  t.textContent=msg; t.classList.toggle("error",isError);
+  t.classList.add("show"); clearTimeout(t._tid);
+  t._tid=setTimeout(()=>t.classList.remove("show"),2600);
 }
+function escapeHtml(s){ if(s==null) return ""; return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
-// Deterministic signature so the same match always gets the same suffixed id across reloads.
-function getMatchSignature(m) {
-    return [
-        m.team1?.name || '',
-        m.team2?.name || '',
-        m.time || '',
-        m.league || '',
-        m.type || ''
-    ].join('|');
+/* ---------- fuzzy matchers ---------- */
+function normalizeName(s){
+  return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/\b(fc|cf|afc|sc|ac|club|de|the)\b/g," ")
+    .replace(/\bunited\b/g,"utd").replace(/\bmunchen\b/g,"munich")
+    .replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
 }
-
-function assignUniqueIds() {
-    matchIdMap = new Map();
-    const used = new Set();
-
-    // Iterate all tabs so collisions across tabs are also prevented
-    Object.keys(activeMatches).forEach(tab => {
-        activeMatches[tab].forEach(m => {
-            const base = getBaseMatchId(m);
-            let candidate = base;
-
-            if (used.has(candidate)) {
-                const sig = getMatchSignature(m);
-                let suffix = hashStr(sig);
-                candidate = `${base}-${suffix}`;
-
-                // Extremely unlikely, but if two identical-signature matches collide, add a counter
-                let n = 2;
-                while (used.has(candidate)) {
-                    candidate = `${base}-${suffix}-${n}`;
-                    n++;
-                }
-            }
-
-            used.add(candidate);
-            matchIdMap.set(m, candidate);
-        });
+function ppvStreamTeams(name){
+  const p=String(name||"").split(/\s+(?:at|vs\.?|v)\s+/i);
+  return p.length<2 ? [normalizeName(name),""] : [normalizeName(p[0]),normalizeName(p[1])];
+}
+function parseMFTime(t){
+  if(!t) return new Date(0);
+  const m=String(t).match(/^(\d{2})\/(\d{2})\/(\d{2})\s+(\d{2}):(\d{2}):(\d{2})/);
+  if(!m) return new Date(t);
+  return new Date(2000+parseInt(m[1],10),parseInt(m[2],10)-1,parseInt(m[3],10),
+                  parseInt(m[4],10),parseInt(m[5],10),parseInt(m[6],10));
+}
+function findBestPpvMatch(mf){
+  if(!ppvStreams.length) return [];
+  const t1=normalizeName(mf.team1?.name), t2=normalizeName(mf.team2?.name);
+  const ko=Math.floor(parseMFTime(mf.time).getTime()/1000);
+  const tol=CONFIG.TIME_TOLERANCE_MIN;
+  const scored=[];
+  ppvStreams.forEach(s=>{
+    const [p1,p2]=ppvStreamTeams(s.name);
+    let score=0;
+    if(p1===t1||p1===t2) score+=2;
+    if(p2===t1||p2===t2) score+=2;
+    [t1,t2].forEach(team=>{
+      if(!team) return;
+      const tokens=team.split(" ").filter(Boolean);
+      if(tokens.some(tk=>p1.includes(tk)||p2.includes(tk))) score+=1;
     });
-}
-
-function getUniqueMatchId(m) {
-    return matchIdMap.get(m) || getBaseMatchId(m);
-}
-
-/* ---------------- Auth ---------------- */
-
-async function unlock() {
-    const token = document.getElementById("tokenInput").value.trim();
-    if(!token) return alert("Enter token");
-    try {
-        const r = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}`, { headers: { Authorization: `Bearer ${token}` } });
-        if(r.ok) { localStorage.setItem(TOKEN_KEY, token); showApp(); }
-        else alert("Invalid token");
-    } catch(e) { alert("Error checking token"); }
-}
-document.getElementById("unlockBtn").onclick = unlock;
-
-function showApp() {
-    document.getElementById("lock").style.display = "none";
-    document.getElementById("app").style.display = "block";
-    loadData();
-}
-
-/* ---------------- Data ---------------- */
-
-async function loadData() {
-    try {
-        const [fb, cr, ot, linksRes] = await Promise.all([
-            fetch(FEEDS.football + "?t=" + Date.now()).then(r => r.json()).catch(()=>null),
-            fetch(FEEDS.cricket + "?t=" + Date.now()).then(r => r.json()).catch(()=>null),
-            fetch(FEEDS.others + "?t=" + Date.now()).then(r => r.json()).catch(()=>null),
-            fetch(LINKS_URL + "?t=" + Date.now()).catch(() => null)
-        ]);
-        
-        activeMatches.football = fb && fb.matches ? fb.matches : [];
-        activeMatches.cricket = cr && cr.matches ? cr.matches : [];
-        activeMatches.others = ot && ot.matches ? ot.matches : [];
-        
-        if(linksRes && linksRes.ok) currentLinks = await linksRes.json();
-        else currentLinks = {};
-        
-        assignUniqueIds();
-        renderList();
-    } catch(e) {
-        console.error(e);
-        document.getElementById("matchesList").innerHTML = '<div class="empty">Failed to load matches.</div>';
+    if(s.starts_at && ko){
+      const d=Math.abs(s.starts_at-ko)/60;
+      if(d<=tol) score+=3; else if(d<=tol*3) score+=1;
     }
+    if((s.category_name||"").toLowerCase().includes("football") &&
+       !(s.category_name||"").toLowerCase().includes("american")) score+=2;
+    if(score>=4) scored.push({stream:s,score});
+  });
+  scored.sort((a,b)=>b.score-a.score);
+  return scored.map(x=>x.stream);
 }
-
-function switchTab(tab) {
-    currentTab = tab;
-    document.querySelectorAll('.tab').forEach((el, i) => {
-        el.classList.toggle('active', ['football', 'cricket', 'others'][i] === tab);
+function findBestColaMatch(mf){
+  if(!colatvMatches.length) return null;
+  const t1=normalizeName(mf.team1?.name), t2=normalizeName(mf.team2?.name);
+  const ko=Math.floor(parseMFTime(mf.time).getTime()/1000);
+  const tol=CONFIG.TIME_TOLERANCE_MIN;
+  let best=null, bestScore=0;
+  colatvMatches.forEach(c=>{
+    const c1=normalizeName(c.homeTeamName), c2=normalizeName(c.awayTeamName);
+    let score=0;
+    if(c1===t1||c1===t2) score+=2;
+    if(c2===t1||c2===t2) score+=2;
+    if((c1===t1&&c2===t2)||(c1===t2&&c2===t1)) score+=3;
+    [t1,t2].forEach(team=>{
+      if(!team) return;
+      const tokens=team.split(" ").filter(Boolean);
+      if(tokens.some(tk=>c1.includes(tk)||c2.includes(tk))) score+=1;
     });
-    renderList();
+    const ck=Number(c.matchTime||0);
+    if(ck && ko){ const d=Math.abs(ck-ko)/60; if(d<=tol) score+=3; }
+    if(score>bestScore){ bestScore=score; best=c; }
+  });
+  return bestScore>=5 ? best : null;
 }
 
-/* ---------------- Rendering ---------------- */
+/* ---------- 9-slot generator (no MD5) ---------- */
+function buildLinkSlots(mf, existing){
+  const slots={};
+  for(let i=1;i<=9;i++){
+    const old=existing[`link${i}`];
+    slots[`link${i}`]=(old && old.url) ? old : null;
+  }
+  const cleanCola=(u)=>{
+    if(!u) return null;
+    const q=u.indexOf("?");
+    return q!==-1?u.substring(0,q):u;
+  };
+  const PLAYER="https://hlsplayers.pages.dev/player3?url=";
 
-function renderList() {
-    const container = document.getElementById("matchesList");
-    const matches = activeMatches[currentTab];
+  const ppvMatches=findBestPpvMatch(mf);
+  const ppvMain=ppvMatches[0]?ppvMatches[0].iframe:null;
+  const ppvSub=ppvMatches[0]?.substreams?.[0]?.iframe||ppvMain;
+  const ppvExtra=ppvMatches.slice(1);
 
-    if(matches.length === 0) {
-        container.innerHTML = `<div class="empty">No ${currentTab} matches on widget right now.</div>`;
-        return;
-    }
+  const cola=findBestColaMatch(mf);
+  const colaMain=cola?.videoUrl?`${PLAYER}${cleanCola(cola.videoUrl)}`:null;
+  const colaAnchors=(cola?.anchorAppointmentVoList||[])
+    .filter(a=>a&&a.playStreamAddress2)
+    .map(a=>`${PLAYER}${cleanCola(a.playStreamAddress2)}`);
 
-    container.innerHTML = matches.map(m => {
-        const matchId = getUniqueMatchId(m);
-        const safeId = matchId.replace(/[^a-zA-Z0-9]/g, '');
-        const saved = currentLinks[matchId] || {};
-        
-        let rowsHtml = '';
-        for(let i=1; i<=7; i++) {
-            const linkObj = saved[`link${i}`] || { url: '' };
-            const lUrl = typeof linkObj === 'string' ? linkObj : (linkObj.url || '');
+  // Slot 1: Smooth = ppv main
+  if(!slots.link1 && ppvMain) slots.link1={type:"iframe",url:ppvMain};
+  // Slot 2: HD = ppv 540p substream (or main if absent)
+  if(!slots.link2 && (ppvSub||ppvMain)) slots.link2={type:"iframe",url:ppvSub||ppvMain};
+  // Slot 3: ColaTV main
+  if(!slots.link3 && colaMain) slots.link3={type:"redirect",url:colaMain};
+  // Slot 4: ColaTV anchor #1
+  if(!slots.link4 && colaAnchors[0]) slots.link4={type:"redirect",url:colaAnchors[0]};
+  // Slot 5: ColaTV anchor #2
+  if(!slots.link5 && colaAnchors[1]) slots.link5={type:"redirect",url:colaAnchors[1]};
+  // Slot 6: ppv extra #1
+  if(!slots.link6 && ppvExtra[0]?.iframe) slots.link6={type:"iframe",url:ppvExtra[0].iframe};
+  // Slot 7: ppv extra #2
+  if(!slots.link7 && ppvExtra[1]?.iframe) slots.link7={type:"iframe",url:ppvExtra[1].iframe};
+  // Slot 8: ColaTV anchor #3
+  if(!slots.link8 && colaAnchors[2]) slots.link8={type:"redirect",url:colaAnchors[2]};
+  // Slot 9: ppv extra #3
+  if(!slots.link9 && ppvExtra[2]?.iframe) slots.link9={type:"iframe",url:ppvExtra[2].iframe};
 
-            rowsHtml += `
-                <div class="input-group">
-                    <label>Link ${i}</label>
-                    <input type="text" id="link${i}-${safeId}" value="${lUrl}" placeholder="Paste link here (m3u8, iframe, or redirect)">
-                </div>
-            `;
-        }
+  return slots;
+}
 
-        const commonUrl = saved.common?.url || (typeof saved.common === 'string' ? saved.common : '');
+/* ---------- data loading ---------- */
+async function fetchJSON(url){
+  const r=await fetch(url+(url.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"});
+  if(!r.ok) throw new Error("HTTP "+r.status);
+  return r.json();
+}
+async function loadAll(){
+  const results=document.getElementById("results");
+  results.innerHTML='<div class="empty">Loading sources…</div>';
+  const [mfR,lkR,ppvR,colaR]=await Promise.allSettled([
+    fetchJSON(CONFIG.MATCHES_URL),
+    fetchJSON(CONFIG.LINKS_URL),
+    fetchJSON(CONFIG.PPV_API),
+    fetchJSON(CONFIG.COLATV_API)
+  ]);
+  matchfeed = mfR.status==="fulfilled"&&Array.isArray(mfR.value.matches)?mfR.value.matches:[];
+  links     = lkR.status==="fulfilled"&&typeof lkR.value==="object"?lkR.value:{};
 
-        return `
-            <div class="match-item" id="card-${safeId}">
-                <div class="match-header" onclick="toggleItem('${safeId}')">
-                    <div>
-                        <h3>${m.team1.name} vs ${m.team2.name}</h3>
-                        <div class="meta">${m.type || m.league} · ${m.time} (ID: ${matchId})</div>
-                    </div>
-                    <span>▼</span>
-                </div>
-                <div class="match-body">
-                    <div class="common-box">
-                        <div class="input-group">
-                            <label>Common Link (Overrides all 7 links below)</label>
-                            <input type="text" id="common-${safeId}" value="${commonUrl}" placeholder="Paste common link here...">
-                        </div>
-                    </div>
-                    <div class="input-grid">
-                        ${rowsHtml}
-                    </div>
-                </div>
-            </div>
-        `;
+  ppvStreams=[];
+  if(ppvR.status==="fulfilled"&&ppvR.value?.streams){
+    ppvR.value.streams.forEach(cat=>(cat.streams||[]).forEach(s=>ppvStreams.push(s)));
+  }
+  colatvMatches=[];
+  if(colaR.status==="fulfilled"&&colaR.value?.data){
+    colatvMatches=Object.values(colaR.value.data).flat();
+  }
+  render();
+}
+
+/* ---------- render ---------- */
+function detectType(url){
+  if(!url) return "empty";
+  const u=String(url).toLowerCase();
+  if(u.includes(".m3u8")) return "hls";
+  if(u.includes("<iframe")||u.includes("embed")||u.includes("player")) return "iframe";
+  return "redirect";
+}
+function getShort(name){
+  if(!name) return "Team";
+  const s=String(name).trim().substring(0,3);
+  return s.charAt(0).toUpperCase()+s.slice(1).toLowerCase();
+}
+
+function render(){
+  const results=document.getElementById("results");
+  const countEl=document.getElementById("count");
+  const football=matchfeed.filter(m=>m&&m.team1&&m.team2);
+  if(!football.length){
+    results.innerHTML='<div class="empty">No matches in matchfeed.json.</div>';
+    countEl.textContent="";
+    return;
+  }
+  results.innerHTML=football.map(m=>{
+    const mid=m.id;
+    const saved=links[mid]||{};
+    const edits=pendingEdits[mid]||{};
+    const merged={...saved,...edits};
+
+    const previewBtns=CONFIG.SLOT_LABELS.map((label,i)=>{
+      const slot=merged[`link${i+1}`];
+      const has=slot&&slot.url;
+      return `<a href="#" class="preview-btn ${has?'':'disabled'}" ${has?`onclick="event.preventDefault(); window.open('${escapeHtml(slot.url)}','_blank','noopener,noreferrer')"`:''}>${escapeHtml(label)} - ${escapeHtml(getShort(m.team1.name))} vs ${escapeHtml(getShort(m.team2.name))}</a>`;
     }).join("");
-}
 
-window.toggleItem = function(safeId) {
-    document.getElementById(`card-${safeId}`).classList.toggle('open');
-}
-
-/* ---------------- Save ---------------- */
-
-function detectLinkType(url) {
-    if (!url) return 'redirect';
-    const lower = url.toLowerCase();
-    if (lower.includes('.m3u8')) return 'hls';
-    if (lower.includes('<iframe') || lower.includes('youtube.com/embed') || lower.includes('player') || lower.includes('embed') || lower.includes('streamtape')) return 'iframe';
-    return 'redirect';
-}
-
-document.getElementById("saveBtn").onclick = () => {
-    const btn = document.getElementById("saveBtn");
-    const oldText = btn.textContent;
-    btn.textContent = "Saving...";
-    btn.disabled = true;
-
-    // Save links for ALL matches across ALL tabs
-    Object.values(activeMatches).flat().forEach(m => {
-        const matchId = getUniqueMatchId(m);
-        const safeId = matchId.replace(/[^a-zA-Z0-9]/g, '');
-        
-        if(document.getElementById(`common-${safeId}`)) {
-            const commonUrl = document.getElementById(`common-${safeId}`).value.trim();
-            
-            const linkData = {
-                common: commonUrl ? { type: detectLinkType(commonUrl), url: commonUrl } : null
-            };
-            
-            for(let i=1; i<=7; i++) {
-                const inputEl = document.getElementById(`link${i}-${safeId}`);
-                if (inputEl) {
-                    const url = inputEl.value.trim();
-                    linkData[`link${i}`] = url ? { type: detectLinkType(url), url } : null;
-                }
-            }
-            
-            currentLinks[matchId] = linkData;
-        }
-    });
-
-    pushToGitHub(currentLinks);
-};
-
-async function pushToGitHub(dataObj) {
-    const token = getToken();
-    const content = btoa(unescape(encodeURIComponent(JSON.stringify(dataObj, null, 2))));
-    const filePath = "data/links.json";
-    const btn = document.getElementById("saveBtn");
-
-    try {
-        const getRes = await fetch(`${API_BASE}${filePath}?ref=${BRANCH}`, { headers: { Authorization: `Bearer ${token}` } });
-        let sha;
-        if(getRes.ok) { const j = await getRes.json(); sha = j.sha; }
-
-        const putRes = await fetch(`${API_BASE}${filePath}`, {
-            method: "PUT",
-            headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-            body: JSON.stringify({ message: "Update stream links", content, branch: BRANCH, sha })
-        });
-        
-        if(putRes.ok) {
-            btn.textContent = "Saved!";
-            setTimeout(() => { btn.textContent = oldText; btn.disabled = false; }, 2000);
-        } else {
-            alert("Failed to save links.");
-            btn.textContent = oldText;
-            btn.disabled = false;
-        }
-    } catch(e) {
-        alert("Network error.");
-        btn.textContent = oldText;
-        btn.disabled = false;
+    let rows="";
+    for(let i=1;i<=9;i++){
+      const slot=merged[`link${i}`];
+      const url=slot&&slot.url?slot.url:"";
+      const type=detectType(url);
+      rows+=`
+        <div class="link-row">
+          <span class="link-label">${escapeHtml(CONFIG.SLOT_LABELS[i-1])}</span>
+          <input class="link-input" type="text"
+                 data-mid="${escapeHtml(mid)}" data-slot="link${i}"
+                 value="${escapeHtml(url)}" placeholder="empty"
+                 oninput="onSlotInput(this)">
+          <span class="link-type ${type}" data-type-for="${escapeHtml(mid+'-link'+i)}">${type}</span>
+        </div>`;
     }
+
+    const ppvHit=findBestPpvMatch(m);
+    const colaHit=findBestColaMatch(m);
+    const meta=[
+      m.type||"", m.time||"",
+      ppvHit.length?`<span class="badge badge-ok">ppv×${ppvHit.length}</span>`:`<span class="badge badge-warn">no ppv</span>`,
+      colaHit?`<span class="badge badge-ok">cola✓</span>`:`<span class="badge badge-warn">no cola</span>`
+    ].filter(Boolean).join(" · ");
+
+    return `
+      <div class="match-card" data-search="${escapeHtml(((m.team1.name+" "+m.team2.name+" "+(m.type||"")).toLowerCase()))}">
+        <div class="match-title">${escapeHtml(m.team1.name)} vs ${escapeHtml(m.team2.name)}</div>
+        <div class="match-meta">${meta}</div>
+
+        <div class="preview">
+          <div class="preview-title">Player page preview</div>
+          <div class="preview-stack">${previewBtns}</div>
+        </div>
+
+        <div class="edit-title">Edit slots</div>
+        <div class="links-stack">${rows}</div>
+
+        <div class="card-actions">
+          <button class="btn btn-blue" onclick="generateFor('${escapeHtml(mid)}')">⚡ Generate (fills empty)</button>
+        </div>
+      </div>`;
+  }).join("");
+
+  countEl.textContent=`${football.length} matches`;
+  filterCards();
 }
 
-/* ---------------- Boot ---------------- */
-
-if(getToken()) {
-    fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}`, { headers: { Authorization: `Bearer ${getToken()}` } })
-    .then(r => { if(r.ok) showApp(); else localStorage.removeItem(TOKEN_KEY); });
+function onSlotInput(input){
+  const mid=input.dataset.mid, slot=input.dataset.slot, url=input.value.trim();
+  if(!pendingEdits[mid]) pendingEdits[mid]={};
+  if(url) pendingEdits[mid][slot]={type:detectType(url),url};
+  else pendingEdits[mid][slot]=null;
+  const badge=document.querySelector(`[data-type-for="${CSS.escape(mid+'-'+slot)}"]`);
+  if(badge){ const t=detectType(url); badge.className="link-type "+t; badge.textContent=t; }
 }
+
+function generateFor(mid){
+  const mf=matchfeed.find(m=>m.id===mid);
+  if(!mf) return;
+  const existing={...(links[mid]||{}),...(pendingEdits[mid]||{})};
+  pendingEdits[mid]=buildLinkSlots(mf,existing);
+  toast(`Generated links for ${mid}`);
+  render();
+}
+
+function generateAll(){
+  matchfeed.filter(m=>m.team1&&m.team2).forEach(mf=>{
+    const existing={...(links[mf.id]||{}),...(pendingEdits[mf.id]||{})};
+    pendingEdits[mf.id]=buildLinkSlots(mf,existing);
+  });
+  toast("Generated links for all matches — review then Save");
+  render();
+}
+
+function filterCards(){
+  const q=(document.getElementById("search").value||"").toLowerCase().trim();
+  document.querySelectorAll(".match-card").forEach(c=>{
+    c.style.display=(!q||(c.dataset.search||"").includes(q))?"block":"none";
+  });
+}
+
+/* ---------- save ---------- */
+async function saveAll(){
+  if(!GITHUB) return;
+  const btn=document.getElementById("saveBtn");
+  btn.disabled=true; btn.textContent="Saving…";
+
+  const merged=JSON.parse(JSON.stringify(links));
+  Object.keys(pendingEdits).forEach(mid=>{
+    if(!merged[mid]) merged[mid]={};
+    Object.keys(pendingEdits[mid]).forEach(slot=>{
+      const v=pendingEdits[mid][slot];
+      if(v&&v.url) merged[mid][slot]=v;
+      else if(v===null) delete merged[mid][slot];
+    });
+  });
+
+  const body={
+    message:"Update football stream links",
+    content:btoa(unescape(encodeURIComponent(JSON.stringify(merged,null,2)))),
+    branch:GITHUB.branch
+  };
+  try{
+    const getRes=await fetch(`${ghApi("data/links.json")}?ref=${GITHUB.branch}`,{headers:{Authorization:`Bearer ${GITHUB.token}`}});
+    if(getRes.ok) body.sha=(await getRes.json()).sha;
+    const putRes=await fetch(ghApi("data/links.json"),{
+      method:"PUT",
+      headers:{Authorization:`Bearer ${GITHUB.token}`,"Content-Type":"application/json"},
+      body:JSON.stringify(body)
+    });
+    if(putRes.ok){
+      links=merged; pendingEdits={};
+      toast("Saved ✓ Feed rebuilds within a minute");
+      btn.textContent="Saved ✓";
+      setTimeout(()=>{btn.textContent="💾 Save to GitHub";btn.disabled=false;},1800);
+      setTimeout(()=>loadAll(),2000);
+    } else {
+      toast("Save failed",true);
+      btn.textContent="💾 Save to GitHub"; btn.disabled=false;
+    }
+  }catch(e){ console.error(e); toast("Save failed",true); btn.textContent="💾 Save to GitHub"; btn.disabled=false; }
+}
+
+/* ---------- auth + boot ---------- */
+async function verifyGitHub(owner,repo,token){
+  try{
+    const r=await fetch(`https://api.github.com/repos/${owner}/${repo}`,{headers:{Authorization:`Bearer ${token}`}});
+    return r.ok;
+  }catch{ return false; }
+}
+async function unlock(){
+  const token=document.getElementById("tokenInput").value.trim();
+  const owner=document.getElementById("ownerInput").value.trim();
+  const repo=document.getElementById("repoInput").value.trim();
+  const branch=document.getElementById("branchInput").value.trim()||"main";
+  const errEl=document.getElementById("lockErr");
+  errEl.style.display="none";
+
+  if(!token||!owner||!repo){
+    errEl.textContent="Token, owner, and repo are required.";
+    errEl.style.display="block";
+    return;
+  }
+
+  const btn=document.getElementById("unlockBtn");
+  btn.disabled=true; btn.textContent="Checking…";
+  const ok=await verifyGitHub(owner,repo,token);
+  btn.disabled=false; btn.textContent="Unlock";
+  if(!ok){
+    errEl.textContent="Invalid token or repo not accessible.";
+    errEl.style.display="block";
+    return;
+  }
+  GITHUB={owner,repo,branch,token};
+  setEnv(GITHUB);
+  document.getElementById("lock").style.display="none";
+  document.getElementById("app").style.display="block";
+  loadAll();
+}
+function lock(){ clearEnv(); GITHUB=null; location.reload(); }
+
+document.getElementById("unlockBtn").addEventListener("click",unlock);
+["tokenInput","ownerInput","repoInput","branchInput"].forEach(id=>{
+  document.getElementById(id).addEventListener("keydown",e=>{ if(e.key==="Enter") unlock(); });
+});
+document.getElementById("saveBtn").addEventListener("click",saveAll);
+document.getElementById("refreshBtn").addEventListener("click",loadAll);
+document.getElementById("genAllBtn").addEventListener("click",generateAll);
+document.getElementById("logoutBtn").addEventListener("click",lock);
+window.onSlotInput=onSlotInput;
+window.generateFor=generateFor;
+window.filterCards=filterCards;
+
+(async function boot(){
+  const saved=getEnv();
+  if(saved && saved.owner && saved.repo && saved.token){
+    const ok=await verifyGitHub(saved.owner,saved.repo,saved.token);
+    if(ok){
+      GITHUB=saved;
+      document.getElementById("lock").style.display="none";
+      document.getElementById("app").style.display="block";
+      loadAll();
+    } else clearEnv();
+  }
+})();
 </script>
 </body>
 </html>
