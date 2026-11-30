@@ -15,7 +15,7 @@
         "code": "TRA"
       },
       "time": "26/11/30 21:45:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Süper Lig",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=gztepe",
@@ -46,7 +46,7 @@
         "code": "MIL"
       },
       "time": "26/12/01 01:30:00",
-      "status": "Upcoming",
+      "status": "LIVE",
       "endTime": 2.2,
       "type": "Serie A",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=cagliari",
@@ -113,7 +113,7 @@
         "code": "GET"
       },
       "time": "26/12/01 01:45:00",
-      "status": "Upcoming",
+      "status": "LIVE",
       "endTime": 2.2,
       "type": "LaLiga",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=espanyol",
@@ -180,7 +180,7 @@
         "code": "GAL"
       },
       "time": "26/11/30 23:45:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Süper Lig",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=beikta",
