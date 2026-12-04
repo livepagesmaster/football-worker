@@ -262,6 +262,37 @@
           "url": "https://taifood-blog.asia/embed/laliga/2026-12-04/ala-esp"
         }
       ]
+    },
+    {
+      "id": "sporting",
+      "team1": {
+        "name": "Sporting CP",
+        "img": "https://img.singhs.com.np/team/9768.png",
+        "img_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/9768.png",
+        "code": "SPO"
+      },
+      "team2": {
+        "name": "Marítimo",
+        "img": "https://img.singhs.com.np/team/10212.png",
+        "img_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/10212.png",
+        "code": "MAR"
+      },
+      "time": "26/12/05 02:00:00",
+      "status": "Upcoming",
+      "endTime": 2.2,
+      "type": "Liga Portugal",
+      "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=sporting",
+      "links": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
     }
   ]
 }
