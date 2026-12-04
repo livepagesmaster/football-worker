@@ -45,20 +45,6 @@
       "url": "https://taifood-blog.asia/embed/247-willow"
     }
   },
-  "juventus": {
-    "common": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/18812304.m3u8"
-    },
-    "_source": "football"
-  },
-  "tottenham": {
-    "common": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-12-03/tot-ful"
-    },
-    "_source": "football"
-  },
   "nepal": {
     "common": null,
     "_source": "cricket",
@@ -101,5 +87,139 @@
       "url": "https://cdn-gstyx.styxsports.live/STYX/streams/AFr2BFHTTU11r2Kx6185090311657.m3u8"
     },
     "_source": "cricket"
+  },
+  "al": {
+    "common": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    },
+    "_source": "football"
+  },
+  "bayern": {
+    "common": null,
+    "link1": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-04/bay-scp"
+    },
+    "link2": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-04/bay-scp_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/78905744.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/78905744.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/78905744.m3u8"
+    },
+    "link6": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-04/bay-scp"
+    },
+    "link7": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-04/bay-scp"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/78905744.m3u8"
+    },
+    "link9": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-04/bay-scp"
+    },
+    "_source": "football"
+  },
+  "bologna": {
+    "common": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/seriea/2026-12-04/bol-roma"
+    },
+    "_source": "football"
+  },
+  "toulouse": {
+    "common": null,
+    "link1": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/ligue1/2026-12-04/tou-psg"
+    },
+    "link2": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/ligue1/2026-12-04/tou-psg_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link6": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/ligue1/2026-12-04/tou-psg"
+    },
+    "link7": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/ligue1/2026-12-04/tou-psg"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link9": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/ligue1/2026-12-04/tou-psg"
+    },
+    "_source": "football"
+  },
+  "deportivo": {
+    "common": null,
+    "link1": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/laliga/2026-12-04/ala-esp"
+    },
+    "link2": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/laliga/2026-12-04/ala-esp_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/97885009.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/97885009.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/97885009.m3u8"
+    },
+    "link6": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/laliga/2026-12-04/ala-esp"
+    },
+    "link7": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/laliga/2026-12-04/ala-esp"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/97885009.m3u8"
+    },
+    "link9": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/laliga/2026-12-04/ala-esp"
+    },
+    "_source": "football"
   }
 }
