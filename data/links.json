@@ -64,10 +64,6 @@
       "type": "hls",
       "url": "https://mini.allinonereborn.site/fcw/player_world.html?url=https%3A%2F%2Fin-mc-vod.fancode.com%2Fmumbai%2F4251174_english_hls_0690411d3d75945_1ta-di_h264%2Findex.m3u8"
     },
-    "link4": {
-      "type": "hls",
-      "url": "https://hugh.cdn.rumble.cloud/live/r8wvl35k/live-hls/tqe7-fdz4/chunklist_i1_DVR.m3u8"
-    },
     "link1": {
       "type": "redirect",
       "url": "https://filemars.net/e/ffqfkwieppunw"
@@ -75,6 +71,10 @@
     "link2": {
       "type": "redirect",
       "url": "https://filemars.net/e/ffqfkwieppunw"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://mini.allinonereborn.site/fcw/player_world.html?url=https%3A%2F%2Fin-mc-vod.fancode.com%2Fmumbai%2F4251174_english_hls_0690411d3d75945_1ta-di_h264%2Findex.m3u8"
     }
   },
   "nepal-161h8": {
