@@ -15,20 +15,20 @@
         "code": "AL "
       },
       "time": "26/12/04 23:15:00",
-      "status": "Upcoming",
+      "status": "LIVE",
       "endTime": 2.2,
       "type": "Saudi Pro League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=al",
       "links": [
         {
           "label": "Smooth",
-          "type": "iframe",
-          "url": "https://matchora.pro/embed/match/ls5832752"
+          "type": "redirect",
+          "url": "https://sporrtsonline.top/channels/pt/sporttv2.php"
         },
         {
           "label": "HD",
-          "type": "iframe",
-          "url": "https://matchora.pro/embed/match/ls5832752"
+          "type": "redirect",
+          "url": "https://sporrtsonline.top/channels/pt/sporttv2.php"
         },
         {
           "label": "Link 1",
@@ -47,13 +47,13 @@
         },
         {
           "label": "Link 4",
-          "type": "iframe",
-          "url": "https://matchora.pro/embed/match/ls5832752"
+          "type": "redirect",
+          "url": "https://sporrtsonline.top/channels/pt/sporttv2.php"
         },
         {
           "label": "Link 5",
-          "type": "iframe",
-          "url": "https://matchora.pro/embed/match/ls5832752"
+          "type": "redirect",
+          "url": "https://sporrtsonline.top/channels/pt/sporttv2.php"
         },
         {
           "label": "Link 6",
@@ -62,8 +62,8 @@
         },
         {
           "label": "Link 7",
-          "type": "iframe",
-          "url": "https://matchora.pro/embed/match/ls5832752"
+          "type": "redirect",
+          "url": "https://sporrtsonline.top/channels/pt/sporttv2.php"
         }
       ]
     },
