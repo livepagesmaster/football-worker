@@ -51,15 +51,51 @@
       "type": "Bundesliga",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=bayern",
       "links": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        {
+          "label": "Smooth",
+          "type": "iframe",
+          "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-04/bay-scp"
+        },
+        {
+          "label": "HD",
+          "type": "iframe",
+          "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-04/bay-scp_540p"
+        },
+        {
+          "label": "Link 1",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/78905744.m3u8"
+        },
+        {
+          "label": "Link 2",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/78905744.m3u8"
+        },
+        {
+          "label": "Link 3",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/78905744.m3u8"
+        },
+        {
+          "label": "Link 4",
+          "type": "iframe",
+          "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-04/bay-scp"
+        },
+        {
+          "label": "Link 5",
+          "type": "iframe",
+          "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-04/bay-scp"
+        },
+        {
+          "label": "Link 6",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/78905744.m3u8"
+        },
+        {
+          "label": "Link 7",
+          "type": "iframe",
+          "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-04/bay-scp"
+        }
       ]
     },
     {
@@ -113,15 +149,51 @@
       "type": "Ligue 1",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=toulouse",
       "links": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        {
+          "label": "Smooth",
+          "type": "iframe",
+          "url": "https://taifood-blog.asia/embed/ligue1/2026-12-04/tou-psg"
+        },
+        {
+          "label": "HD",
+          "type": "iframe",
+          "url": "https://taifood-blog.asia/embed/ligue1/2026-12-04/tou-psg_540p"
+        },
+        {
+          "label": "Link 1",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/08552895.m3u8"
+        },
+        {
+          "label": "Link 2",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/08552895.m3u8"
+        },
+        {
+          "label": "Link 3",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/08552895.m3u8"
+        },
+        {
+          "label": "Link 4",
+          "type": "iframe",
+          "url": "https://taifood-blog.asia/embed/ligue1/2026-12-04/tou-psg"
+        },
+        {
+          "label": "Link 5",
+          "type": "iframe",
+          "url": "https://taifood-blog.asia/embed/ligue1/2026-12-04/tou-psg"
+        },
+        {
+          "label": "Link 6",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/08552895.m3u8"
+        },
+        {
+          "label": "Link 7",
+          "type": "iframe",
+          "url": "https://taifood-blog.asia/embed/ligue1/2026-12-04/tou-psg"
+        }
       ]
     },
     {
@@ -144,15 +216,51 @@
       "type": "LaLiga",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=deportivo",
       "links": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        {
+          "label": "Smooth",
+          "type": "iframe",
+          "url": "https://taifood-blog.asia/embed/laliga/2026-12-04/ala-esp"
+        },
+        {
+          "label": "HD",
+          "type": "iframe",
+          "url": "https://taifood-blog.asia/embed/laliga/2026-12-04/ala-esp_540p"
+        },
+        {
+          "label": "Link 1",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/97885009.m3u8"
+        },
+        {
+          "label": "Link 2",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/97885009.m3u8"
+        },
+        {
+          "label": "Link 3",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/97885009.m3u8"
+        },
+        {
+          "label": "Link 4",
+          "type": "iframe",
+          "url": "https://taifood-blog.asia/embed/laliga/2026-12-04/ala-esp"
+        },
+        {
+          "label": "Link 5",
+          "type": "iframe",
+          "url": "https://taifood-blog.asia/embed/laliga/2026-12-04/ala-esp"
+        },
+        {
+          "label": "Link 6",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/97885009.m3u8"
+        },
+        {
+          "label": "Link 7",
+          "type": "iframe",
+          "url": "https://taifood-blog.asia/embed/laliga/2026-12-04/ala-esp"
+        }
       ]
     },
     {
