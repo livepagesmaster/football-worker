@@ -94,5 +94,12 @@
   "nepal-161h8": {
     "_source": "cricket",
     "common": null
+  },
+  "nepala": {
+    "common": {
+      "type": "hls",
+      "url": "https://cdn-gstyx.styxsports.live/STYX/streams/AFr2BFHTTU11r2Kx6185090311657.m3u8"
+    },
+    "_source": "cricket"
   }
 }
