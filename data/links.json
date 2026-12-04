@@ -60,11 +60,36 @@
     "_source": "football"
   },
   "nepal": {
-    "common": {
+    "common": null,
+    "_source": "cricket",
+    "link1": {
+      "type": "hls",
+      "url": "https://hugh.cdn.rumble.cloud/live/k1ub38pe/live-hls/q8b2-bvoy/chunklist_i0_DVR.m3u8"
+    },
+    "link2": {
       "type": "redirect",
       "url": "https://sportsframe.me/cricket/nepal-vs-italy-stream-1"
     },
-    "_source": "cricket"
+    "link3": {
+      "type": "hls",
+      "url": "https://hugh.cdn.rumble.cloud/live/k1ub38pe/live-hls/q8b2-bvoy/chunklist_i0_DVR.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://hugh.cdn.rumble.cloud/live/k1ub38pe/live-hls/q8b2-bvoy/chunklist_i0_DVR.m3u8"
+    },
+    "link5": {
+      "type": "redirect",
+      "url": "https://sportsframe.me/cricket/nepal-vs-italy-stream-1"
+    },
+    "link6": {
+      "type": "redirect",
+      "url": "https://sportsframe.me/cricket/nepal-vs-italy-stream-1"
+    },
+    "link7": {
+      "type": "redirect",
+      "url": "https://sportsframe.me/cricket/nepal-vs-italy-stream-1"
+    }
   },
   "nepal-161h8": {
     "_source": "cricket",
