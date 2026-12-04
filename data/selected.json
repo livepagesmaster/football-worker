@@ -74,7 +74,22 @@
       "duration": 2.2,
       "event_id": 5868151,
       "slug": "deportivoalavs"
+    },
+    {
+      "team1": "Sporting CP",
+      "team2": "Marítimo",
+      "team1_logo": "https://img.singhs.com.np/team/9768.png",
+      "team1_logo_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/9768.png",
+      "team2_logo": "https://img.singhs.com.np/team/10212.png",
+      "team2_logo_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/10212.png",
+      "league": "Liga Portugal",
+      "league_id": 61,
+      "league_country": "POR",
+      "start": "2026-12-04T20:15Z",
+      "duration": 2.2,
+      "event_id": 5887698,
+      "slug": "sportingcp"
     }
   ],
-  "updated_at": "2026-12-04T04:05:28.122Z"
+  "updated_at": "2026-12-04T04:05:52.755Z"
 }
