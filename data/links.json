@@ -367,14 +367,6 @@
     },
     "_source": "football"
   },
-  "nepala-f4e5l": {
-    "_source": "cricket",
-    "common": null
-  },
-  "nepala-rfclx": {
-    "_source": "cricket",
-    "common": null
-  },
   "nepal": {
     "common": {
       "type": "redirect",
