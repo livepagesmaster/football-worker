@@ -15,7 +15,7 @@
         "code": "SUN"
       },
       "time": "26/12/06 19:45:00",
-      "status": "LIVE",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=newcastle",
@@ -82,7 +82,7 @@
         "code": "FUL"
       },
       "time": "26/12/06 19:45:00",
-      "status": "LIVE",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=everton",
@@ -149,7 +149,7 @@
         "code": "ARS"
       },
       "time": "26/12/06 22:15:00",
-      "status": "Upcoming",
+      "status": "LIVE",
       "endTime": 2.2,
       "type": "Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=tottenham",
@@ -216,7 +216,7 @@
         "code": "BOR"
       },
       "time": "26/12/06 20:15:00",
-      "status": "LIVE",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Bundesliga",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=schalke",
