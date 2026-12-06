@@ -79,7 +79,10 @@
   },
   "nepal-161h8": {
     "_source": "cricket",
-    "common": null
+    "common": {
+      "type": "redirect",
+      "url": "https://filemars.net/e/ffqfkwieppunw"
+    }
   },
   "nepala": {
     "common": {
@@ -395,5 +398,13 @@
       "url": "https://live05.wecile.app/live/75915087.m3u8"
     },
     "_source": "football"
+  },
+  "nepala-f4e5l": {
+    "_source": "cricket",
+    "common": null
+  },
+  "nepala-rfclx": {
+    "_source": "cricket",
+    "common": null
   }
 }
