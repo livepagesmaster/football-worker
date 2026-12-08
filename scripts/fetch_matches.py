@@ -1,15 +1,12 @@
 #!/usr/bin/env python3
+import asyncio
 import json
-import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-import nodriver as uc
+from fotmob import FotMob
 
-SOURCE_URL = "https://www.fotmob.com/api/data/matches"
-TIMEZONE = "Asia%2FKathmandu"
-REGION = "NPL"
 FUTURE_DAYS = 7
 LIVE_GRACE_MINUTES = 180
 
@@ -17,85 +14,30 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 OUT_FILE = DATA_DIR / "all-matches.json"
 
-
-async def fetch_date_with_browser(date_str: str) -> dict:
-    """Use nodriver to drive Chrome, bypass Cloudflare, and extract JSON from a <pre> tag."""
-    url = (
-        f"{SOURCE_URL}?date={date_str}"
-        f"&timezone={TIMEZONE}&ccode3={REGION}&includeNextDayLateNight=true"
-    )
-
-    # Key fix: do not pass headless=True, manually inject --headless=new
-    config = uc.Config(
-        browser_executable_path="/usr/bin/google-chrome",
-        browser_args=[
-            "--headless=new",
-            "--no-sandbox",
-            "--disable-gpu",
-            "--disable-dev-shm-usage",
-            "--disable-blink-features=AutomationControlled",
-        ],
-    )
-    browser = await uc.start(config=config)
-    try:
-        page = await browser.get(url)
-
-        for attempt in range(12):
-            await page.sleep(2)
-            content = await page.get_content()
-
-            if "cf-chl" in content or "challenge-platform" in content:
-                print(f"  [{date_str}] Cloudflare challenge (attempt {attempt + 1})", file=sys.stderr)
-                continue
-
-            match = re.search(r"<pre[^>]*>(.*?)</pre>", content, re.DOTALL)
-            if match:
-                try:
-                    return json.loads(match.group(1))
-                except json.JSONDecodeError as e:
-                    print(f"  [{date_str}] JSON parse error: {e}", file=sys.stderr)
-
-            stripped = content.strip()
-            if stripped.startswith("{"):
-                try:
-                    return json.loads(stripped)
-                except json.JSONDecodeError:
-                    pass
-
-            print(f"  [{date_str}] Waiting for JSON (attempt {attempt + 1})", file=sys.stderr)
-
-        raise Exception(f"Timeout waiting for JSON for {date_str}")
-
-    finally:
-        browser.stop()
-
-
 def team_slug(name: str) -> str:
+    import re
     if not name:
         return "unknown"
     return re.sub(r"[^a-z0-9]", "", name.strip().lower())
-
 
 def logo_url(team_id):
     if not team_id:
         return ""
     return f"https://img.singhs.com.np/team/{team_id}.png"
 
-
 def logo_fallback(team_id):
     if not team_id:
         return ""
     return f"https://images.fotmob.com/image_resources/logo/teamlogo/{team_id}.png"
 
-
 def normalize_start(utc_time):
+    import re
     if not utc_time:
         return None
     m = re.match(r"(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})", utc_time)
     if m:
         return m.group(1) + "Z"
     return utc_time
-
 
 def transform_match(lg: dict, m: dict) -> dict:
     team1 = (m.get("home") or {}).get("name") or "TBD"
@@ -130,7 +72,6 @@ def transform_match(lg: dict, m: dict) -> dict:
         "slug": team_slug(team1),
     }
 
-
 async def main():
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     now = datetime.now(timezone.utc)
@@ -142,44 +83,45 @@ async def main():
     success_count = 0
     failed_dates = []
 
-    for day in range(FUTURE_DAYS + 1):
-        d = now + timedelta(days=day)
-        date_str = d.strftime("%Y%m%d")
-        try:
-            data = await fetch_date_with_browser(date_str)
-            success_count += 1
+    async with FotMob() as fotmob:
+        for day in range(FUTURE_DAYS + 1):
+            d = now + timedelta(days=day)
+            date_str = d.strftime("%Y%m%d")
+            try:
+                data = await fotmob.get_matches_by_date(date_str)
+                success_count += 1
 
-            for lg in (data.get("leagues") or []):
-                for m in (lg.get("matches") or []):
-                    try:
-                        status = m.get("status") or {}
-                        if status.get("finished") or status.get("cancelled"):
-                            continue
-
-                        utc_time = status.get("utcTime") or datetime.fromtimestamp(
-                            (m.get("timeTS") or 0) / 1000, tz=timezone.utc
-                        ).strftime("%Y-%m-%dT%H:%MZ")
-                        start_dt = datetime.strptime(
-                            utc_time[:16], "%Y-%m-%dT%H:%M"
-                        ).replace(tzinfo=timezone.utc)
-
-                        if start_dt < cutoff_start or start_dt > cutoff_end:
-                            continue
-
-                        tm = transform_match(lg, m)
-                        eid = tm["event_id"]
-                        if eid is not None:
-                            if eid in seen_ids:
+                for lg in (data.get("leagues") or []):
+                    for m in (lg.get("matches") or []):
+                        try:
+                            status = m.get("status") or {}
+                            if status.get("finished") or status.get("cancelled"):
                                 continue
-                            seen_ids.add(eid)
-                        all_matches.append(tm)
-                    except Exception as e:
-                        print(f"  Warning: skipping item — {e}", file=sys.stderr)
 
-        except Exception as e:
-            failed_dates.append(date_str)
-            print(f"  [{date_str}] FAILED: {e}", file=sys.stderr)
-            continue
+                            utc_time = status.get("utcTime") or datetime.fromtimestamp(
+                                (m.get("timeTS") or 0) / 1000, tz=timezone.utc
+                            ).strftime("%Y-%m-%dT%H:%MZ")
+                            start_dt = datetime.strptime(
+                                utc_time[:16], "%Y-%m-%dT%H:%M"
+                            ).replace(tzinfo=timezone.utc)
+
+                            if start_dt < cutoff_start or start_dt > cutoff_end:
+                                continue
+
+                            tm = transform_match(lg, m)
+                            eid = tm["event_id"]
+                            if eid is not None:
+                                if eid in seen_ids:
+                                    continue
+                                seen_ids.add(eid)
+                            all_matches.append(tm)
+                        except Exception as e:
+                            print(f"  Warning: skipping item — {e}", file=sys.stderr)
+
+            except Exception as e:
+                failed_dates.append(date_str)
+                print(f"  [{date_str}] FAILED: {e}", file=sys.stderr)
+                continue
 
     print(f"\nSummary: {success_count}/{FUTURE_DAYS + 1} days OK", file=sys.stderr)
     if failed_dates:
@@ -200,6 +142,5 @@ async def main():
     )
     print(f"Wrote {len(all_matches)} matches -> {OUT_FILE}")
 
-
 if __name__ == "__main__":
-    uc.loop().run_until_complete(main())
+    asyncio.run(main())
