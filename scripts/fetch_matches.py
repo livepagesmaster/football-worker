@@ -2,7 +2,6 @@
 import json
 import re
 import sys
-import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -20,36 +19,42 @@ OUT_FILE = DATA_DIR / "all-matches.json"
 
 
 async def fetch_date_with_browser(date_str: str) -> dict:
-    """Use a real Chrome browser (nodriver) to bypass Cloudflare and fetch JSON."""
+    """Use nodriver to drive Chrome, bypass Cloudflare, and extract JSON from a <pre> tag."""
     url = (
         f"{SOURCE_URL}?date={date_str}"
         f"&timezone={TIMEZONE}&ccode3={REGION}&includeNextDayLateNight=true"
     )
 
-    browser = await uc.start(headless=True)
+    # Key fix: do not pass headless=True, manually inject --headless=new
+    config = uc.Config(
+        browser_executable_path="/usr/bin/google-chrome",
+        browser_args=[
+            "--headless=new",
+            "--no-sandbox",
+            "--disable-gpu",
+            "--disable-dev-shm-usage",
+            "--disable-blink-features=AutomationControlled",
+        ],
+    )
+    browser = await uc.start(config=config)
     try:
         page = await browser.get(url)
 
-        # Wait for the Cloudflare challenge to complete. The API endpoint usually
-        # renders raw JSON wrapped in a <pre> tag.
-        for attempt in range(10):  # up to ~20 seconds
+        for attempt in range(12):
             await page.sleep(2)
             content = await page.get_content()
 
-            # Cloudflare challenge page detection
             if "cf-chl" in content or "challenge-platform" in content:
-                print(f"  [{date_str}] Cloudflare challenge in progress (attempt {attempt + 1})", file=sys.stderr)
+                print(f"  [{date_str}] Cloudflare challenge (attempt {attempt + 1})", file=sys.stderr)
                 continue
 
-            # FotMob API returns JSON inside a <pre> tag when loaded via browser
             match = re.search(r"<pre[^>]*>(.*?)</pre>", content, re.DOTALL)
             if match:
                 try:
                     return json.loads(match.group(1))
                 except json.JSONDecodeError as e:
-                    print(f"  [{date_str}] JSON parse error inside <pre>: {e}", file=sys.stderr)
+                    print(f"  [{date_str}] JSON parse error: {e}", file=sys.stderr)
 
-            # Sometimes the page contains raw JSON directly
             stripped = content.strip()
             if stripped.startswith("{"):
                 try:
@@ -57,9 +62,9 @@ async def fetch_date_with_browser(date_str: str) -> dict:
                 except json.JSONDecodeError:
                     pass
 
-            print(f"  [{date_str}] Waiting for JSON payload (attempt {attempt + 1})", file=sys.stderr)
+            print(f"  [{date_str}] Waiting for JSON (attempt {attempt + 1})", file=sys.stderr)
 
-        raise Exception(f"Timeout waiting for JSON after Cloudflare challenge for {date_str}")
+        raise Exception(f"Timeout waiting for JSON for {date_str}")
 
     finally:
         browser.stop()
@@ -173,25 +178,19 @@ async def main():
 
         except Exception as e:
             failed_dates.append(date_str)
-            print(f"  [{date_str}] FAILED completely: {e}", file=sys.stderr)
+            print(f"  [{date_str}] FAILED: {e}", file=sys.stderr)
             continue
 
-    print(
-        f"\nSummary: {success_count}/{FUTURE_DAYS + 1} days fetched OK",
-        file=sys.stderr,
-    )
+    print(f"\nSummary: {success_count}/{FUTURE_DAYS + 1} days OK", file=sys.stderr)
     if failed_dates:
         print(f"Failed dates: {', '.join(failed_dates)}", file=sys.stderr)
 
     if success_count == 0:
-        print("ERROR: All FotMob requests failed. Data file NOT updated.", file=sys.stderr)
+        print("ERROR: All requests failed. Data file NOT updated.", file=sys.stderr)
         sys.exit(1)
 
     if not all_matches:
-        print(
-            "WARNING: Fetched data OK but produced 0 matches after filtering. Keeping old file.",
-            file=sys.stderr,
-        )
+        print("WARNING: 0 matches after filtering. Keeping old file.", file=sys.stderr)
         sys.exit(0)
 
     all_matches.sort(key=lambda m: m.get("start") or "")
@@ -203,5 +202,4 @@ async def main():
 
 
 if __name__ == "__main__":
-    # nodriver officially recommends using uc.loop() instead of asyncio.run
     uc.loop().run_until_complete(main())
