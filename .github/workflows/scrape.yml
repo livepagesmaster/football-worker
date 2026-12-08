@@ -16,6 +16,7 @@ jobs:
   scrape:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -28,11 +29,57 @@ jobs:
       - name: Install dependencies
         run: pip install -U curl_cffi
 
+      - name: Show file BEFORE scrape
+        run: |
+          echo "=== ls ==="
+          ls -la data/ || true
+          echo "=== first 5 lines of all-matches.json (before) ==="
+          head -5 data/all-matches.json || echo "file not found"
+          echo "=== sha256 (before) ==="
+          sha256sum data/all-matches.json || true
+
       - name: Run scraper
+        # NOTE: continue-on-error removed on purpose so real failures show up.
         run: python scripts/fetch_matches.py
 
-      - name: Validate output
-        run: python -c "import json; json.load(open('data/all-matches.json'))"
+      - name: Show file AFTER scrape
+        run: |
+          echo "=== ls ==="
+          ls -la data/ || true
+          echo "=== first 5 lines of all-matches.json (after) ==="
+          head -5 data/all-matches.json || echo "file not found"
+          echo "=== sha256 (after) ==="
+          sha256sum data/all-matches.json || true
+
+      - name: Validate output is valid JSON and non-empty
+        run: |
+          python - <<'PY'
+          import json, sys, os
+          p = "data/all-matches.json"
+          if not os.path.exists(p):
+              print(f"ERROR: {p} does not exist")
+              sys.exit(1)
+          size = os.path.getsize(p)
+          print(f"{p} size = {size} bytes")
+          if size == 0:
+              print("ERROR: file is empty")
+              sys.exit(1)
+          with open(p) as f:
+              data = json.load(f)
+          # basic sanity: expect a list or dict with content
+          if isinstance(data, (list, dict)) and len(data) == 0:
+              print("ERROR: JSON is empty ([] or {})")
+              sys.exit(1)
+          print(f"JSON OK, top-level type = {type(data).__name__}, len = {len(data)}")
+          PY
+
+      - name: Debug git state
+        run: |
+          git status
+          echo "=== unstaged diff stat ==="
+          git diff --stat
+          echo "=== check .gitignore ==="
+          git check-ignore -v data/all-matches.json || echo "not ignored"
 
       - name: Commit and push
         run: |
@@ -43,6 +90,7 @@ jobs:
             echo "No changes to commit"
           else
             git commit -m "Refresh match data"
+            # rebase in case another workflow pushed meanwhile
             git pull --rebase origin main || true
             git push
           fi
