@@ -5,7 +5,8 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from curl_cffi import requests
+
+import nodriver as uc
 
 SOURCE_URL = "https://www.fotmob.com/api/data/matches"
 TIMEZONE = "Asia%2FKathmandu"
@@ -13,52 +14,55 @@ REGION = "NPL"
 FUTURE_DAYS = 7
 LIVE_GRACE_MINUTES = 180
 
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-    "Accept": "application/json, text/plain, */*",
-    "Accept-Language": "en-US,en;q=0.9",
-    "Referer": "https://www.fotmob.com/",
-    "Origin": "https://www.fotmob.com",
-}
-
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 OUT_FILE = DATA_DIR / "all-matches.json"
 
 
-def fetch_date(date_str: str) -> dict:
-    url = f"{SOURCE_URL}?date={date_str}&timezone={TIMEZONE}&ccode3={REGION}&includeNextDayLateNight=true"
-    impersonations = ["chrome131", "chrome124", "chrome120"]
-    last_err = None
+async def fetch_date_with_browser(date_str: str) -> dict:
+    """Use a real Chrome browser (nodriver) to bypass Cloudflare and fetch JSON."""
+    url = (
+        f"{SOURCE_URL}?date={date_str}"
+        f"&timezone={TIMEZONE}&ccode3={REGION}&includeNextDayLateNight=true"
+    )
 
-    for imp in impersonations:
-        try:
-            r = requests.get(url, impersonate=imp, headers=HEADERS, timeout=30)
-            if r.status_code == 200:
-                # Guard: some "200 OK" responses are actually HTML challenge pages
-                ct = r.headers.get("content-type", "")
-                if "application/json" not in ct and "text/json" not in ct:
-                    last_err = f"{imp}: 200 but content-type={ct!r} (likely challenge page)"
-                    print(f"  [{date_str}] {last_err}", file=sys.stderr)
-                    time.sleep(1)
-                    continue
+    browser = await uc.start(headless=True)
+    try:
+        page = await browser.get(url)
+
+        # Wait for the Cloudflare challenge to complete. The API endpoint usually
+        # renders raw JSON wrapped in a <pre> tag.
+        for attempt in range(10):  # up to ~20 seconds
+            await page.sleep(2)
+            content = await page.get_content()
+
+            # Cloudflare challenge page detection
+            if "cf-chl" in content or "challenge-platform" in content:
+                print(f"  [{date_str}] Cloudflare challenge in progress (attempt {attempt + 1})", file=sys.stderr)
+                continue
+
+            # FotMob API returns JSON inside a <pre> tag when loaded via browser
+            match = re.search(r"<pre[^>]*>(.*?)</pre>", content, re.DOTALL)
+            if match:
                 try:
-                    return r.json()
-                except Exception as e:
-                    last_err = f"{imp}: 200 but invalid JSON: {e}"
-                    print(f"  [{date_str}] {last_err}", file=sys.stderr)
-                    time.sleep(1)
-                    continue
-            else:
-                last_err = f"{imp}: HTTP {r.status_code}"
-                print(f"  [{date_str}] {last_err}", file=sys.stderr)
-        except Exception as e:
-            last_err = f"{imp}: {e}"
-            print(f"  [{date_str}] {last_err}", file=sys.stderr)
+                    return json.loads(match.group(1))
+                except json.JSONDecodeError as e:
+                    print(f"  [{date_str}] JSON parse error inside <pre>: {e}", file=sys.stderr)
 
-        time.sleep(1)
+            # Sometimes the page contains raw JSON directly
+            stripped = content.strip()
+            if stripped.startswith("{"):
+                try:
+                    return json.loads(stripped)
+                except json.JSONDecodeError:
+                    pass
 
-    raise Exception(f"All impersonations failed for {date_str} (last: {last_err})")
+            print(f"  [{date_str}] Waiting for JSON payload (attempt {attempt + 1})", file=sys.stderr)
+
+        raise Exception(f"Timeout waiting for JSON after Cloudflare challenge for {date_str}")
+
+    finally:
+        browser.stop()
 
 
 def team_slug(name: str) -> str:
@@ -99,7 +103,9 @@ def transform_match(lg: dict, m: dict) -> dict:
 
     start = normalize_start(
         (m.get("status") or {}).get("utcTime")
-        or datetime.fromtimestamp((m.get("timeTS") or 0) / 1000, tz=timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+        or datetime.fromtimestamp(
+            (m.get("timeTS") or 0) / 1000, tz=timezone.utc
+        ).strftime("%Y-%m-%dT%H:%MZ")
     )
     event_id = m.get("id")
 
@@ -120,7 +126,7 @@ def transform_match(lg: dict, m: dict) -> dict:
     }
 
 
-def main():
+async def main():
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     now = datetime.now(timezone.utc)
     cutoff_start = now - timedelta(minutes=LIVE_GRACE_MINUTES)
@@ -135,7 +141,7 @@ def main():
         d = now + timedelta(days=day)
         date_str = d.strftime("%Y%m%d")
         try:
-            data = fetch_date(date_str)
+            data = await fetch_date_with_browser(date_str)
             success_count += 1
 
             for lg in (data.get("leagues") or []):
@@ -148,7 +154,9 @@ def main():
                         utc_time = status.get("utcTime") or datetime.fromtimestamp(
                             (m.get("timeTS") or 0) / 1000, tz=timezone.utc
                         ).strftime("%Y-%m-%dT%H:%MZ")
-                        start_dt = datetime.strptime(utc_time[:16], "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc)
+                        start_dt = datetime.strptime(
+                            utc_time[:16], "%Y-%m-%dT%H:%M"
+                        ).replace(tzinfo=timezone.utc)
 
                         if start_dt < cutoff_start or start_dt > cutoff_end:
                             continue
@@ -168,20 +176,22 @@ def main():
             print(f"  [{date_str}] FAILED completely: {e}", file=sys.stderr)
             continue
 
-    print(f"\nSummary: {success_count}/{FUTURE_DAYS + 1} days fetched OK", file=sys.stderr)
+    print(
+        f"\nSummary: {success_count}/{FUTURE_DAYS + 1} days fetched OK",
+        file=sys.stderr,
+    )
     if failed_dates:
         print(f"Failed dates: {', '.join(failed_dates)}", file=sys.stderr)
 
-    # HARD FAIL if every request failed — this makes the workflow red and visible.
     if success_count == 0:
         print("ERROR: All FotMob requests failed. Data file NOT updated.", file=sys.stderr)
-        print("Likely causes: Cloudflare block, changed API, or curl_cffi fingerprint rejected.", file=sys.stderr)
         sys.exit(1)
 
-    # If we got *some* success but zero matches, that's suspicious but not fatal —
-    # log loudly but still don't blank the file.
     if not all_matches:
-        print("WARNING: Fetched data OK but produced 0 matches after filtering. Keeping old file.", file=sys.stderr)
+        print(
+            "WARNING: Fetched data OK but produced 0 matches after filtering. Keeping old file.",
+            file=sys.stderr,
+        )
         sys.exit(0)
 
     all_matches.sort(key=lambda m: m.get("start") or "")
@@ -193,4 +203,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    # nodriver officially recommends using uc.loop() instead of asyncio.run
+    uc.loop().run_until_complete(main())
