@@ -66,10 +66,66 @@
     },
     "_source": "cricket"
   },
-  "al": {
+  "viking": {
     "common": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/07428422.m3u8"
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/ucl/2026-12-08/vfk-fey"
+    },
+    "_source": "football"
+  },
+  "villarreal": {
+    "common": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/ucl/2026-12-08/vil-sab"
+    },
+    "_source": "football"
+  },
+  "barcelona": {
+    "common": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/ucl/2026-12-08/bar-mci"
+    },
+    "_source": "football"
+  },
+  "man": {
+    "common": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/ucl/2026-12-08/mun-rbl"
+    },
+    "_source": "football"
+  },
+  "bayern": {
+    "common": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/ucl/2026-12-08/bay-slp"
+    },
+    "_source": "football"
+  },
+  "aston": {
+    "common": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/ucl/2026-12-08/avl-psg"
+    },
+    "_source": "football"
+  },
+  "roma": {
+    "common": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/ucl/2026-12-08/roma-scp"
+    },
+    "_source": "football"
+  },
+  "napoli": {
+    "common": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/ucl/2026-12-08/nap-bru"
+    },
+    "_source": "football"
+  },
+  "aek": {
+    "common": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/ucl/2026-12-08/aek-gal"
     },
     "_source": "football"
   }
