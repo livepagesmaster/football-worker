@@ -5,10 +5,12 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
+from urllib.parse import urlencode
 from curl_cffi import requests
 
 SOURCE_URL = "https://www.fotmob.com/api/data/matches"
-TIMEZONE = "Asia%2FKathmandu"
+TIMEZONE = "Asia/Kathmandu"
 REGION = "NPL"
 FUTURE_DAYS = 7
 LIVE_GRACE_MINUTES = 180
@@ -27,24 +29,42 @@ DATA_DIR = BASE_DIR / "data"
 OUT_FILE = DATA_DIR / "all-matches.json"
 
 def fetch_date(date_str: str) -> dict:
-    url = f"{SOURCE_URL}?date={date_str}&timezone={TIMEZONE}&ccode3={REGION}&includeNextDayLateNight=true"
+    params = {
+        "date": date_str,
+        "timezone": TIMEZONE,
+        "ccode3": REGION,
+        "includeNextDayLateNight": "true",
+    }
+    url = f"{SOURCE_URL}?{urlencode(params)}"
     
     # Try different impersonations if one fails
-    impersonations = ["chrome131", "chrome124", "chrome120"]
+    impersonations = ["chrome", "chrome124", "chrome120"]
+    last_error = "unknown error"
     
     for imp in impersonations:
         try:
             r = requests.get(url, impersonate=imp, headers=HEADERS, timeout=30)
             if r.status_code == 200:
-                return r.json()
+                try:
+                    payload = r.json()
+                except ValueError as e:
+                    last_error = f"invalid JSON response: {e}"
+                    print(f"  [{date_str}] {last_error}", file=sys.stderr)
+                    continue
+                if not isinstance(payload, dict):
+                    last_error = "response was not a JSON object"
+                    print(f"  [{date_str}] {last_error}", file=sys.stderr)
+                    continue
+                return payload
             else:
-                print(f"  [{date_str}] Blocked with {imp} (Status: {r.status_code})", file=sys.stderr)
+                last_error = f"HTTP {r.status_code}: {r.text[:200]}"
+                print(f"  [{date_str}] Request failed with {imp} ({last_error})", file=sys.stderr)
         except Exception as e:
             print(f"  [{date_str}] Error with {imp}: {e}", file=sys.stderr)
         
         time.sleep(1) # Wait 1 second before trying next
 
-    raise Exception(f"All impersonations failed for {date_str}")
+    raise RuntimeError(f"All request attempts failed for {date_str}: {last_error}")
 
 def team_slug(name: str) -> str:
     if not name: return "unknown"
@@ -95,6 +115,7 @@ def transform_match(lg: dict, m: dict) -> dict:
 def main():
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     now = datetime.now(timezone.utc)
+    local_today = now.astimezone(ZoneInfo("Asia/Kathmandu")).date()
     cutoff_start = now - timedelta(minutes=LIVE_GRACE_MINUTES)
     cutoff_end = now + timedelta(days=FUTURE_DAYS)
 
@@ -103,7 +124,7 @@ def main():
     success_count = 0
 
     for day in range(FUTURE_DAYS + 1):
-        d = now + timedelta(days=day)
+        d = local_today + timedelta(days=day)
         date_str = d.strftime("%Y%m%d")
         try:
             data = fetch_date(date_str)
