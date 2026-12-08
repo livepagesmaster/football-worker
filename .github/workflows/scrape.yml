@@ -1,22 +1,20 @@
-name: Scrape Matches
-
+name: Build Widget Feed
 on:
   schedule:
-    - cron: '7 * * * *'
+    - cron: '5 * * * *'
   workflow_dispatch:
+  push:
+    paths:
+      - 'data/selected.json'
+      - 'data/all-matches.json'
+      - 'data/links.json'
 
 permissions:
   contents: write
 
-concurrency:
-  group: scrape-matches
-  cancel-in-progress: false
-
 jobs:
-  scrape:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -26,54 +24,24 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install Chrome
-        run: |
-          wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | sudo gpg --dearmor -o /usr/share/keyrings/google-chrome.gpg
-          echo "deb [arch=amd64 signed-by=/usr/share/keyrings/google-chrome.gpg] http://dl.google.com/linux/chrome/deb/ stable main" | sudo tee /etc/apt/sources.list.d/google-chrome.list
-          sudo apt-get update
-          sudo apt-get install -y google-chrome-stable
-          google-chrome --version
-
-      - name: Install dependencies
-        run: pip install -U nodriver
-
-      - name: Show file BEFORE scrape
-        run: sha256sum data/all-matches.json || true
-
-      - name: Run scraper
-        run: python -u scripts/fetch_matches.py
-
-      - name: Show file AFTER scrape
-        run: |
-          sha256sum data/all-matches.json || true
-          head -5 data/all-matches.json || true
-
-      - name: Validate output
-        run: |
-          python - <<'PY'
-          import json, sys, os
-          p = "data/all-matches.json"
-          if not os.path.exists(p):
-              print("ERROR: file missing"); sys.exit(1)
-          if os.path.getsize(p) == 0:
-              print("ERROR: file empty"); sys.exit(1)
-          with open(p) as f:
-              data = json.load(f)
-          matches = data.get("matches") if isinstance(data, dict) else data
-          print(f"JSON OK, matches={len(matches) if matches else 0}")
-          if not matches:
-              sys.exit(1)
-          PY
+      - name: Build feed
+        run: python scripts/build_feed.py
 
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/all-matches.json
+          git add data/matchfeed.json
           if git diff --staged --quiet; then
-            echo "No changes"
+            echo "No changes to commit"
           else
-            git commit -m "Refresh match data"
-            git pull --rebase origin main || true
+            git commit -m "Rebuild widget feed"
             git push
           fi
+
+      - name: Upload matchfeed to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy data --project-name=football-feed
