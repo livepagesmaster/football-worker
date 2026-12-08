@@ -2,7 +2,7 @@ name: Scrape Matches
 
 on:
   schedule:
-    - cron: '7 * * * *'   # off the congested top-of-hour slot
+    - cron: '7 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -15,7 +15,7 @@ concurrency:
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
 
     steps:
       - name: Checkout repo
@@ -35,52 +35,36 @@ jobs:
           google-chrome --version
 
       - name: Install dependencies
-        run: |
-          pip install -U nodriver
+        run: pip install -U nodriver
 
       - name: Show file BEFORE scrape
         run: |
-          echo "=== sha256 (before) ==="
           sha256sum data/all-matches.json || true
-          echo "=== size (before) ==="
-          stat -c '%n  mtime=%y  size=%s' data/all-matches.json || true
 
       - name: Run scraper
         run: python -u scripts/fetch_matches.py
 
       - name: Show file AFTER scrape
         run: |
-          echo "=== sha256 (after) ==="
           sha256sum data/all-matches.json || true
-          echo "=== size (after) ==="
-          stat -c '%n  mtime=%y  size=%s' data/all-matches.json || true
-          echo "=== first 5 lines (after) ==="
           head -5 data/all-matches.json || true
 
-      - name: Validate output is valid JSON and non-empty
+      - name: Validate output
         run: |
           python - <<'PY'
           import json, sys, os
           p = "data/all-matches.json"
           if not os.path.exists(p):
-              print(f"ERROR: {p} does not exist"); sys.exit(1)
-          size = os.path.getsize(p)
-          print(f"{p} size = {size} bytes")
-          if size == 0:
-              print("ERROR: file is empty"); sys.exit(1)
+              print("ERROR: file missing"); sys.exit(1)
+          if os.path.getsize(p) == 0:
+              print("ERROR: file empty"); sys.exit(1)
           with open(p) as f:
               data = json.load(f)
-          if isinstance(data, (list, dict)) and len(data) == 0:
-              print("ERROR: JSON is empty ([] or {})"); sys.exit(1)
           matches = data.get("matches") if isinstance(data, dict) else data
-          print(f"JSON OK, type={type(data).__name__}, matches={len(matches) if matches else 0}")
+          print(f"JSON OK, matches={len(matches) if matches else 0}")
+          if not matches:
+              sys.exit(1)
           PY
-
-      - name: Debug git state
-        run: |
-          git status
-          git diff --stat
-          git check-ignore -v data/all-matches.json || echo "not ignored"
 
       - name: Commit and push
         run: |
@@ -88,7 +72,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/all-matches.json
           if git diff --staged --quiet; then
-            echo "No changes to commit"
+            echo "No changes"
           else
             git commit -m "Refresh match data"
             git pull --rebase origin main || true
