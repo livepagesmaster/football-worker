@@ -2,15 +2,20 @@ name: Scrape Matches
 
 on:
   schedule:
-    - cron: '0 * * * *'
+    - cron: '7 * * * *'   # off the congested top-of-hour slot
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: scrape-matches
+  cancel-in-progress: false
+
 jobs:
   scrape:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -24,8 +29,10 @@ jobs:
         run: pip install -U curl_cffi
 
       - name: Run scraper
-        continue-on-error: true
         run: python scripts/fetch_matches.py
+
+      - name: Validate output
+        run: python -c "import json; json.load(open('data/all-matches.json'))"
 
       - name: Commit and push
         run: |
@@ -36,5 +43,6 @@ jobs:
             echo "No changes to commit"
           else
             git commit -m "Refresh match data"
+            git pull --rebase origin main || true
             git push
           fi
