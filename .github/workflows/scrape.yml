@@ -42,6 +42,15 @@ jobs:
         # NOTE: continue-on-error removed on purpose so real failures show up.
         run: python scripts/fetch_matches.py
 
+      - name: Did the scraper touch anything?
+        run: |
+          echo "=== files modified in the last 2 minutes ==="
+          find . -type f -mmin -2 -not -path './.git/*' -ls || true
+          echo "=== mtime / size of target ==="
+          stat -c '%n  mtime=%y  size=%s' data/all-matches.json || true
+          echo "=== any all-matches.json anywhere in repo ==="
+          find . -name 'all-matches.json' -not -path './.git/*' -ls || true
+
       - name: Show file AFTER scrape
         run: |
           echo "=== ls ==="
@@ -66,7 +75,6 @@ jobs:
               sys.exit(1)
           with open(p) as f:
               data = json.load(f)
-          # basic sanity: expect a list or dict with content
           if isinstance(data, (list, dict)) and len(data) == 0:
               print("ERROR: JSON is empty ([] or {})")
               sys.exit(1)
@@ -90,7 +98,6 @@ jobs:
             echo "No changes to commit"
           else
             git commit -m "Refresh match data"
-            # rebase in case another workflow pushed meanwhile
             git pull --rebase origin main || true
             git push
           fi
