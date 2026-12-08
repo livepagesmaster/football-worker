@@ -38,8 +38,7 @@ jobs:
         run: pip install -U nodriver
 
       - name: Show file BEFORE scrape
-        run: |
-          sha256sum data/all-matches.json || true
+        run: sha256sum data/all-matches.json || true
 
       - name: Run scraper
         run: python -u scripts/fetch_matches.py
