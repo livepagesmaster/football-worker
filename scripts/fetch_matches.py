@@ -56,11 +56,12 @@ def fetch_all_dates(dates: list[str]) -> dict[str, dict]:
         page.on("response", handle_response)
 
         # Initial load establishes cookies and JS bundle
-        page.goto("https://www.fotmob.com/", wait_until="domcontentloaded", timeout=45000)
+        page.goto("https://fotmob.com", wait_until="domcontentloaded", timeout=45000)
         page.wait_for_timeout(3000)
 
         for date_str in dates:
             if date_str in results:
+                print(f"  [{date_str}] Already captured")
                 continue
             try:
                 with page.expect_response(
@@ -71,6 +72,7 @@ def fetch_all_dates(dates: list[str]) -> dict[str, dict]:
                 ) as resp_info:
                     page.goto(f"https://fotmob.com{date_str}", wait_until="domcontentloaded")
                 results[date_str] = resp_info.value.json()
+                print(f"  [{date_str}] Fetched successfully")
             except Exception as e:
                 print(f"  [{date_str}] Failed to capture API response: {e}", file=sys.stderr)
 
@@ -88,13 +90,13 @@ def team_slug(name: str) -> str:
 def logo_url(team_id):
     if not team_id:
         return ""
-    return f"https://img.singhs.com.np/team/{team_id}.png"
+    return f"https://singhs.com.np{team_id}.png"
 
 
 def logo_fallback(team_id):
     if not team_id:
         return ""
-    return f"https://images.fotmob.com/image_resources/logo/teamlogo/{team_id}.png"
+    return f"https://fotmob.com{team_id}.png"
 
 
 def normalize_start(utc_time):
@@ -148,6 +150,7 @@ def main():
         for day in range(FUTURE_DAYS + 1)
     ]
 
+    print(f"Fetching {len(target_dates)} days: {target_dates[0]} -> {target_dates[-1]}")
     date_payloads = fetch_all_dates(target_dates)
 
     if not date_payloads:
