@@ -20,51 +20,15 @@
       "type": "Champions League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=arsenal",
       "links": [
-        {
-          "label": "Smooth",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/ars-rma"
-        },
-        {
-          "label": "HD",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/ars-rma_540p"
-        },
-        {
-          "label": "Link 1",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 2",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 3",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 4",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/ars-rma"
-        },
-        {
-          "label": "Link 5",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/ars-rma"
-        },
-        {
-          "label": "Link 6",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 7",
-          "type": "iframe",
-          "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/ars-rma"
-        }
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     }
   ]
