@@ -147,7 +147,7 @@ def main():
 
     target_dates = [
         (local_today + timedelta(days=day)).strftime("%Y%m%d")
-        for day in range(FUTURE_DAYS + 1)
+        for day in range(FUTURE_DAYS)
     ]
 
     print(f"Fetching {len(target_dates)} days: {target_dates[0]} -> {target_dates[-1]}")
