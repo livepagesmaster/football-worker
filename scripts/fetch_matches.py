@@ -57,7 +57,7 @@ def fetch_date(date_str: str) -> dict:
                     continue
                 return payload
             else:
-                last_error = f"HTTP {r.status_code}: {r.text[:200]}"
+                last_error = f"HTTP {r.status_code} (401/403 usually means the API now requires a signed request header): {r.text[:200]}"
                 print(f"  [{date_str}] Request failed with {imp} ({last_error})", file=sys.stderr)
         except Exception as e:
             print(f"  [{date_str}] Error with {imp}: {e}", file=sys.stderr)
@@ -157,7 +157,7 @@ def main():
     # Don't overwrite the file if we got 0 successful days (prevents blanking the widget)
     if success_count == 0:
         print("All requests failed. Keeping old data file intact.", file=sys.stderr)
-        sys.exit(0)
+        sys.exit(1)  # non-zero so cron/CI shows the failure instead of hiding it
 
     all_matches.sort(key=lambda m: m.get("start") or "")
     OUT_FILE.write_text(json.dumps({"matches": all_matches}, ensure_ascii=False, indent=2), encoding="utf-8")
