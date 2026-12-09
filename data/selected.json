@@ -1,35 +1,5 @@
 {
   "matches": [
-    {
-      "team1": "Arsenal",
-      "team2": "Real Madrid",
-      "team1_logo": "https://singhs.com.np9825.png",
-      "team1_logo_fallback": "https://fotmob.com9825.png",
-      "team2_logo": "https://singhs.com.np8633.png",
-      "team2_logo_fallback": "https://fotmob.com8633.png",
-      "league": "Champions League",
-      "league_id": 42,
-      "league_country": "INT",
-      "start": "2026-12-09T20:00Z",
-      "duration": 2.2,
-      "event_id": 6106258,
-      "slug": "arsenal"
-    },
-    {
-      "team1": "Liverpool",
-      "team2": "FC Porto",
-      "team1_logo": "https://singhs.com.np8650.png",
-      "team1_logo_fallback": "https://fotmob.com8650.png",
-      "team2_logo": "https://singhs.com.np9773.png",
-      "team2_logo_fallback": "https://fotmob.com9773.png",
-      "league": "Champions League",
-      "league_id": 42,
-      "league_country": "INT",
-      "start": "2026-12-09T20:00Z",
-      "duration": 2.2,
-      "event_id": 6106247,
-      "slug": "liverpool"
-    }
   ],
   "updated_at": "2026-12-09T03:01:56.597Z"
 }
