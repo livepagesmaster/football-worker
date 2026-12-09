@@ -152,7 +152,7 @@ def main():
 
     if not date_payloads:
         print("All requests failed. Keeping old data file intact.", file=sys.stderr)
-        sys.exit(1)
+        sys.exit(0)
 
     all_matches = []
     seen_ids = set()
