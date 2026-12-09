@@ -88,13 +88,13 @@ def team_slug(name: str) -> str:
 def logo_url(team_id):
     if not team_id:
         return ""
-    return f"https://singhs.com.np{team_id}.png"
+    return f"https://img.singhs.com.np/team/{team_id}.png"
 
 
 def logo_fallback(team_id):
     if not team_id:
         return ""
-    return f"https://fotmob.com{team_id}.png"
+    return f"https://images.fotmob.com/image_resources/logo/teamlogo/{team_id}.png"
 
 
 def normalize_start(utc_time):
