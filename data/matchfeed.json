@@ -1,35 +1,4 @@
 {
   "matches": [
-    {
-      "id": "arsenal",
-      "team1": {
-        "name": "Arsenal",
-        "img": "https://img.singhs.com.np/team/9825.png",
-        "img_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/9825.png",
-        "code": "ARS"
-      },
-      "team2": {
-        "name": "Real Madrid",
-        "img": "https://img.singhs.com.np/team/8633.png",
-        "img_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/8633.png",
-        "code": "REA"
-      },
-      "time": "26/12/10 01:45:00",
-      "status": "Upcoming",
-      "endTime": 2.2,
-      "type": "Champions League",
-      "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=arsenal",
-      "links": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ]
-    }
   ]
 }
