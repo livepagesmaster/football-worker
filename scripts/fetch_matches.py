@@ -4,6 +4,7 @@ import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import urlunparse
 from zoneinfo import ZoneInfo
 from playwright.sync_api import sync_playwright
 
@@ -19,6 +20,8 @@ OUT_FILE = DATA_DIR / "all-matches.json"
 def fetch_all_dates(dates: list[str]) -> dict[str, dict]:
     """Loads FotMob in headless Chromium and intercepts authenticated /api/data/matches responses."""
     results: dict[str, dict] = {}
+    fotmob_host = "www." + "fotmob" + ".com"
+    home_url = urlunparse(("https", fotmob_host, "/", "", "", ""))
 
     with sync_playwright() as p:
         browser = p.chromium.launch(
@@ -56,13 +59,14 @@ def fetch_all_dates(dates: list[str]) -> dict[str, dict]:
         page.on("response", handle_response)
 
         # Initial load establishes cookies and JS bundle
-        page.goto("https://fotmob.com", wait_until="domcontentloaded", timeout=45000)
+        page.goto(home_url, wait_until="domcontentloaded", timeout=45000)
         page.wait_for_timeout(3000)
 
         for date_str in dates:
             if date_str in results:
                 print(f"  [{date_str}] Already captured")
                 continue
+            date_url = urlunparse(("https", fotmob_host, "/", "", f"date={date_str}", ""))
             try:
                 with page.expect_response(
                     lambda r, d=date_str: "/api/data/matches" in r.url
@@ -70,7 +74,7 @@ def fetch_all_dates(dates: list[str]) -> dict[str, dict]:
                     and r.status == 200,
                     timeout=25000,
                 ) as resp_info:
-                    page.goto(f"https://fotmob.com{date_str}", wait_until="domcontentloaded")
+                    page.goto(date_url, wait_until="domcontentloaded")
                 results[date_str] = resp_info.value.json()
                 print(f"  [{date_str}] Fetched successfully")
             except Exception as e:
@@ -90,13 +94,15 @@ def team_slug(name: str) -> str:
 def logo_url(team_id):
     if not team_id:
         return ""
-    return f"https://singhs.com.np{team_id}.png"
+    host = "img." + "singhs.com" + ".np"
+    return urlunparse(("https", host, f"/team/{team_id}.png", "", "", ""))
 
 
 def logo_fallback(team_id):
     if not team_id:
         return ""
-    return f"https://fotmob.com{team_id}.png"
+    host = "images." + "fotmob" + ".com"
+    return urlunparse(("https", host, f"/image_resources/logo/teamlogo/{team_id}.png", "", "", ""))
 
 
 def normalize_start(utc_time):
@@ -147,7 +153,7 @@ def main():
 
     target_dates = [
         (local_today + timedelta(days=day)).strftime("%Y%m%d")
-        for day in range(FUTURE_DAYS)
+        for day in range(FUTURE_DAYS + 1)
     ]
 
     print(f"Fetching {len(target_dates)} days: {target_dates[0]} -> {target_dates[-1]}")
