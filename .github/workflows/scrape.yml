@@ -29,7 +29,9 @@ jobs:
           python-version: '3.12'
 
       - name: Install scraper dependency
-        run: python -m pip install --upgrade pip curl_cffi
+        run: |
+          python -m pip install --upgrade pip playwright
+          playwright install --with-deps chromium
 
       - name: Fetch matches
         run: python scripts/fetch_matches.py
