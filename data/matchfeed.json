@@ -15,7 +15,7 @@
         "code": "MON"
       },
       "time": "26/12/11 01:45:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Conference League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=brighton",
@@ -82,7 +82,7 @@
         "code": "JAB"
       },
       "time": "26/12/10 23:30:00",
-      "status": "LIVE",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Conference League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=trabzonspor",
@@ -113,7 +113,7 @@
         "code": "CEL"
       },
       "time": "26/12/10 23:30:00",
-      "status": "LIVE",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Europa League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=marseille",
@@ -180,7 +180,7 @@
         "code": "JUV"
       },
       "time": "26/12/10 23:30:00",
-      "status": "LIVE",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Europa League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=hapoel",
@@ -247,7 +247,7 @@
         "code": "BEŞ"
       },
       "time": "26/12/11 01:45:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Europa League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=bayer",
@@ -278,7 +278,7 @@
         "code": "OFI"
       },
       "time": "26/12/11 01:45:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Europa League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=benfica",
@@ -345,7 +345,7 @@
         "code": "UNI"
       },
       "time": "26/12/11 01:45:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Europa League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=lyon",
@@ -376,7 +376,7 @@
         "code": "SUN"
       },
       "time": "26/12/11 01:45:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Europa League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=milan",
@@ -443,7 +443,7 @@
         "code": "VIK"
       },
       "time": "26/12/11 01:45:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Europa League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=afc",
