@@ -7,11 +7,36 @@
     "_source": "cricket"
   },
   "nepal": {
-    "common": {
+    "common": null,
+    "_source": "cricket",
+    "link1": {
+      "type": "hls",
+      "url": "https://hugh.cdn.rumble.cloud/live/r8wvl35k/live-hls/b7nc-gxdv/chunklist_i0_DVR.m3u8"
+    },
+    "link2": {
       "type": "iframe",
       "url": "https://kickplayer.pages.dev/kick?id=nir4728"
     },
-    "_source": "cricket"
+    "link3": {
+      "type": "iframe",
+      "url": "https://kickplayer.pages.dev/kick?id=nir4728"
+    },
+    "link4": {
+      "type": "iframe",
+      "url": "https://kickplayer.pages.dev/kick?id=nir4728"
+    },
+    "link5": {
+      "type": "iframe",
+      "url": "https://kickplayer.pages.dev/kick?id=nir4728"
+    },
+    "link6": {
+      "type": "iframe",
+      "url": "https://kickplayer.pages.dev/kick?id=nir4728"
+    },
+    "link7": {
+      "type": "iframe",
+      "url": "https://kickplayer.pages.dev/kick?id=nir4728"
+    }
   },
   "real": {
     "common": {
