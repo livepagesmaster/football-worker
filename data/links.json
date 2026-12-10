@@ -9,10 +9,6 @@
   "nepal": {
     "common": null,
     "_source": "cricket",
-    "link1": {
-      "type": "hls",
-      "url": "https://hugh.cdn.rumble.cloud/live/r8wvl35k/live-hls/b7nc-gxdv/chunklist_i0_DVR.m3u8"
-    },
     "link2": {
       "type": "iframe",
       "url": "https://kickplayer.pages.dev/kick?id=nir4728"
@@ -34,6 +30,10 @@
       "url": "https://kickplayer.pages.dev/kick?id=nir4728"
     },
     "link7": {
+      "type": "iframe",
+      "url": "https://kickplayer.pages.dev/kick?id=nir4728"
+    },
+    "link1": {
       "type": "iframe",
       "url": "https://kickplayer.pages.dev/kick?id=nir4728"
     }
