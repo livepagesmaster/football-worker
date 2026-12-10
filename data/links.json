@@ -267,11 +267,36 @@
     "_source": "football"
   },
   "south": {
-    "common": {
+    "common": null,
+    "_source": "cricket",
+    "link1": {
+      "type": "hls",
+      "url": "https://live.msnetworks.net/a-sports/master.m3u8"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live.msnetworks.net/a-sports/master.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live.msnetworks.net/a-sports/master.m3u8"
+    },
+    "link7": {
+      "type": "hls",
+      "url": "https://live.msnetworks.net/a-sports/master.m3u8"
+    },
+    "link2": {
       "type": "iframe",
       "url": "https://taifood-blog.asia/embed/247-willow"
     },
-    "_source": "cricket"
+    "link4": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/247-willow"
+    },
+    "link6": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/247-willow"
+    }
   },
   "renegades": {
     "_source": "cricket",
