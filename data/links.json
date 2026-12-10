@@ -38,62 +38,196 @@
       "url": "https://filemars.net/e/ffqfkwieppunw"
     }
   },
-  "real": {
+  "brighton": {
+    "common": null,
+    "link1": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/uecl/2026-12-10/bha-mon"
+    },
+    "link2": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/uecl/2026-12-10/bha-mon_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link6": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/uecl/2026-12-10/bha-mon"
+    },
+    "link7": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/uecl/2026-12-10/bha-mon"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link9": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/uecl/2026-12-10/bha-mon"
+    },
+    "_source": "football"
+  },
+  "trabzonspor": {
     "common": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/bet-como"
+      "url": "https://taifood-blog.asia/embed/uecl/2026-12-10/trab-jabl"
     },
     "_source": "football"
   },
-  "slovan": {
+  "marseille": {
     "common": null,
     "link1": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/slb-shk"
+      "url": "https://taifood-blog.asia/embed/uel/2026-12-10/olm-cel"
     },
     "link2": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/slb-shk_540p"
+      "url": "https://taifood-blog.asia/embed/uel/2026-12-10/olm-cel_540p"
     },
     "link3": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/14707124.m3u8"
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
     },
     "link4": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/14707124.m3u8"
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
     },
     "link5": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/14707124.m3u8"
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
     },
     "link6": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/slb-shk"
+      "url": "https://taifood-blog.asia/embed/uel/2026-12-10/olm-cel"
     },
     "link7": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/slb-shk"
+      "url": "https://taifood-blog.asia/embed/uel/2026-12-10/olm-cel"
     },
     "link8": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/14707124.m3u8"
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
     },
     "link9": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/slb-shk"
+      "url": "https://taifood-blog.asia/embed/uel/2026-12-10/olm-cel"
     },
     "_source": "football"
   },
-  "arsenal": {
+  "hapoel": {
     "common": null,
     "link1": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/ars-rma"
+      "url": "https://taifood-blog.asia/embed/uel/2026-12-10/hbe-juv"
     },
     "link2": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/ars-rma_540p"
+      "url": "https://taifood-blog.asia/embed/uel/2026-12-10/hbe-juv_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/02456966.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/02456966.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/02456966.m3u8"
+    },
+    "link6": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/uel/2026-12-10/hbe-juv"
+    },
+    "link7": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/uel/2026-12-10/hbe-juv"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/02456966.m3u8"
+    },
+    "link9": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/uel/2026-12-10/hbe-juv"
+    },
+    "_source": "football"
+  },
+  "bayer": {
+    "common": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/uel/2026-12-10/b04-bes"
+    },
+    "_source": "football"
+  },
+  "benfica": {
+    "common": null,
+    "link1": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/uel/2026-12-10/slb-ofi"
+    },
+    "link2": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/uel/2026-12-10/slb-ofi_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/41943555.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/41943555.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/41943555.m3u8"
+    },
+    "link6": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/uel/2026-12-10/slb-ofi"
+    },
+    "link7": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/uel/2026-12-10/slb-ofi"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/41943555.m3u8"
+    },
+    "link9": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/uel/2026-12-10/slb-ofi"
+    },
+    "_source": "football"
+  },
+  "lyon": {
+    "common": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/uel/2026-12-10/lyon-usg"
+    },
+    "_source": "football"
+  },
+  "milan": {
+    "common": null,
+    "link1": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/uel/2026-12-10/mil-sun"
+    },
+    "link2": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/uel/2026-12-10/mil-sun_540p"
     },
     "link3": {
       "type": "hls",
@@ -109,11 +243,11 @@
     },
     "link6": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/ars-rma"
+      "url": "https://taifood-blog.asia/embed/uel/2026-12-10/mil-sun"
     },
     "link7": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/ars-rma"
+      "url": "https://taifood-blog.asia/embed/uel/2026-12-10/mil-sun"
     },
     "link8": {
       "type": "hls",
@@ -121,247 +255,14 @@
     },
     "link9": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/ars-rma"
+      "url": "https://taifood-blog.asia/embed/uel/2026-12-10/mil-sun"
     },
     "_source": "football"
   },
-  "liverpool": {
-    "common": null,
-    "link1": {
+  "afc": {
+    "common": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/liv-fcp"
-    },
-    "link2": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/liv-fcp_540p"
-    },
-    "link3": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/78905744.m3u8"
-    },
-    "link4": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/78905744.m3u8"
-    },
-    "link5": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/78905744.m3u8"
-    },
-    "link6": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/liv-fcp"
-    },
-    "link7": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/liv-fcp"
-    },
-    "link8": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/78905744.m3u8"
-    },
-    "link9": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/liv-fcp"
-    },
-    "_source": "football"
-  },
-  "borussia": {
-    "common": null,
-    "link1": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/dor-int"
-    },
-    "link2": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/dor-int_540p"
-    },
-    "link3": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/88508431.m3u8"
-    },
-    "link4": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/88508431.m3u8"
-    },
-    "link5": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/88508431.m3u8"
-    },
-    "link6": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/dor-int"
-    },
-    "link7": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/dor-int"
-    },
-    "link8": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/88508431.m3u8"
-    },
-    "link9": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/dor-int"
-    },
-    "_source": "football"
-  },
-  "psv": {
-    "common": null,
-    "link1": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/psv-atm"
-    },
-    "link2": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/psv-atm_540p"
-    },
-    "link3": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/87547578.m3u8"
-    },
-    "link4": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/87547578.m3u8"
-    },
-    "link5": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/87547578.m3u8"
-    },
-    "link6": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/psv-atm"
-    },
-    "link7": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/psv-atm"
-    },
-    "link8": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/87547578.m3u8"
-    },
-    "link9": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/psv-atm"
-    },
-    "_source": "football"
-  },
-  "lens": {
-    "common": null,
-    "link1": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/rcl-bodo"
-    },
-    "link2": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/rcl-bodo_540p"
-    },
-    "link3": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/97885009.m3u8"
-    },
-    "link4": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/97885009.m3u8"
-    },
-    "link5": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/97885009.m3u8"
-    },
-    "link6": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/rcl-bodo"
-    },
-    "link7": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/rcl-bodo"
-    },
-    "link8": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/97885009.m3u8"
-    },
-    "link9": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/rcl-bodo"
-    },
-    "_source": "football"
-  },
-  "lask": {
-    "common": null,
-    "link1": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/las-fen"
-    },
-    "link2": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/las-fen_540p"
-    },
-    "link3": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/99121525.m3u8"
-    },
-    "link4": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/99121525.m3u8"
-    },
-    "link5": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/99121525.m3u8"
-    },
-    "link6": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/las-fen"
-    },
-    "link7": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/las-fen"
-    },
-    "link8": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/99121525.m3u8"
-    },
-    "link9": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/las-fen"
-    },
-    "_source": "football"
-  },
-  "vfb": {
-    "common": null,
-    "link1": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/vfb-lill"
-    },
-    "link2": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/vfb-lill_540p"
-    },
-    "link3": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/07808742.m3u8"
-    },
-    "link4": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/07808742.m3u8"
-    },
-    "link5": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/07808742.m3u8"
-    },
-    "link6": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/vfb-lill"
-    },
-    "link7": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/vfb-lill"
-    },
-    "link8": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/07808742.m3u8"
-    },
-    "link9": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/ucl/2026-12-09/vfb-lill"
+      "url": "https://taifood-blog.asia/embed/uel/2026-12-10/bou-plz"
     },
     "_source": "football"
   }
