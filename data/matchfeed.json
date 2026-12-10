@@ -82,7 +82,7 @@
         "code": "JAB"
       },
       "time": "26/12/10 23:30:00",
-      "status": "Upcoming",
+      "status": "LIVE",
       "endTime": 2.2,
       "type": "Conference League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=trabzonspor",
@@ -113,7 +113,7 @@
         "code": "CEL"
       },
       "time": "26/12/10 23:30:00",
-      "status": "Upcoming",
+      "status": "LIVE",
       "endTime": 2.2,
       "type": "Europa League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=marseille",
@@ -180,7 +180,7 @@
         "code": "JUV"
       },
       "time": "26/12/10 23:30:00",
-      "status": "Upcoming",
+      "status": "LIVE",
       "endTime": 2.2,
       "type": "Europa League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=hapoel",
