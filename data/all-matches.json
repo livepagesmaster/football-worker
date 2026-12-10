@@ -16,21 +16,6 @@
       "slug": "algharafaii"
     },
     {
-      "team1": "Chennaiyin FC",
-      "team2": "Churchill Brothers",
-      "team1_logo": "https://img.singhs.com.np/team/578652.png",
-      "team1_logo_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/578652.png",
-      "team2_logo": "https://img.singhs.com.np/team/165180.png",
-      "team2_logo_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/165180.png",
-      "league": "Indian Super League",
-      "league_id": 9478,
-      "league_country": "IND",
-      "start": "2026-12-10T14:00Z",
-      "duration": 2.2,
-      "event_id": 6362038,
-      "slug": "chennaiyinfc"
-    },
-    {
       "team1": "Al-Jolan SC",
       "team2": "Karbalaa",
       "team1_logo": "https://img.singhs.com.np/team/2135449.png",
@@ -17744,6 +17729,21 @@
       "duration": 2.2,
       "event_id": 1000021501,
       "slug": "alriyadh"
+    },
+    {
+      "team1": "Al-Arabi",
+      "team2": "Al-Salmiyah",
+      "team1_logo": "https://img.singhs.com.np/team/101711.png",
+      "team1_logo_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/101711.png",
+      "team2_logo": "https://img.singhs.com.np/team/101716.png",
+      "team2_logo_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/101716.png",
+      "league": "Premier League",
+      "league_id": 529,
+      "league_country": "KUW",
+      "start": "2026-12-17T15:45Z",
+      "duration": 2.2,
+      "event_id": 6018572,
+      "slug": "alarabi"
     }
   ]
 }
