@@ -265,5 +265,28 @@
       "url": "https://taifood-blog.asia/embed/uel/2026-12-10/bou-plz"
     },
     "_source": "football"
+  },
+  "south": {
+    "common": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/247-willow"
+    },
+    "_source": "cricket"
+  },
+  "renegades": {
+    "_source": "cricket",
+    "common": null
+  },
+  "brisbane": {
+    "_source": "cricket",
+    "common": null
+  },
+  "sydney": {
+    "_source": "cricket",
+    "common": null
+  },
+  "hobart": {
+    "_source": "cricket",
+    "common": null
   }
 }
