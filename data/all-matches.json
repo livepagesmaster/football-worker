@@ -1,21 +1,6 @@
 {
   "matches": [
     {
-      "team1": "Chivas (W)",
-      "team2": "Monterrey (W)",
-      "team1_logo": "https://img.singhs.com.np/team/980702.png",
-      "team1_logo_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/980702.png",
-      "team2_logo": "https://img.singhs.com.np/team/980703.png",
-      "team2_logo_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/980703.png",
-      "league": "Liga MX Femenil Apertura Playoff",
-      "league_id": 9906,
-      "league_country": "MEX",
-      "start": "2026-12-10T02:07Z",
-      "duration": 2.2,
-      "event_id": 6674134,
-      "slug": "chivasw"
-    },
-    {
       "team1": "Udon Banchan United",
       "team2": "Rayong FC",
       "team1_logo": "https://img.singhs.com.np/team/1814924.png",
