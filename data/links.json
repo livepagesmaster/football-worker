@@ -9,19 +9,7 @@
   "nepal": {
     "common": null,
     "_source": "cricket",
-    "link2": {
-      "type": "iframe",
-      "url": "https://kickplayer.pages.dev/kick?id=nir4728"
-    },
-    "link3": {
-      "type": "iframe",
-      "url": "https://kickplayer.pages.dev/kick?id=nir4728"
-    },
     "link4": {
-      "type": "iframe",
-      "url": "https://kickplayer.pages.dev/kick?id=nir4728"
-    },
-    "link5": {
       "type": "iframe",
       "url": "https://kickplayer.pages.dev/kick?id=nir4728"
     },
@@ -34,8 +22,20 @@
       "url": "https://kickplayer.pages.dev/kick?id=nir4728"
     },
     "link1": {
-      "type": "iframe",
-      "url": "https://kickplayer.pages.dev/kick?id=nir4728"
+      "type": "redirect",
+      "url": "https://filemars.net/e/ffqfkwieppunw"
+    },
+    "link3": {
+      "type": "redirect",
+      "url": "https://filemars.net/e/ffqfkwieppunw"
+    },
+    "link5": {
+      "type": "redirect",
+      "url": "https://filemars.net/e/ffqfkwieppunw"
+    },
+    "link2": {
+      "type": "redirect",
+      "url": "https://filemars.net/e/ffqfkwieppunw"
     }
   },
   "real": {
