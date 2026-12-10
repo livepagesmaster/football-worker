@@ -8,8 +8,8 @@
   },
   "nepal": {
     "common": {
-      "type": "redirect",
-      "url": "https://yonotv.pages.dev/fc0?id=4251184"
+      "type": "iframe",
+      "url": "https://kickplayer.pages.dev/kick?id=nir4728"
     },
     "_source": "cricket"
   },
