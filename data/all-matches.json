@@ -1,21 +1,6 @@
 {
   "matches": [
     {
-      "team1": "Real España",
-      "team2": "CD Olimpia",
-      "team1_logo": "https://img.singhs.com.np/team/49783.png",
-      "team1_logo_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/49783.png",
-      "team2_logo": "https://img.singhs.com.np/team/6336.png",
-      "team2_logo_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/6336.png",
-      "league": "Liga Nacional - Apertura",
-      "league_id": 337,
-      "league_country": "HON",
-      "start": "2026-12-10T01:30Z",
-      "duration": 2.2,
-      "event_id": 6853471,
-      "slug": "realespaa"
-    },
-    {
       "team1": "LD Alajuelense",
       "team2": "Deportivo Saprissa",
       "team1_logo": "https://img.singhs.com.np/team/6335.png",
