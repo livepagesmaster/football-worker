@@ -21,19 +21,19 @@
       "type": "iframe",
       "url": "https://kickplayer.pages.dev/kick?id=nir4728"
     },
-    "link3": {
-      "type": "redirect",
-      "url": "https://filemars.net/e/ffqfkwieppunw"
-    },
     "link5": {
       "type": "redirect",
       "url": "https://filemars.net/e/ffqfkwieppunw"
     },
-    "link2": {
+    "link1": {
       "type": "iframe",
       "url": "https://kickplayer.pages.dev/kick?id=nir4728"
     },
-    "link1": {
+    "link2": {
+      "type": "redirect",
+      "url": "https://filemars.net/e/ffqfkwieppunw"
+    },
+    "link3": {
       "type": "iframe",
       "url": "https://kickplayer.pages.dev/kick?id=nir4728"
     }
