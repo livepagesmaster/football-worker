@@ -1,8 +1,8 @@
 {
   "nepala": {
     "common": {
-      "type": "redirect",
-      "url": "https://yonotv.pages.dev/LINK?id=NPA4"
+      "type": "hls",
+      "url": "https://cdn-gstyx.styxsports.live/STYX/streams/AFr2BFHTTU11r2Kx6185090311657.m3u8"
     },
     "_source": "cricket"
   },
