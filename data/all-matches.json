@@ -17129,6 +17129,51 @@
       "duration": 2.2,
       "event_id": 6835108,
       "slug": "newenglandrevolutioncharlottefc"
+    },
+    {
+      "team1": "Wellington Phoenix",
+      "team2": "Auckland FC",
+      "team1_logo": "https://img.singhs.com.np/team/78785.png",
+      "team1_logo_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/78785.png",
+      "team2_logo": "https://img.singhs.com.np/team/1642068.png",
+      "team2_logo_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/1642068.png",
+      "league": "A-League",
+      "league_id": 113,
+      "league_country": "AUS",
+      "start": "2026-12-19T04:00Z",
+      "duration": 2.2,
+      "event_id": 1000017598,
+      "slug": "wellingtonphoenix"
+    },
+    {
+      "team1": "JEF United Chiba",
+      "team2": "Cerezo Osaka",
+      "team1_logo": "https://img.singhs.com.np/team/9756.png",
+      "team1_logo_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/9756.png",
+      "team2_logo": "https://img.singhs.com.np/team/4692.png",
+      "team2_logo_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/4692.png",
+      "league": "J. League",
+      "league_id": 223,
+      "league_country": "JPN",
+      "start": "2026-12-19T04:00Z",
+      "duration": 2.2,
+      "event_id": 5803709,
+      "slug": "jefunitedchiba"
+    },
+    {
+      "team1": "Kyoto Sanga FC",
+      "team2": "Fagiano Okayama FC",
+      "team1_logo": "https://img.singhs.com.np/team/8542.png",
+      "team1_logo_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/8542.png",
+      "team2_logo": "https://img.singhs.com.np/team/164739.png",
+      "team2_logo_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/164739.png",
+      "league": "J. League",
+      "league_id": 223,
+      "league_country": "JPN",
+      "start": "2026-12-19T04:00Z",
+      "duration": 2.2,
+      "event_id": 5803713,
+      "slug": "kyotosangafc"
     }
   ]
 }
