@@ -21,10 +21,6 @@
       "type": "iframe",
       "url": "https://kickplayer.pages.dev/kick?id=nir4728"
     },
-    "link1": {
-      "type": "redirect",
-      "url": "https://filemars.net/e/ffqfkwieppunw"
-    },
     "link3": {
       "type": "redirect",
       "url": "https://filemars.net/e/ffqfkwieppunw"
@@ -34,8 +30,12 @@
       "url": "https://filemars.net/e/ffqfkwieppunw"
     },
     "link2": {
-      "type": "redirect",
-      "url": "https://filemars.net/e/ffqfkwieppunw"
+      "type": "iframe",
+      "url": "https://kickplayer.pages.dev/kick?id=nir4728"
+    },
+    "link1": {
+      "type": "iframe",
+      "url": "https://kickplayer.pages.dev/kick?id=nir4728"
     }
   },
   "south": {
@@ -346,5 +346,9 @@
       "url": "https://taifood-blog.asia/embed/ligue1/2026-12-12/psg-par"
     },
     "_source": "football"
+  },
+  "india": {
+    "_source": "cricket",
+    "common": null
   }
 }
