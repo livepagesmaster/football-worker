@@ -1,21 +1,6 @@
 {
   "matches": [
     {
-      "team1": "Gwangju FC",
-      "team2": "Seoul E-Land FC",
-      "team1_logo": "https://img.singhs.com.np/team/245905.png",
-      "team1_logo_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/245905.png",
-      "team2_logo": "https://img.singhs.com.np/team/616212.png",
-      "team2_logo_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/616212.png",
-      "league": "K-League 1 Qualification",
-      "league_id": 9422,
-      "league_country": "KOR",
-      "start": "2026-12-12T05:00Z",
-      "duration": 2.2,
-      "event_id": 6847533,
-      "slug": "gwangjufc"
-    },
-    {
       "team1": "Iwaki FC",
       "team2": "Tokushima Vortis",
       "team1_logo": "https://img.singhs.com.np/team/860934.png",
