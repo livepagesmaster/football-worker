@@ -92,22 +92,6 @@
   "india": {
     "_source": "cricket",
     "common": null,
-    "link1": {
-      "type": "iframe",
-      "url": "https://me.nextzone.top/hembedplayer/webcricn02/6/852/480"
-    },
-    "link3": {
-      "type": "iframe",
-      "url": "https://me.nextzone.top/hembedplayer/webcricn02/6/852/480"
-    },
-    "link5": {
-      "type": "iframe",
-      "url": "https://me.nextzone.top/hembedplayer/webcricn02/6/852/480"
-    },
-    "link7": {
-      "type": "iframe",
-      "url": "https://me.nextzone.top/hembedplayer/webcricn02/6/852/480"
-    },
     "link2": {
       "type": "iframe",
       "url": "https://taifood-blog.asia/embed/247-willow"
@@ -119,6 +103,22 @@
     "link6": {
       "type": "iframe",
       "url": "https://taifood-blog.asia/embed/247-willow"
+    },
+    "link1": {
+      "type": "redirect",
+      "url": "https://webcric.im/frame2.htm"
+    },
+    "link3": {
+      "type": "redirect",
+      "url": "https://webcric.im/frame2.htm"
+    },
+    "link5": {
+      "type": "redirect",
+      "url": "https://webcric.im/frame2.htm"
+    },
+    "link7": {
+      "type": "redirect",
+      "url": "https://webcric.im/frame2.htm"
     }
   },
   "arsenal": {
