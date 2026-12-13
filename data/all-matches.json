@@ -15719,6 +15719,36 @@
       "duration": 2.2,
       "event_id": 1000020350,
       "slug": "sydneyfcw"
+    },
+    {
+      "team1": "Bhayangkara Presisi Lampung FC",
+      "team2": "Borneo Samarinda",
+      "team1_logo": "https://img.singhs.com.np/team/185749.png",
+      "team1_logo_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/185749.png",
+      "team2_logo": "https://img.singhs.com.np/team/585858.png",
+      "team2_logo_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/585858.png",
+      "league": "Super League",
+      "league_id": 8983,
+      "league_country": "IDN",
+      "start": "2026-12-20T08:30Z",
+      "duration": 2.2,
+      "event_id": 6011961,
+      "slug": "bhayangkarapresisilampungfc"
+    },
+    {
+      "team1": "Kuching City",
+      "team2": "Selangor",
+      "team1_logo": "https://img.singhs.com.np/team/1114226.png",
+      "team1_logo_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/1114226.png",
+      "team2_logo": "https://img.singhs.com.np/team/165223.png",
+      "team2_logo_fallback": "https://images.fotmob.com/image_resources/logo/teamlogo/165223.png",
+      "league": "Liga Super",
+      "league_id": 8985,
+      "league_country": "MAS",
+      "start": "2026-12-20T08:45Z",
+      "duration": 2.2,
+      "event_id": 5998200,
+      "slug": "kuchingcity"
     }
   ]
 }
