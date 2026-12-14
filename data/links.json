@@ -18,24 +18,24 @@
       "url": "https://filemars.net/e/ffqfkwieppunw"
     },
     "link1": {
-      "type": "redirect",
-      "url": "https://yonotv-now.pages.dev/kicklive?id=cricnepal"
+      "type": "iframe",
+      "url": "https://kickplayer.pages.dev/kick?id=cricnepal"
     },
     "link3": {
-      "type": "redirect",
-      "url": "https://yonotv-now.pages.dev/kicklive?id=cricnepal"
+      "type": "iframe",
+      "url": "https://kickplayer.pages.dev/kick?id=cricnepal"
     },
     "link4": {
-      "type": "redirect",
-      "url": "https://yonotv-now.pages.dev/kicklive?id=cricnepal"
+      "type": "iframe",
+      "url": "https://kickplayer.pages.dev/kick?id=cricnepal"
     },
     "link6": {
-      "type": "redirect",
-      "url": "https://yonotv-now.pages.dev/kicklive?id=cricnepal"
+      "type": "iframe",
+      "url": "https://kickplayer.pages.dev/kick?id=cricnepal"
     },
     "link7": {
-      "type": "redirect",
-      "url": "https://yonotv-now.pages.dev/kicklive?id=cricnepal"
+      "type": "iframe",
+      "url": "https://kickplayer.pages.dev/kick?id=cricnepal"
     }
   },
   "south": {
