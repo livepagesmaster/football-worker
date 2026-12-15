@@ -121,170 +121,123 @@
       "url": "https://webcric.im/frame2.htm"
     }
   },
-  "hull": {
+  "real": {
     "common": null,
     "link1": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-12-14/hul-tot"
+      "url": "https://taifood-blog.asia/embed/laliga/2026-12-19/bar-rso"
     },
     "link2": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-12-14/hul-tot_540p"
+      "url": "https://taifood-blog.asia/embed/laliga/2026-12-19/bar-rso_540p"
     },
     "link3": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
+      "url": "https://live05.wecile.app/live/02456966.m3u8"
     },
     "link4": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
+      "url": "https://live05.wecile.app/live/02456966.m3u8"
     },
     "link5": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
+      "url": "https://live05.wecile.app/live/02456966.m3u8"
     },
     "link6": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-12-14/hul-tot"
+      "url": "https://taifood-blog.asia/embed/laliga/2026-12-19/bar-rso"
     },
     "link7": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-12-14/hul-tot"
+      "url": "https://taifood-blog.asia/embed/laliga/2026-12-19/bar-rso"
     },
     "link8": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
+      "url": "https://live05.wecile.app/live/02456966.m3u8"
     },
     "link9": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/pl/2026-12-14/hul-tot"
+      "url": "https://taifood-blog.asia/embed/laliga/2026-12-19/bar-rso"
     },
     "_source": "football"
   },
-  "espanyol": {
+  "manchester": {
     "common": null,
     "link1": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/laliga/2026-12-14/esp-cel"
+      "url": "https://taifood-blog.asia/embed/pl/2026-12-19/mci-hul"
     },
     "link2": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/laliga/2026-12-14/esp-cel_540p"
+      "url": "https://taifood-blog.asia/embed/pl/2026-12-19/mci-hul_540p"
     },
     "link3": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/14707124.m3u8"
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
     },
     "link4": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/14707124.m3u8"
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
     },
     "link5": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/14707124.m3u8"
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
     },
     "link6": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/laliga/2026-12-14/esp-cel"
+      "url": "https://taifood-blog.asia/embed/pl/2026-12-19/mci-hul"
     },
     "link7": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/laliga/2026-12-14/esp-cel"
+      "url": "https://taifood-blog.asia/embed/pl/2026-12-19/mci-hul"
     },
     "link8": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/14707124.m3u8"
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
     },
     "link9": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/laliga/2026-12-14/esp-cel"
+      "url": "https://taifood-blog.asia/embed/pl/2026-12-19/mci-hul"
     },
     "_source": "football"
   },
-  "atalanta": {
+  "zamora": {
     "common": null,
     "link1": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/seriea/2026-12-14/ata-gen"
+      "url": "https://taifood-blog.asia/embed/laliga/2026-12-21/ath-bet"
     },
     "link2": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/seriea/2026-12-14/ata-gen_540p"
+      "url": "https://taifood-blog.asia/embed/laliga/2026-12-21/ath-bet_540p"
     },
     "link3": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
+      "url": "https://live05.wecile.app/live/78905744.m3u8"
     },
     "link4": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
+      "url": "https://live05.wecile.app/live/78905744.m3u8"
     },
     "link5": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
+      "url": "https://live05.wecile.app/live/78905744.m3u8"
     },
     "link6": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/seriea/2026-12-14/ata-gen"
+      "url": "https://taifood-blog.asia/embed/laliga/2026-12-21/ath-bet"
     },
     "link7": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/seriea/2026-12-14/ata-gen"
+      "url": "https://taifood-blog.asia/embed/laliga/2026-12-21/ath-bet"
     },
     "link8": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
+      "url": "https://live05.wecile.app/live/78905744.m3u8"
     },
     "link9": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/seriea/2026-12-14/ata-gen"
-    },
-    "_source": "football"
-  },
-  "juventus": {
-    "common": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/seriea/2026-12-14/juv-mon"
-    },
-    "_source": "football"
-  },
-  "benfica": {
-    "common": null,
-    "link1": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/uecl/2026-12-17/scb-egn"
-    },
-    "link2": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/uecl/2026-12-17/scb-egn_540p"
-    },
-    "link3": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/99121525.m3u8"
-    },
-    "link4": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/99121525.m3u8"
-    },
-    "link5": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/99121525.m3u8"
-    },
-    "link6": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/uecl/2026-12-17/scb-egn"
-    },
-    "link7": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/uecl/2026-12-17/scb-egn"
-    },
-    "link8": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/99121525.m3u8"
-    },
-    "link9": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/uecl/2026-12-17/scb-egn"
+      "url": "https://taifood-blog.asia/embed/laliga/2026-12-21/ath-bet"
     },
     "_source": "football"
   }
