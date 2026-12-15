@@ -79,7 +79,10 @@
   },
   "brisbane": {
     "_source": "cricket",
-    "common": null
+    "common": {
+      "type": "iframe",
+      "url": "https://freecdn.st/hembedplayer/csstream3/1/960/540"
+    }
   },
   "sydney": {
     "_source": "cricket",
