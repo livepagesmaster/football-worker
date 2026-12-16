@@ -20,15 +20,51 @@
       "type": "Saudi Pro League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=alfayha",
       "links": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        {
+          "label": "Smooth",
+          "type": "iframe",
+          "url": "https://matchora.st/embed/match/2573442"
+        },
+        {
+          "label": "HD",
+          "type": "iframe",
+          "url": "https://matchora.st/embed/match/2573442"
+        },
+        {
+          "label": "Link 1",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/08552895.m3u8"
+        },
+        {
+          "label": "Link 2",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/08552895.m3u8"
+        },
+        {
+          "label": "Link 3",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/08552895.m3u8"
+        },
+        {
+          "label": "Link 4",
+          "type": "iframe",
+          "url": "https://matchora.st/embed/match/2573442"
+        },
+        {
+          "label": "Link 5",
+          "type": "iframe",
+          "url": "https://matchora.st/embed/match/2573442"
+        },
+        {
+          "label": "Link 6",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/08552895.m3u8"
+        },
+        {
+          "label": "Link 7",
+          "type": "iframe",
+          "url": "https://matchora.st/embed/match/2573442"
+        }
       ]
     },
     {
@@ -345,15 +381,51 @@
       "type": "FIFA Intercontinental Cup",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=paris",
       "links": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        {
+          "label": "Smooth",
+          "type": "iframe",
+          "url": "https://matchora.st/embed/match/2649332"
+        },
+        {
+          "label": "HD",
+          "type": "iframe",
+          "url": "https://matchora.st/embed/match/2649332"
+        },
+        {
+          "label": "Link 1",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/33982309.m3u8"
+        },
+        {
+          "label": "Link 2",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/33982309.m3u8"
+        },
+        {
+          "label": "Link 3",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/33982309.m3u8"
+        },
+        {
+          "label": "Link 4",
+          "type": "iframe",
+          "url": "https://matchora.st/embed/match/2649332"
+        },
+        {
+          "label": "Link 5",
+          "type": "iframe",
+          "url": "https://matchora.st/embed/match/2649332"
+        },
+        {
+          "label": "Link 6",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/33982309.m3u8"
+        },
+        {
+          "label": "Link 7",
+          "type": "iframe",
+          "url": "https://matchora.st/embed/match/2649332"
+        }
       ]
     }
   ]
