@@ -82,7 +82,7 @@
         "code": "DEP"
       },
       "time": "26/12/16 23:45:00",
-      "status": "Upcoming",
+      "status": "LIVE",
       "endTime": 2.2,
       "type": "Copa del Rey",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=girona",
@@ -376,7 +376,7 @@
         "code": "MAM"
       },
       "time": "26/12/16 21:45:00",
-      "status": "LIVE",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "FIFA Intercontinental Cup",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=paris",
