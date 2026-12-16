@@ -15,7 +15,7 @@
         "code": "BAR"
       },
       "time": "26/12/16 01:45:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Copa del Rey",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=real",
@@ -82,7 +82,7 @@
         "code": "BRA"
       },
       "time": "26/12/16 01:45:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "EFL Cup",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=manchester",
@@ -149,7 +149,7 @@
         "code": "REA"
       },
       "time": "26/12/15 23:45:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Copa del Rey",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=zamora",
