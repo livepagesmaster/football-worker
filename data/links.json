@@ -99,228 +99,98 @@
       "url": "https://freecdn.st/hembedplayer/csstream1/1/960/540"
     }
   },
-  "crystal": {
+  "real": {
     "common": null,
     "link1": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/carabao-cup/2026-12-16/cry-sun"
+      "url": "https://taifood-blog.asia/embed/copa-del-rey/2026-12-17/avi-rma"
     },
     "link2": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/carabao-cup/2026-12-16/cry-sun_540p"
+      "url": "https://taifood-blog.asia/embed/copa-del-rey/2026-12-17/avi-rma_540p"
     },
     "link3": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/08552895.m3u8"
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
     },
     "link4": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/08552895.m3u8"
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
     },
     "link5": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/08552895.m3u8"
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
     },
     "link6": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/carabao-cup/2026-12-16/cry-sun"
+      "url": "https://taifood-blog.asia/embed/copa-del-rey/2026-12-17/avi-rma"
     },
     "link7": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/carabao-cup/2026-12-16/cry-sun"
+      "url": "https://taifood-blog.asia/embed/copa-del-rey/2026-12-17/avi-rma"
     },
     "link8": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/08552895.m3u8"
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
     },
     "link9": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/carabao-cup/2026-12-16/cry-sun"
+      "url": "https://taifood-blog.asia/embed/copa-del-rey/2026-12-17/avi-rma"
     },
     "_source": "football"
   },
-  "liverpool": {
+  "fleetwood": {
     "common": null,
     "link1": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/carabao-cup/2026-12-16/liv-bou"
+      "url": "https://taifood-blog.asia/embed/carabao-cup/2026-12-17/fle-eve"
     },
     "link2": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/carabao-cup/2026-12-16/liv-bou_540p"
+      "url": "https://taifood-blog.asia/embed/carabao-cup/2026-12-17/fle-eve_540p"
     },
     "link3": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
+      "url": "https://live05.wecile.app/live/14707124.m3u8"
     },
     "link4": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
+      "url": "https://live05.wecile.app/live/14707124.m3u8"
     },
     "link5": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
+      "url": "https://live05.wecile.app/live/14707124.m3u8"
     },
     "link6": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/carabao-cup/2026-12-16/liv-bou"
+      "url": "https://taifood-blog.asia/embed/carabao-cup/2026-12-17/fle-eve"
     },
     "link7": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/carabao-cup/2026-12-16/liv-bou"
+      "url": "https://taifood-blog.asia/embed/carabao-cup/2026-12-17/fle-eve"
     },
     "link8": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
+      "url": "https://live05.wecile.app/live/14707124.m3u8"
     },
     "link9": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/carabao-cup/2026-12-16/liv-bou"
+      "url": "https://taifood-blog.asia/embed/carabao-cup/2026-12-17/fle-eve"
     },
     "_source": "football"
   },
-  "girona": {
+  "benfica": {
     "common": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/14830711.m3u8"
+      "url": "https://live05.wecile.app/live/99121525.m3u8"
     },
     "_source": "football"
   },
-  "arosa": {
+  "unio": {
     "common": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/07428422.m3u8"
-    },
-    "link1": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/laliga/2026-12-20/cel-atm"
-    },
-    "link2": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/laliga/2026-12-20/cel-atm_540p"
-    },
-    "link3": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/07428422.m3u8"
-    },
-    "link4": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/07428422.m3u8"
-    },
-    "link5": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/07428422.m3u8"
-    },
-    "link6": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/laliga/2026-12-20/cel-atm"
-    },
-    "link7": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/laliga/2026-12-20/cel-atm"
-    },
-    "link8": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/07428422.m3u8"
-    },
-    "link9": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/laliga/2026-12-20/cel-atm"
+      "url": "https://live05.wecile.app/live/49572724.m3u8"
     },
     "_source": "football"
-  },
-  "napoli": {
-    "common": {
-      "type": "iframe",
-      "url": "https://matchora.st/embed/match/2605684"
-    },
-    "_source": "football"
-  },
-  "sporting": {
-    "common": {
-      "type": "iframe",
-      "url": "https://matchora.st/embed/match/ls5839944"
-    },
-    "_source": "football"
-  },
-  "alfayha": {
-    "common": null,
-    "_source": "football",
-    "link3": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/08552895.m3u8"
-    },
-    "link4": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/08552895.m3u8"
-    },
-    "link5": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/08552895.m3u8"
-    },
-    "link8": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/08552895.m3u8"
-    },
-    "link1": {
-      "type": "iframe",
-      "url": "https://matchora.st/embed/match/2573442"
-    },
-    "link2": {
-      "type": "iframe",
-      "url": "https://matchora.st/embed/match/2573442"
-    },
-    "link6": {
-      "type": "iframe",
-      "url": "https://matchora.st/embed/match/2573442"
-    },
-    "link7": {
-      "type": "iframe",
-      "url": "https://matchora.st/embed/match/2573442"
-    },
-    "link9": {
-      "type": "iframe",
-      "url": "https://matchora.st/embed/match/2573442"
-    }
-  },
-  "paris": {
-    "common": null,
-    "_source": "football",
-    "link1": {
-      "type": "iframe",
-      "url": "https://matchora.st/embed/match/2649332"
-    },
-    "link2": {
-      "type": "iframe",
-      "url": "https://matchora.st/embed/match/2649332"
-    },
-    "link6": {
-      "type": "iframe",
-      "url": "https://matchora.st/embed/match/2649332"
-    },
-    "link7": {
-      "type": "iframe",
-      "url": "https://matchora.st/embed/match/2649332"
-    },
-    "link9": {
-      "type": "iframe",
-      "url": "https://matchora.st/embed/match/2649332"
-    },
-    "link3": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
-    },
-    "link4": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
-    },
-    "link5": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
-    },
-    "link8": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
-    }
   }
 }
