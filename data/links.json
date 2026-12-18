@@ -1,8 +1,8 @@
 {
   "nepal": {
     "common": {
-      "type": "redirect",
-      "url": "https://yonotv-now.pages.dev/kicklive?id=nir4728"
+      "type": "iframe",
+      "url": "https://kickplayer.pages.dev/kick?id=nir4728"
     },
     "_source": "cricket",
     "link5": {
@@ -12,10 +12,6 @@
     "link2": {
       "type": "redirect",
       "url": "https://filemars.net/e/ffqfkwieppunw"
-    },
-    "link1": {
-      "type": "iframe",
-      "url": "https://kickplayer.pages.dev/kick?id=cricnepal"
     },
     "link3": {
       "type": "iframe",
@@ -32,6 +28,10 @@
     "link7": {
       "type": "iframe",
       "url": "https://kickplayer.pages.dev/kick?id=cricnepal"
+    },
+    "link1": {
+      "type": "redirect",
+      "url": "https://yonotv-now.pages.dev/kicklive?id=nir4728"
     }
   },
   "sydney": {
