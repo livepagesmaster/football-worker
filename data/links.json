@@ -1,6 +1,9 @@
 {
   "nepal": {
-    "common": null,
+    "common": {
+      "type": "redirect",
+      "url": "https://yonotv-now.pages.dev/kicklive?id=nir4728"
+    },
     "_source": "cricket",
     "link5": {
       "type": "redirect",
