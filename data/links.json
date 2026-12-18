@@ -99,100 +99,6 @@
       "url": "https://freecdn.st/hembedplayer/csstream1/1/960/540"
     }
   },
-  "real": {
-    "common": null,
-    "link1": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/copa-del-rey/2026-12-17/avi-rma"
-    },
-    "link2": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/copa-del-rey/2026-12-17/avi-rma_540p"
-    },
-    "link3": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
-    },
-    "link4": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
-    },
-    "link5": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
-    },
-    "link6": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/copa-del-rey/2026-12-17/avi-rma"
-    },
-    "link7": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/copa-del-rey/2026-12-17/avi-rma"
-    },
-    "link8": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/33982309.m3u8"
-    },
-    "link9": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/copa-del-rey/2026-12-17/avi-rma"
-    },
-    "_source": "football"
-  },
-  "fleetwood": {
-    "common": null,
-    "link1": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/carabao-cup/2026-12-17/fle-eve"
-    },
-    "link2": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/carabao-cup/2026-12-17/fle-eve_540p"
-    },
-    "link3": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/14707124.m3u8"
-    },
-    "link4": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/14707124.m3u8"
-    },
-    "link5": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/14707124.m3u8"
-    },
-    "link6": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/carabao-cup/2026-12-17/fle-eve"
-    },
-    "link7": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/carabao-cup/2026-12-17/fle-eve"
-    },
-    "link8": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/14707124.m3u8"
-    },
-    "link9": {
-      "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/carabao-cup/2026-12-17/fle-eve"
-    },
-    "_source": "football"
-  },
-  "benfica": {
-    "common": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/99121525.m3u8"
-    },
-    "_source": "football"
-  },
-  "unio": {
-    "common": {
-      "type": "hls",
-      "url": "https://live05.wecile.app/live/49572724.m3u8"
-    },
-    "_source": "football"
-  },
   "melbourne": {
     "link1": {
       "type": "iframe",
@@ -288,5 +194,52 @@
       "url": "https://taifood-blog.asia/embed/247-fox-cricket"
     },
     "_source": "cricket"
+  },
+  "bayern": {
+    "common": null,
+    "link1": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-18/bay-svw"
+    },
+    "link2": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-18/bay-svw_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link6": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-18/bay-svw"
+    },
+    "link7": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-18/bay-svw"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link9": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-18/bay-svw"
+    },
+    "_source": "football"
+  },
+  "lecce": {
+    "common": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/seriea/2026-12-18/lec-int"
+    },
+    "_source": "football"
   }
 }
