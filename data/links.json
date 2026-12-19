@@ -195,50 +195,337 @@
     },
     "_source": "cricket"
   },
-  "bayern": {
+  "brentford": {
     "common": null,
     "link1": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-18/bay-svw"
+      "url": "https://taifood-blog.asia/embed/pl/2026-12-19/bre-new"
     },
     "link2": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-18/bay-svw_540p"
+      "url": "https://taifood-blog.asia/embed/pl/2026-12-19/bre-new_540p"
     },
     "link3": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/08552895.m3u8"
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
     },
     "link4": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/08552895.m3u8"
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
     },
     "link5": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/08552895.m3u8"
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
     },
     "link6": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-18/bay-svw"
+      "url": "https://taifood-blog.asia/embed/pl/2026-12-19/bre-new"
     },
     "link7": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-18/bay-svw"
+      "url": "https://taifood-blog.asia/embed/pl/2026-12-19/bre-new"
     },
     "link8": {
       "type": "hls",
-      "url": "https://live05.wecile.app/live/08552895.m3u8"
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
     },
     "link9": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-18/bay-svw"
+      "url": "https://taifood-blog.asia/embed/pl/2026-12-19/bre-new"
     },
     "_source": "football"
   },
-  "lecce": {
+  "leeds": {
+    "common": null,
+    "link1": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/pl/2026-12-19/lee-ful"
+    },
+    "link2": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/pl/2026-12-19/lee-ful_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/14830711.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/14830711.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/14830711.m3u8"
+    },
+    "link6": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/pl/2026-12-19/lee-ful"
+    },
+    "link7": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/pl/2026-12-19/lee-ful"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/14830711.m3u8"
+    },
+    "link9": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/pl/2026-12-19/lee-ful"
+    },
+    "_source": "football"
+  },
+  "liverpool": {
+    "common": null,
+    "link1": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/pl/2026-12-19/liv-tot"
+    },
+    "link2": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/pl/2026-12-19/liv-tot_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    },
+    "link6": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/pl/2026-12-19/liv-tot"
+    },
+    "link7": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/pl/2026-12-19/liv-tot"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    },
+    "link9": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/pl/2026-12-19/liv-tot"
+    },
+    "_source": "football"
+  },
+  "manchester": {
+    "common": null,
+    "link1": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/pl/2026-12-19/mci-hul"
+    },
+    "link2": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/pl/2026-12-19/mci-hul_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    },
+    "link6": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/pl/2026-12-19/mci-hul"
+    },
+    "link7": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/pl/2026-12-19/mci-hul"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    },
+    "link9": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/pl/2026-12-19/mci-hul"
+    },
+    "_source": "football"
+  },
+  "bayer": {
+    "common": null,
+    "link1": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-19/b04-sge"
+    },
+    "link2": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-19/b04-sge_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/16226575.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/16226575.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/16226575.m3u8"
+    },
+    "link6": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-19/b04-sge"
+    },
+    "link7": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-19/b04-sge"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/16226575.m3u8"
+    },
+    "link9": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-19/b04-sge"
+    },
+    "_source": "football"
+  },
+  "rb": {
+    "common": null,
+    "link1": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-19/rbl-dor"
+    },
+    "link2": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-19/rbl-dor_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/07428422.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/07428422.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/07428422.m3u8"
+    },
+    "link6": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-19/rbl-dor"
+    },
+    "link7": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-19/rbl-dor"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/07428422.m3u8"
+    },
+    "link9": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/bundesliga/2026-12-19/rbl-dor"
+    },
+    "_source": "football"
+  },
+  "barcelona": {
+    "common": null,
+    "link1": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/laliga/2026-12-19/bar-rso"
+    },
+    "link2": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/laliga/2026-12-19/bar-rso_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    },
+    "link6": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/laliga/2026-12-19/bar-rso"
+    },
+    "link7": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/laliga/2026-12-19/bar-rso"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    },
+    "link9": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/laliga/2026-12-19/bar-rso"
+    },
+    "_source": "football"
+  },
+  "milan": {
+    "common": null,
+    "link1": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/seriea/2026-12-19/mil-como"
+    },
+    "link2": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/seriea/2026-12-19/mil-como_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/75748097.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/75748097.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/75748097.m3u8"
+    },
+    "link6": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/seriea/2026-12-19/mil-como"
+    },
+    "link7": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/seriea/2026-12-19/mil-como"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/75748097.m3u8"
+    },
+    "link9": {
+      "type": "iframe",
+      "url": "https://taifood-blog.asia/embed/seriea/2026-12-19/mil-como"
+    },
+    "_source": "football"
+  },
+  "roma": {
     "common": {
       "type": "iframe",
-      "url": "https://taifood-blog.asia/embed/seriea/2026-12-18/lec-int"
+      "url": "https://taifood-blog.asia/embed/seriea/2026-12-19/roma-juv"
+    },
+    "_source": "football"
+  },
+  "saint": {
+    "common": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/97885009.m3u8"
     },
     "_source": "football"
   }
