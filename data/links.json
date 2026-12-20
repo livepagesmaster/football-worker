@@ -403,14 +403,50 @@
     "_source": "football"
   },
   "riviera": {
-    "common": null,
+    "common": {
+      "type": "iframe",
+      "url": "https://matchora.st/embed/match/ls5844648"
+    },
     "_source": "football"
   },
   "al": {
-    "common": {
+    "common": null,
+    "_source": "football",
+    "link3": {
       "type": "hls",
       "url": "https://live05.wecile.app/live/41943555.m3u8"
     },
-    "_source": "football"
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/41943555.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/41943555.m3u8"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/41943555.m3u8"
+    },
+    "link1": {
+      "type": "iframe",
+      "url": "https://matchora.st/embed/match/ls5846839"
+    },
+    "link2": {
+      "type": "iframe",
+      "url": "https://matchora.st/embed/match/ls5846839"
+    },
+    "link6": {
+      "type": "iframe",
+      "url": "https://matchora.st/embed/match/ls5846839"
+    },
+    "link7": {
+      "type": "iframe",
+      "url": "https://matchora.st/embed/match/ls5846839"
+    },
+    "link9": {
+      "type": "iframe",
+      "url": "https://matchora.st/embed/match/ls5846839"
+    }
   }
 }
