@@ -93,11 +93,9 @@ def fetch_via_fotmob(
 ) -> list[dict] | None:
     if not PROXY_URL:
         return None
-
     proxies = {"http": PROXY_URL, "https": PROXY_URL}
     session = requests.Session(impersonate="chrome", proxies=proxies)
     build_id = "production:bedca790224f63165aac9187afc9d5c71072f78e"
-
     try:
         home_url = urlunparse(("https", FOTMOB_HOST, "/", "", "", ""))
         resp = session.get(home_url, timeout=20)
@@ -107,11 +105,9 @@ def fetch_via_fotmob(
     except Exception as e:
         print(f"FotMob proxy warmup failed: {e}", file=sys.stderr)
         return None
-
     all_matches = []
     seen_ids = set()
     tz_encoded = quote(TIMEZONE, safe="")
-
     for date_str in target_dates:
         query = f"date={date_str}&timezone={tz_encoded}&ccode3=NPL"
         api_path = f"/api/data/matches?{query}"
@@ -124,7 +120,6 @@ def fetch_via_fotmob(
         try:
             r = session.get(url, headers=headers, timeout=20)
             if r.status_code != 200:
-                print(f"  [FotMob {date_str}] HTTP {r.status_code}", file=sys.stderr)
                 continue
             data = r.json()
             for lg in (data.get("leagues") or []):
@@ -167,7 +162,6 @@ def fetch_via_fotmob(
                     })
         except Exception as e:
             print(f"  [FotMob {date_str}] Error: {e}", file=sys.stderr)
-
     return all_matches if all_matches else None
 
 
@@ -177,19 +171,16 @@ def fetch_via_espn(
     start_str = local_today.strftime("%Y%m%d")
     end_str = (local_today + timedelta(days=FUTURE_DAYS)).strftime("%Y%m%d")
     date_range = f"{start_str}-{end_str}"
-
     session = requests.Session(impersonate="chrome")
     host = ".".join(["site", "api", "espn", "com"])
     all_matches = []
     seen_ids = set()
-
     for slug, league_name, league_id, country in ESPN_LEAGUES:
         path = "/".join(["", "apis", "site", "v2", "sports", "soccer", slug, "scoreboard"])
         url = urlunparse(("https", host, path, "", f"dates={date_range}&limit=200", ""))
         try:
             resp = session.get(url, timeout=15)
             if resp.status_code != 200:
-                print(f"  [ESPN {slug}] HTTP {resp.status_code}", file=sys.stderr)
                 continue
             events = (resp.json()).get("events") or []
             for ev in events:
@@ -213,21 +204,18 @@ def fetch_via_espn(
                 ).replace(tzinfo=timezone.utc)
                 if start_dt < cutoff_start or start_dt > cutoff_end:
                     continue
-
                 eid = ev.get("id")
                 eid_val = int(eid) if str(eid).isdigit() else eid
                 if eid_val is not None and eid_val in seen_ids:
                     continue
                 if eid_val is not None:
                     seen_ids.add(eid_val)
-
                 home_team = home.get("team") or {}
                 away_team = away.get("team") or {}
                 team1 = home_team.get("displayName") or home_team.get("name") or "TBD"
                 team2 = away_team.get("displayName") or away_team.get("name") or "TBD"
                 logo1 = home_team.get("logo") or ""
                 logo2 = away_team.get("logo") or ""
-
                 all_matches.append({
                     "team1": team1,
                     "team2": team2,
@@ -245,7 +233,6 @@ def fetch_via_espn(
                 })
         except Exception as e:
             print(f"  [ESPN {slug}] Error: {e}", file=sys.stderr)
-
     return all_matches
 
 
@@ -254,3 +241,8 @@ def main():
     now = datetime.now(timezone.utc)
     local_today = now.astimezone(ZoneInfo(TIMEZONE)).date()
     cutoff_start = now - timedelta(minutes=LIVE_GRACE_MINUTES)
+    cutoff_end = now + timedelta(days=FUTURE_DAYS)
+    target_dates = [
+        (local_today + timedelta(days=day)).strftime("%Y%m%d")
+        for day in range(FUTURE_DAYS + 1)
+    ]
