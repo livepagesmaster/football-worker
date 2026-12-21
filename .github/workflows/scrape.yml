@@ -37,6 +37,8 @@ jobs:
           playwright install --with-deps chromium
 
       - name: Fetch matches
+        env:
+          PROXY_URL: ${{ secrets.PROXY_URL }}
         run: python scripts/fetch_matches.py
 
       - name: Build feed
