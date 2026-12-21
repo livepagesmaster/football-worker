@@ -1,6 +1,9 @@
 {
   "nepal": {
-    "common": null,
+    "common": {
+      "type": "iframe",
+      "url": "https://kickplayer.pages.dev/kick?d=shree2085"
+    },
     "_source": "cricket",
     "link3": {
       "type": "iframe",
@@ -16,7 +19,7 @@
     },
     "link2": {
       "type": "iframe",
-      "url": "https://kickplayer.pages.dev/kick?id=nir4728"
+      "url": "https://kickplayer.pages.dev/kick?d=shree2085"
     },
     "link4": {
       "type": "iframe",
