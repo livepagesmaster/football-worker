@@ -19,28 +19,70 @@ OUT_FILE = DATA_DIR / "all-matches.json"
 
 def get_playwright_proxy() -> dict | None:
     raw = os.environ.get("PROXY_URL", "").strip()
-    if not raw:
+    if not raw or "ip:port" in raw:
         return None
-    parsed = urlparse(raw)
-    proxy_cfg: dict = {"server": f"{parsed.scheme or 'http'}://{parsed.hostname}:{parsed.port}"}
-    if parsed.username:
-        proxy_cfg["username"] = parsed.username
-    if parsed.password:
-        proxy_cfg["password"] = parsed.password
-    return proxy_cfg
+    try:
+        parsed = urlparse(raw)
+        if not parsed.hostname or not parsed.port:
+            return None
+        proxy_cfg: dict = {
+            "server": f"{parsed.scheme or 'http'}://{parsed.hostname}:{parsed.port}"
+        }
+        if parsed.username:
+            proxy_cfg["username"] = parsed.username
+        if parsed.password:
+            proxy_cfg["password"] = parsed.password
+        return proxy_cfg
+    except Exception:
+        return None
+
+def find_leagues_in_obj(obj) -> list | None:
+    """Recursively searches FotMob's __NEXT_DATA__ JSON for the 'leagues' match list."""
+    if isinstance(obj, dict):
+        if isinstance(obj.get("leagues"), list) and len(obj["leagues"]) > 0:
+            first = obj["leagues"][0]
+            if isinstance(first, dict) and "matches" in first:
+                return obj["leagues"]
+        for v in obj.values():
+            found = find_leagues_in_obj(v)
+            if found:
+                return found
+    elif isinstance(obj, list):
+        for item in obj:
+            found = find_leagues_in_obj(item)
+            if found:
+                return found
+    return None
+
+def extract_next_data_leagues(page) -> dict | None:
+    try:
+        raw = page.evaluate("() => document.getElementById('__NEXT_DATA__')?.textContent || ''")
+        if not raw:
+            return None
+        parsed = json.loads(raw)
+        leagues = find_leagues_in_obj(parsed)
+        if leagues:
+            return {"leagues": leagues}
+    except Exception:
+        pass
+    return None
 
 def fetch_all_dates(dates: list[str]) -> dict[str, dict]:
-    """Loads FotMob in headless Chromium via proxy and intercepts /api/data/matches responses."""
     results: dict[str, dict] = {}
     fotmob_host = "www." + "fotmob" + ".com"
     home_url = urlunparse(("https", fotmob_host, "/", "", "", ""))
     proxy_cfg = get_playwright_proxy()
+    print(f"Using proxy: {bool(proxy_cfg)}")
 
     with sync_playwright() as p:
         browser = p.chromium.launch(
             headless=True,
             proxy=proxy_cfg,
-            args=["--no-sandbox", "--disable-dev-shm-usage"],
+            args=[
+                "--no-sandbox",
+                "--disable-dev-shm-usage",
+                "--disable-blink-features=AutomationControlled",
+            ],
         )
         context = browser.new_context(
             timezone_id=TIMEZONE,
@@ -51,46 +93,51 @@ def fetch_all_dates(dates: list[str]) -> dict[str, dict]:
                 "Chrome/133.0.0.0 Safari/537.36"
             ),
         )
+        context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
         page = context.new_page()
 
-        page.route(
-            "**/*",
-            lambda route: route.abort()
-            if route.request.resource_type in {"image", "media", "font"}
-            else route.continue_(),
-        )
-
         def handle_response(response):
-            if "/api/data/matches" in response.url and response.status == 200:
+            if "/api/data/matches" in response.url:
                 m = re.search(r"[?&]date=(\d{8})", response.url)
-                if m:
+                d_key = m.group(1) if m else "unknown"
+                if response.status == 200:
                     try:
-                        results[m.group(1)] = response.json()
+                        results[d_key] = response.json()
                     except Exception as e:
-                        print(f"  [{m.group(1)}] JSON parse error: {e}", file=sys.stderr)
+                        print(f"  [{d_key}] JSON parse error: {e}", file=sys.stderr)
+                else:
+                    print(f"  [{d_key}] /api/data/matches returned HTTP {response.status}", file=sys.stderr)
 
         page.on("response", handle_response)
 
-        page.goto(home_url, wait_until="domcontentloaded", timeout=45000)
-        page.wait_for_timeout(3000)
+        try:
+            page.goto(home_url, wait_until="domcontentloaded", timeout=45000)
+            page.wait_for_timeout(4000)
+        except Exception as e:
+            print(f"  Home warmup error: {e}", file=sys.stderr)
 
         for date_str in dates:
             if date_str in results:
-                print(f"  [{date_str}] Already captured")
+                print(f"  [{date_str}] Captured via XHR")
                 continue
             date_url = urlunparse(("https", fotmob_host, "/", "", f"date={date_str}", ""))
             try:
-                with page.expect_response(
-                    lambda r, d=date_str: "/api/data/matches" in r.url
-                    and f"date={d}" in r.url
-                    and r.status == 200,
-                    timeout=25000,
-                ) as resp_info:
-                    page.goto(date_url, wait_until="domcontentloaded")
-                results[date_str] = resp_info.value.json()
-                print(f"  [{date_str}] Fetched successfully")
+                page.goto(date_url, wait_until="domcontentloaded", timeout=30000)
+                page.wait_for_timeout(4000)
+
+                if date_str in results:
+                    print(f"  [{date_str}] Captured via XHR")
+                    continue
+
+                ssr = extract_next_data_leagues(page)
+                if ssr:
+                    results[date_str] = ssr
+                    print(f"  [{date_str}] Extracted from __NEXT_DATA__")
+                    continue
+
+                print(f"  [{date_str}] No data found (title={page.title()!r})", file=sys.stderr)
             except Exception as e:
-                print(f"  [{date_str}] Failed to capture API response: {e}", file=sys.stderr)
+                print(f"  [{date_str}] Navigation error: {e}", file=sys.stderr)
 
         browser.close()
 
