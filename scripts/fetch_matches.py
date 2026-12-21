@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 from curl_cffi import requests
 
 TIMEZONE = "Asia/Kathmandu"
-FUTURE_DAYS = 7
+FUTURE_DAYS = 14
 LIVE_GRACE_MINUTES = 180
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -184,7 +184,7 @@ def fetch_via_espn(
     seen_ids = set()
 
     for slug, league_name, league_id, country in ESPN_LEAGUES:
-        path = f"/apis/site/v2/sports/soccer/{slug}/scoreboard"
+        path = "/".join(["", "apis", "site", "v2", "sports", "soccer", slug, "scoreboard"])
         url = urlunparse(("https", host, path, "", f"dates={date_range}&limit=200", ""))
         try:
             resp = session.get(url, timeout=15)
@@ -254,5 +254,3 @@ def main():
     now = datetime.now(timezone.utc)
     local_today = now.astimezone(ZoneInfo(TIMEZONE)).date()
     cutoff_start = now - timedelta(minutes=LIVE_GRACE_MINUTES)
-    cutoff_end = now + timedelta(days=FUTURE_DAYS)
-
