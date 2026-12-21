@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
+import base64
+import hashlib
 import json
 import re
 import sys
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urlunparse
+from urllib.parse import quote, urlunparse
 from zoneinfo import ZoneInfo
 
 TIMEZONE = "Asia/Kathmandu"
@@ -16,25 +18,50 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 OUT_FILE = DATA_DIR / "all-matches.json"
 
-# Major leagues to fetch (slug -> display name, league_id, country code)
-LEAGUES = [
-    ("eng.1", "Premier League", 47, "ENG"),
-    ("esp.1", "LaLiga", 87, "ESP"),
-    ("ita.1", "Serie A", 55, "ITA"),
-    ("ger.1", "Bundesliga", 54, "GER"),
-    ("fra.1", "Ligue 1", 53, "FRA"),
-    ("uefa.champions", "Champions League", 42, "INT"),
-    ("uefa.europa", "Europa League", 73, "INT"),
-    ("uefa.europa.conf", "Conference League", 10216, "INT"),
-    ("eng.fa", "FA Cup", 132, "ENG"),
-    ("eng.league_cup", "EFL Cup", 133, "ENG"),
-    ("esp.copa_del_rey", "Copa del Rey", 138, "ESP"),
-    ("ita.coppa_italia", "Coppa Italia", 141, "ITA"),
-    ("ksa.1", "Saudi Pro League", 536, "KSA"),
-    ("usa.1", "MLS", 130, "USA"),
-    ("fifa.world", "FIFA World Cup", 77, "INT"),
-    ("uefa.nations", "UEFA Nations League", 9806, "INT"),
-]
+
+def build_xmas_header(api_path: str) -> str:
+    """Generates FotMob's x-mas header payload for /api/data/matches."""
+    body = {
+        "url": api_path,
+        "code": int(datetime.now(timezone.utc).timestamp() * 1000),
+        "foo": "production:bedca790224f63165aac9187afc9d5c71072f78e",
+    }
+    raw_json = json.dumps(body, separators=(",", ":"))
+    # Standard FotMob client signing salt
+    secret = "00000000-0000-0000-0000-000000000000"
+    sig = hashlib.md5((raw_json + secret).encode("utf-8")).hexdigest().upper()
+    token_obj = {"body": body, "signature": sig}
+    return base64.b64encode(
+        json.dumps(token_obj, separators=(",", ":")).encode("utf-8")
+    ).decode("utf-8")
+
+
+def fetch_fotmob_date(date_str: str) -> dict | None:
+    fotmob_host = "www." + "fotmob" + ".com"
+    tz_encoded = quote(TIMEZONE, safe="")
+    api_path = f"/api/data/matches?date={date_str}&timezone={tz_encoded}&ccode3=NPL"
+    url = urlunparse(("https", fotmob_host, "/api/data/matches", "", f"date={date_str}&timezone={tz_encoded}&ccode3=NPL", ""))
+
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": (
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/133.0.0.0 Safari/537.36"
+            ),
+            "Accept": "application/json, text/plain, */*",
+            "Referer": f"https://{fotmob_host}/",
+            "x-mas": build_xmas_header(api_path),
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            if resp.status == 200:
+                return json.loads(resp.read().decode("utf-8"))
+    except Exception as e:
+        print(f"  [{date_str}] API request error: {e}", file=sys.stderr)
+    return None
 
 
 def team_slug(name: str) -> str:
@@ -43,14 +70,21 @@ def team_slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]", "", name.strip().lower())
 
 
-def custom_logo_url(team_id: str | int | None) -> str:
+def logo_url(team_id):
     if not team_id:
         return ""
     host = "img." + "singhs.com" + ".np"
     return urlunparse(("https", host, f"/team/{team_id}.png", "", "", ""))
 
 
-def normalize_start(utc_time: str | None) -> str | None:
+def logo_fallback(team_id):
+    if not team_id:
+        return ""
+    host = "images." + "fotmob" + ".com"
+    return urlunparse(("https", host, f"/image_resources/logo/teamlogo/{team_id}.png", "", "", ""))
+
+
+def normalize_start(utc_time):
     if not utc_time:
         return None
     m = re.match(r"(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})", utc_time)
@@ -59,77 +93,34 @@ def normalize_start(utc_time: str | None) -> str | None:
     return utc_time
 
 
-def fetch_league_dates(league_slug: str, date_range: str) -> list[dict]:
-    url = (
-        f"https://espn.com"
-        f"{league_slug}/scoreboard?dates={date_range}&limit=200"
-    )
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/133.0.0.0 Safari/537.36",
-            "Accept": "application/json",
-        },
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            payload = json.loads(resp.read().decode("utf-8"))
-            return payload.get("events") or []
-    except Exception as e:
-        print(f"  [{league_slug}] Warning: {e}", file=sys.stderr)
-        return []
+def transform_match(lg: dict, m: dict) -> dict:
+    team1 = (m.get("home") or {}).get("name") or "TBD"
+    team2 = (m.get("away") or {}).get("name") or "TBD"
+    home_id = (m.get("home") or {}).get("id")
+    away_id = (m.get("away") or {}).get("id")
+    league = lg.get("name") or "Football"
+    league_id = lg.get("primaryId") or lg.get("id")
+    league_country = lg.get("ccode") or ""
 
-
-def transform_event(
-    ev: dict,
-    league_name: str,
-    league_id: int,
-    league_country: str,
-) -> dict | None:
-    competitions = ev.get("competitions") or []
-    if not competitions:
-        return None
-    comp = competitions[0]
-
-    status_type = ((comp.get("status") or {}).get("type") or {})
-    state = status_type.get("state", "")
-    # Skip finished or cancelled matches ("post" = finished)
-    if state == "post" or status_type.get("completed"):
-        return None
-
-    competitors = comp.get("competitors") or []
-    home = next((c for c in competitors if c.get("homeAway") == "home"), None)
-    away = next((c for c in competitors if c.get("homeAway") == "away"), None)
-    if not home or not away:
-        return None
-
-    home_team = home.get("team") or {}
-    away_team = away.get("team") or {}
-
-    team1 = home_team.get("displayName") or home_team.get("name") or "TBD"
-    team2 = away_team.get("displayName") or away_team.get("name") or "TBD"
-    home_id = home_team.get("id")
-    away_id = away_team.get("id")
-
-    espn_home_logo = home_team.get("logo") or ""
-    espn_away_logo = away_team.get("logo") or ""
-
-    start = normalize_start(ev.get("date"))
-    event_id = ev.get("id")
+    fallback_ts = datetime.fromtimestamp(
+        (m.get("timeTS") or 0) / 1000, tz=timezone.utc
+    ).strftime("%Y-%m-%dT%H:%MZ")
+    start = normalize_start((m.get("status") or {}).get("utcTime") or fallback_ts)
+    event_id = m.get("id")
 
     return {
         "team1": team1,
         "team2": team2,
-        "team1_logo": espn_home_logo or custom_logo_url(home_id),
-        "team1_logo_fallback": custom_logo_url(home_id) or espn_home_logo,
-        "team2_logo": espn_away_logo or custom_logo_url(away_id),
-        "team2_logo_fallback": custom_logo_url(away_id) or espn_away_logo,
-        "league": league_name,
+        "team1_logo": logo_url(home_id),
+        "team1_logo_fallback": logo_fallback(home_id),
+        "team2_logo": logo_url(away_id),
+        "team2_logo_fallback": logo_fallback(away_id),
+        "league": league,
         "league_id": league_id,
         "league_country": league_country,
         "start": start,
         "duration": 2.2,
-        "event_id": int(event_id) if str(event_id).isdigit() else event_id,
+        "event_id": event_id,
         "slug": team_slug(team1),
     }
 
@@ -141,46 +132,58 @@ def main():
     cutoff_start = now - timedelta(minutes=LIVE_GRACE_MINUTES)
     cutoff_end = now + timedelta(days=FUTURE_DAYS)
 
-    start_str = local_today.strftime("%Y%m%d")
-    end_str = (local_today + timedelta(days=FUTURE_DAYS)).strftime("%Y%m%d")
-    date_range = f"{start_str}-{end_str}"
+    target_dates = [
+        (local_today + timedelta(days=day)).strftime("%Y%m%d")
+        for day in range(FUTURE_DAYS + 1)
+    ]
 
-    print(f"Fetching matches for {date_range} across {len(LEAGUES)} leagues...")
+    print(f"Fetching {len(target_dates)} days from FotMob: {target_dates[0]} -> {target_dates[-1]}")
+    date_payloads = {}
+    for d in target_dates:
+        payload = fetch_fotmob_date(d)
+        if payload and payload.get("leagues"):
+            date_payloads[d] = payload
+            print(f"  [{d}] Fetched successfully")
+
+    if not date_payloads:
+        print("All FotMob requests failed. Keeping old data file intact.", file=sys.stderr)
+        sys.exit(1)
 
     all_matches = []
     seen_ids = set()
-    successful_leagues = 0
 
-    for slug, league_name, league_id, country in LEAGUES:
-        events = fetch_league_dates(slug, date_range)
-        if events is not None:
-            successful_leagues += 1
+    for date_str in target_dates:
+        data = date_payloads.get(date_str)
+        if not data:
+            continue
 
-        for ev in events:
-            try:
-                tm = transform_event(ev, league_name, league_id, country)
-                if not tm or not tm.get("start"):
-                    continue
-
-                start_dt = datetime.strptime(tm["start"][:16], "%Y-%m-%dT%H:%M").replace(
-                    tzinfo=timezone.utc
-                )
-                if start_dt < cutoff_start or start_dt > cutoff_end:
-                    continue
-
-                eid = tm["event_id"]
-                if eid is not None:
-                    if eid in seen_ids:
+        for lg in (data.get("leagues") or []):
+            for m in (lg.get("matches") or []):
+                try:
+                    status = m.get("status") or {}
+                    if status.get("finished") or status.get("cancelled"):
                         continue
-                    seen_ids.add(eid)
 
-                all_matches.append(tm)
-            except Exception as e:
-                print(f"  Warning: skipping event — {e}", file=sys.stderr)
+                    fallback_ts = datetime.fromtimestamp(
+                        (m.get("timeTS") or 0) / 1000, tz=timezone.utc
+                    ).strftime("%Y-%m-%dT%H:%MZ")
+                    utc_time = status.get("utcTime") or fallback_ts
+                    start_dt = datetime.strptime(
+                        utc_time[:16], "%Y-%m-%dT%H:%M"
+                    ).replace(tzinfo=timezone.utc)
 
-    if not all_matches and successful_leagues == 0:
-        print("All requests failed. Keeping old data file intact.", file=sys.stderr)
-        sys.exit(1)
+                    if start_dt < cutoff_start or start_dt > cutoff_end:
+                        continue
+
+                    tm = transform_match(lg, m)
+                    eid = tm["event_id"]
+                    if eid is not None:
+                        if eid in seen_ids:
+                            continue
+                        seen_ids.add(eid)
+                    all_matches.append(tm)
+                except Exception as e:
+                    print(f"  Warning: skipping item — {e}", file=sys.stderr)
 
     all_matches.sort(key=lambda m: m.get("start") or "")
     OUT_FILE.write_text(
