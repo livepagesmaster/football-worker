@@ -12,7 +12,6 @@ on:
       - 'scripts/build_feed.py'
       - '.github/workflows/scrape.yml'
 
-# Prevents two scrape runs from colliding and causing push conflicts
 concurrency:
   group: scrape-feed
   cancel-in-progress: false
@@ -31,6 +30,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
+      - name: Install scraper dependency
+        run: python -m pip install --upgrade pip curl_cffi
 
       - name: Fetch matches
         run: python scripts/fetch_matches.py
