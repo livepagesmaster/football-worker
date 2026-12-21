@@ -89,7 +89,7 @@ def build_xmas_header(api_path: str, build_id: str) -> str:
 
 
 def fetch_via_fotmob(
-    target_dates: list[str], cutoff_start: datetime, cutoff_end: datetime
+    date_list: list[str], cutoff_start: datetime, cutoff_end: datetime
 ) -> list[dict] | None:
     if not PROXY_URL:
         return None
@@ -105,10 +105,11 @@ def fetch_via_fotmob(
     except Exception as e:
         print(f"FotMob proxy warmup failed: {e}", file=sys.stderr)
         return None
+
     all_matches = []
     seen_ids = set()
     tz_encoded = quote(TIMEZONE, safe="")
-    for date_str in target_dates:
+    for date_str in date_list:
         query = f"date={date_str}&timezone={tz_encoded}&ccode3=NPL"
         api_path = f"/api/data/matches?{query}"
         url = urlunparse(("https", FOTMOB_HOST, "/api/data/matches", "", query, ""))
@@ -242,7 +243,25 @@ def main():
     local_today = now.astimezone(ZoneInfo(TIMEZONE)).date()
     cutoff_start = now - timedelta(minutes=LIVE_GRACE_MINUTES)
     cutoff_end = now + timedelta(days=FUTURE_DAYS)
-    target_dates = [
-        (local_today + timedelta(days=day)).strftime("%Y%m%d")
-        for day in range(FUTURE_DAYS + 1)
-    ]
+
+    date_list = list(
+        (local_today + timedelta(days=d)).strftime("%Y%m%d")
+        for d in range(FUTURE_DAYS + 1)
+    )
+
+matches = fetch_via_fotmob(date_list, cutoff_start, cutoff_end)
+source = "FotMob"
+if not matches:
+print("Fetching directly via ESPN open JSON feed...")
+matches = fetch_via_espn(local_today, cutoff_start, cutoff_end)
+source = "ESPN"
+if not matches:
+print("All sources returned 0 matches. Keeping old data file intact.", file=sys.stderr)
+sys.exit(1)
+matches.sort(key=lambda m: m.get("start") or "")
+OUT_FILE.write_text(
+json.dumps({"matches": matches}, ensure_ascii=False, indent=2),
+encoding="utf-8",
+)
+print(f"Wrote {len(matches)} matches from {source} -> {OUT_FILE}")
+main()
