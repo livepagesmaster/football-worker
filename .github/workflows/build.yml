@@ -1,4 +1,4 @@
-name: Build Widget Feed
+name: scrape
 
 on:
   schedule:
@@ -7,8 +7,14 @@ on:
   push:
     paths:
       - 'data/selected.json'
-      - 'data/all-matches.json'
       - 'data/links.json'
+      - 'scripts/fetch_matches.py'
+      - 'scripts/build_feed.py'
+      - '.github/workflows/scrape.yml'
+
+concurrency:
+  group: scrape-feed
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -25,19 +31,23 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Fetch matches
+        run: python scripts/fetch_matches.py
+
       - name: Build feed
         run: python scripts/build_feed.py
 
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/matchfeed.json
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add data/all-matches.json data/matchfeed.json
           if git diff --staged --quiet; then
             echo "No changes to commit"
           else
-            git commit -m "Rebuild widget feed"
-            git push
+            git commit -m "Refresh football match data"
+            git pull --rebase --autostash origin main
+            git push origin main
           fi
 
       - name: Upload matchfeed to Cloudflare Pages
