@@ -88,7 +88,9 @@ def build_xmas_header(api_path: str, build_id: str) -> str:
     ).decode("utf-8")
 
 
-def fetch_via_fotmob(target_dates: list[str], cutoff_start: datetime, cutoff_end: datetime) -> list[dict] | None:
+def fetch_via_fotmob(
+    target_dates: list[str], cutoff_start: datetime, cutoff_end: datetime
+) -> list[dict] | None:
     if not PROXY_URL:
         return None
 
@@ -134,7 +136,9 @@ def fetch_via_fotmob(target_dates: list[str], cutoff_start: datetime, cutoff_end
                         (m.get("timeTS") or 0) / 1000, tz=timezone.utc
                     ).strftime("%Y-%m-%dT%H:%MZ")
                     utc_time = status.get("utcTime") or fallback_ts
-                    start_dt = datetime.strptime(utc_time[:16], "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc)
+                    start_dt = datetime.strptime(
+                        utc_time[:16], "%Y-%m-%dT%H:%M"
+                    ).replace(tzinfo=timezone.utc)
                     if start_dt < cutoff_start or start_dt > cutoff_end:
                         continue
                     eid = m.get("id")
@@ -167,7 +171,9 @@ def fetch_via_fotmob(target_dates: list[str], cutoff_start: datetime, cutoff_end
     return all_matches if all_matches else None
 
 
-def fetch_via_espn(local_today, cutoff_start: datetime, cutoff_end: datetime) -> list[dict]:
+def fetch_via_espn(
+    local_today, cutoff_start: datetime, cutoff_end: datetime
+) -> list[dict]:
     start_str = local_today.strftime("%Y%m%d")
     end_str = (local_today + timedelta(days=FUTURE_DAYS)).strftime("%Y%m%d")
     date_range = f"{start_str}-{end_str}"
@@ -202,7 +208,9 @@ def fetch_via_espn(local_today, cutoff_start: datetime, cutoff_end: datetime) ->
                 start = normalize_start(ev.get("date"))
                 if not start:
                     continue
-                start_dt = datetime.strptime(start[:16], "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc)
+                start_dt = datetime.strptime(
+                    start[:16], "%Y-%m-%dT%H:%M"
+                ).replace(tzinfo=timezone.utc)
                 if start_dt < cutoff_start or start_dt > cutoff_end:
                     continue
 
@@ -248,5 +256,3 @@ def main():
     cutoff_start = now - timedelta(minutes=LIVE_GRACE_MINUTES)
     cutoff_end = now + timedelta(days=FUTURE_DAYS)
 
-    target_dates = [
-        (local_today + timedelta(days=day)).strftime("%Y%m%d")
