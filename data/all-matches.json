@@ -301,7 +301,7 @@
       "slug": "caxiasdosul"
     },
     {
-      "team1": "GOIATUBA EC",
+      "team1": "Goiatuba EC",
       "team2": "Anapolina",
       "team1_logo": "",
       "team1_logo_fallback": "",
@@ -1979,6 +1979,51 @@
       "duration": 2.2,
       "event_id": 401885355,
       "slug": "gilvicente"
+    },
+    {
+      "team1": "Necaxa",
+      "team2": "Club Atlético Morelia",
+      "team1_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/229.png",
+      "team1_logo_fallback": "https://a.espncdn.com/i/teamlogos/soccer/500/229.png",
+      "team2_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/221.png",
+      "team2_logo_fallback": "https://a.espncdn.com/i/teamlogos/soccer/500/221.png",
+      "league": "Football",
+      "league_id": null,
+      "league_country": "",
+      "start": "2026-12-28T20:00Z",
+      "duration": 2.2,
+      "event_id": 401942557,
+      "slug": "necaxa"
+    },
+    {
+      "team1": "Tijuana",
+      "team2": "Puebla",
+      "team1_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10125.png",
+      "team1_logo_fallback": "https://a.espncdn.com/i/teamlogos/soccer/500/10125.png",
+      "team2_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/231.png",
+      "team2_logo_fallback": "https://a.espncdn.com/i/teamlogos/soccer/500/231.png",
+      "league": "Football",
+      "league_id": null,
+      "league_country": "",
+      "start": "2026-12-28T20:00Z",
+      "duration": 2.2,
+      "event_id": 401942565,
+      "slug": "tijuana"
+    },
+    {
+      "team1": "FC Porto",
+      "team2": "C.D. Nacional",
+      "team1_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png",
+      "team1_logo_fallback": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png",
+      "team2_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3472.png",
+      "team2_logo_fallback": "https://a.espncdn.com/i/teamlogos/soccer/500/3472.png",
+      "league": "Football",
+      "league_id": null,
+      "league_country": "",
+      "start": "2026-12-28T20:45Z",
+      "duration": 2.2,
+      "event_id": 401885352,
+      "slug": "fcporto"
     }
   ]
 }
