@@ -17,6 +17,23 @@ DATA_DIR = BASE_DIR / "data"
 OUT_FILE = DATA_DIR / "all-matches.json"
 
 
+def parse_kickoff_time(text: str) -> tuple[int, int] | None:
+    """Parses both '20:15' and '8:15 PM' formats into (hour_24, minute)."""
+    t = text.strip().upper()
+    m12 = re.match(r"^(\d{1,2}):(\d{2})\s*(AM|PM)$", t)
+    if m12:
+        hh, mm, mer = int(m12.group(1)), int(m12.group(2)), m12.group(3)
+        if mer == "PM" and hh != 12:
+            hh += 12
+        elif mer == "AM" and hh == 12:
+            hh = 0
+        return hh, mm
+    m24 = re.match(r"^(\d{1,2}):(\d{2})$", t)
+    if m24:
+        return int(m24.group(1)), int(m24.group(2))
+    return None
+
+
 def scrape_dom_for_date(page, date_str: str) -> list[dict]:
     """Extracts match cards, team IDs, times, and league headers directly from FotMob's rendered DOM."""
     raw_items = page.evaluate(
@@ -28,7 +45,6 @@ def scrape_dom_for_date(page, date_str: str) -> list[dict]:
                 const idMatch = href.match(/(\\d+)(?:[#?].*)?$/);
                 if (!idMatch) continue;
 
-                // Walk up to find the nearest league header above this match card
                 let leagueName = 'Football';
                 let leagueId = null;
                 let parent = a.parentElement;
@@ -70,6 +86,7 @@ def scrape_dom_for_date(page, date_str: str) -> list[dict]:
     )
 
     base_dt = datetime.strptime(date_str, "%Y%m%d").replace(tzinfo=ZoneInfo(TIMEZONE))
+    now_utc = datetime.now(timezone.utc)
     parsed = []
 
     for item in raw_items:
@@ -77,26 +94,36 @@ def scrape_dom_for_date(page, date_str: str) -> list[dict]:
         if not lines:
             continue
 
-        # Skip finished or cancelled matches
         if any(x in {"FT", "AET", "Pen.", "Canc.", "Postp.", "Abd."} for x in lines):
             continue
 
-        # Find kick-off time (e.g., "20:15" or "01:45")
-        time_str = next((x for x in lines if re.match(r"^\d{1,2}:\d{2}$", x)), None)
-        if not time_str:
+        parsed_hm = None
+        is_live = False
+        for x in lines:
+            hm = parse_kickoff_time(x)
+            if hm:
+                parsed_hm = hm
+                break
+            if re.match(r"^(\d{1,3}'|HT|LIVE)$", x, re.I):
+                is_live = True
+
+        if not parsed_hm and not is_live:
             continue
 
-        # Extract the two team names by filtering out times, live minutes, and scores
         teams = [
             x for x in lines
-            if not re.match(r"^(\d{1,2}:\d{2}|\d{1,3}'|HT|LIVE|\d+)$", x)
+            if not parse_kickoff_time(x)
+            and not re.match(r"^(\d{1,3}'|HT|LIVE|\d+|-)$", x, re.I)
         ]
         if len(teams) < 2:
             continue
 
-        hh, mm = map(int, time_str.split(":"))
-        local_dt = base_dt.replace(hour=hh, minute=mm)
-        utc_iso = local_dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+        if parsed_hm:
+            hh, mm = parsed_hm
+            local_dt = base_dt.replace(hour=hh, minute=mm)
+            utc_iso = local_dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+        else:
+            utc_iso = (now_utc - timedelta(minutes=30)).strftime("%Y-%m-%dT%H:%MZ")
 
         t_ids = item.get("teamIds") or []
         home_id = t_ids[0] if len(t_ids) > 0 else None
@@ -125,7 +152,7 @@ def fetch_all_dates(dates: list[str]) -> dict[str, list[dict]]:
         )
         context = browser.new_context(
             timezone_id=TIMEZONE,
-            locale="en-US",
+            locale="en-GB",
             user_agent=(
                 "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                 "AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -139,7 +166,6 @@ def fetch_all_dates(dates: list[str]) -> dict[str, list[dict]]:
             try:
                 page.goto(date_url, wait_until="domcontentloaded", timeout=30000)
                 page.wait_for_timeout(3500)
-                # Scroll down once to ensure lazy-loaded match rows render
                 page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
                 page.wait_for_timeout(1000)
 
@@ -202,7 +228,7 @@ def transform_match(m: dict) -> dict:
     }
 
 
-def main():
+def run_all():
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     now = datetime.now(timezone.utc)
     local_today = now.astimezone(ZoneInfo(TIMEZONE)).date()
@@ -248,5 +274,4 @@ def main():
     print(f"\nWrote {len(all_matches)} matches -> {OUT_FILE}")
 
 
-if __name__ == "__main__":
-    main()
+run_all()
