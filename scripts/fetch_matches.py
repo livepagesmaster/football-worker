@@ -4,11 +4,11 @@ import hashlib
 import json
 import re
 import sys
-import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote, urlunparse
 from zoneinfo import ZoneInfo
+from curl_cffi import requests
 
 TIMEZONE = "Asia/Kathmandu"
 FUTURE_DAYS = 7
@@ -18,16 +18,32 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 OUT_FILE = DATA_DIR / "all-matches.json"
 
+FOTMOB_HOST = "www." + "fotmob" + ".com"
 
-def build_xmas_header(api_path: str) -> str:
-    """Generates FotMob's x-mas header payload for /api/data/matches."""
+
+def get_fotmob_session_and_version():
+    """Creates a Chrome-impersonated session and grabs FotMob's current build ID."""
+    session = requests.Session(impersonate="chrome")
+    home_url = urlunparse(("https", FOTMOB_HOST, "/", "", "", ""))
+    build_id = "production:bedca790224f63165aac9187afc9d5c71072f78e"
+    try:
+        resp = session.get(home_url, timeout=20)
+        m = re.search(r'"buildId"\s*:\s*"([^"]+)"', resp.text)
+        if m:
+            build_id = f"production:{m.group(1)}"
+    except Exception as e:
+        print(f"Session warmup warning: {e}", file=sys.stderr)
+    return session, build_id
+
+
+def build_xmas_header(api_path: str, build_id: str) -> str:
+    """Generates FotMob's x-mas signature header."""
     body = {
         "url": api_path,
         "code": int(datetime.now(timezone.utc).timestamp() * 1000),
-        "foo": "production:bedca790224f63165aac9187afc9d5c71072f78e",
+        "foo": build_id,
     }
     raw_json = json.dumps(body, separators=(",", ":"))
-    # Standard FotMob client signing salt
     secret = "00000000-0000-0000-0000-000000000000"
     sig = hashlib.md5((raw_json + secret).encode("utf-8")).hexdigest().upper()
     token_obj = {"body": body, "signature": sig}
@@ -36,31 +52,27 @@ def build_xmas_header(api_path: str) -> str:
     ).decode("utf-8")
 
 
-def fetch_fotmob_date(date_str: str) -> dict | None:
-    fotmob_host = "www." + "fotmob" + ".com"
+def fetch_fotmob_date(
+    session: requests.Session, date_str: str, build_id: str
+) -> dict | None:
     tz_encoded = quote(TIMEZONE, safe="")
-    api_path = f"/api/data/matches?date={date_str}&timezone={tz_encoded}&ccode3=NPL"
-    url = urlunparse(("https", fotmob_host, "/api/data/matches", "", f"date={date_str}&timezone={tz_encoded}&ccode3=NPL", ""))
+    query = f"date={date_str}&timezone={tz_encoded}&ccode3=NPL"
+    api_path = f"/api/data/matches?{query}"
+    url = urlunparse(("https", FOTMOB_HOST, "/api/data/matches", "", query, ""))
 
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": (
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/133.0.0.0 Safari/537.36"
-            ),
-            "Accept": "application/json, text/plain, */*",
-            "Referer": f"https://{fotmob_host}/",
-            "x-mas": build_xmas_header(api_path),
-        },
-    )
+    headers = {
+        "Accept": "application/json, text/plain, */*",
+        "Referer": f"https://{FOTMOB_HOST}/",
+        "x-mas": build_xmas_header(api_path, build_id),
+    }
+
     try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            if resp.status == 200:
-                return json.loads(resp.read().decode("utf-8"))
+        resp = session.get(url, headers=headers, timeout=20)
+        if resp.status_code == 200:
+            return resp.json()
+        print(f"  [{date_str}] HTTP {resp.status_code}", file=sys.stderr)
     except Exception as e:
-        print(f"  [{date_str}] API request error: {e}", file=sys.stderr)
+        print(f"  [{date_str}] Request error: {e}", file=sys.stderr)
     return None
 
 
@@ -81,7 +93,9 @@ def logo_fallback(team_id):
     if not team_id:
         return ""
     host = "images." + "fotmob" + ".com"
-    return urlunparse(("https", host, f"/image_resources/logo/teamlogo/{team_id}.png", "", "", ""))
+    return urlunparse(
+        ("https", host, f"/image_resources/logo/teamlogo/{team_id}.png", "", "", "")
+    )
 
 
 def normalize_start(utc_time):
@@ -137,10 +151,14 @@ def main():
         for day in range(FUTURE_DAYS + 1)
     ]
 
-    print(f"Fetching {len(target_dates)} days from FotMob: {target_dates[0]} -> {target_dates[-1]}")
+    print(
+        f"Fetching {len(target_dates)} days from FotMob: {target_dates[0]} -> {target_dates[-1]}"
+    )
+    session, build_id = get_fotmob_session_and_version()
     date_payloads = {}
+
     for d in target_dates:
-        payload = fetch_fotmob_date(d)
+        payload = fetch_fotmob_date(session, d, build_id)
         if payload and payload.get("leagues"):
             date_payloads[d] = payload
             print(f"  [{d}] Fetched successfully")
