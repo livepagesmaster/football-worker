@@ -1,37 +1,34 @@
 {
   "nepal": {
-    "common": {
-      "type": "iframe",
-      "url": "https://kickplayer.pages.dev/kick?d=shree2085"
-    },
+    "common": null,
     "_source": "cricket",
-    "link3": {
-      "type": "iframe",
-      "url": "https://kickplayer.pages.dev/kick?id=man754"
-    },
-    "link5": {
-      "type": "iframe",
-      "url": "https://kickplayer.pages.dev/kick?id=man754"
-    },
-    "link7": {
-      "type": "iframe",
-      "url": "https://kickplayer.pages.dev/kick?id=man754"
-    },
     "link2": {
       "type": "iframe",
-      "url": "https://kickplayer.pages.dev/kick?d=shree2085"
+      "url": "https://player.kick.com/shree2085?autoplay=true&muted=false"
     },
     "link4": {
       "type": "iframe",
-      "url": "https://kickplayer.pages.dev/kick?id=nir4728"
+      "url": "https://player.kick.com/shree2085?autoplay=true&muted=false"
     },
     "link6": {
       "type": "iframe",
-      "url": "https://kickplayer.pages.dev/kick?id=nir4728"
+      "url": "https://player.kick.com/shree2085?autoplay=true&muted=false"
     },
     "link1": {
       "type": "iframe",
-      "url": "https://player.kick.com/nir4728?autoplay=true&muted=false"
+      "url": "https://kickplayer.pages.dev/kick?d=shree2085"
+    },
+    "link3": {
+      "type": "iframe",
+      "url": "https://kickplayer.pages.dev/kick?d=shree2085"
+    },
+    "link5": {
+      "type": "iframe",
+      "url": "https://kickplayer.pages.dev/kick?d=shree2085"
+    },
+    "link7": {
+      "type": "iframe",
+      "url": "https://kickplayer.pages.dev/kick?d=shree2085"
     }
   },
   "sydney": {
