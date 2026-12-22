@@ -20,15 +20,51 @@
       "type": "Supercoppa Italiana",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=inter",
       "links": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        {
+          "label": "Smooth",
+          "type": "redirect",
+          "url": "https://matchora.st/embed/match/2612849"
+        },
+        {
+          "label": "HD",
+          "type": "redirect",
+          "url": "https://matchora.st/embed/match/2612849"
+        },
+        {
+          "label": "Link 1",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/08552895.m3u8"
+        },
+        {
+          "label": "Link 2",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/08552895.m3u8"
+        },
+        {
+          "label": "Link 3",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/08552895.m3u8"
+        },
+        {
+          "label": "Link 4",
+          "type": "redirect",
+          "url": "https://matchora.st/embed/match/2612849"
+        },
+        {
+          "label": "Link 5",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/08552895.m3u8"
+        },
+        {
+          "label": "Link 6",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/08552895.m3u8"
+        },
+        {
+          "label": "Link 7",
+          "type": "redirect",
+          "url": "https://matchora.st/embed/match/2612849"
+        }
       ]
     }
   ]
