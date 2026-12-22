@@ -1,55 +1,84 @@
+
 name: scrape
 
 on:
   schedule:
     - cron: '5 * * * *'
+
   workflow_dispatch:
+
   push:
     paths:
       - 'data/selected.json'
+      - 'data/all-matches.json'
       - 'data/links.json'
       - 'scripts/fetch_matches.py'
       - 'scripts/build_feed.py'
       - '.github/workflows/scrape.yml'
 
-concurrency:
-  group: scrape-feed
-  cancel-in-progress: false
-
 permissions:
   contents: write
 
+concurrency:
+  group: football-feed-scrape
+  cancel-in-progress: false
+
 jobs:
   build:
+    name: Fetch and Publish Football Matches
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+
     steps:
+      # Checkout repository
       - name: Checkout repo
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
+      # Setup Python
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: pip
 
+      # Install dependencies
+      - name: Install scraper dependency
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install playwright
+          playwright install --with-deps chromium
+
+      # Fetch football matches
       - name: Fetch matches
-        run: python scripts/fetch_matches.py
+        timeout-minutes: 10
+        run: |
+          echo "Starting FotMob scraper..."
+          python -u scripts/fetch_matches.py
 
+      # Build match feed
       - name: Build feed
-        run: python scripts/build_feed.py
+        run: |
+          echo "Building football match feed..."
+          python -u scripts/build_feed.py
 
+      # Commit updated JSON files
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add data/all-matches.json data/matchfeed.json
+
           if git diff --staged --quiet; then
             echo "No changes to commit"
           else
             git commit -m "Refresh football match data"
-            git pull --rebase --autostash origin main
-            git push origin main
+            git push
           fi
 
+      # Deploy to Cloudflare Pages
       - name: Upload matchfeed to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
