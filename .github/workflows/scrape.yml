@@ -27,43 +27,60 @@ jobs:
   build:
     name: Fetch and Publish Football Matches
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
 
-      # Checkout repository
+      # 1. Checkout repository
       - name: Checkout repo
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      # Setup Python
+      # 2. Setup Python
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      # Install dependencies
-      - name: Install scraper dependency
+      # 3. Install Playwright in the active Python environment
+      - name: Install dependencies
         run: |
+          python --version
+          python -m pip --version
           python -m pip install --upgrade pip
-          python -m pip install playwright
-          playwright install --with-deps chromium
+          python -m pip install --no-cache-dir playwright
 
-      # Fetch football matches
+          echo "Checking Playwright installation..."
+
+          python -c "from playwright.sync_api import sync_playwright; print('Playwright installed successfully!')"
+
+      # 4. Install Chromium browser
+      - name: Install Chromium
+        run: |
+          python -m playwright install --with-deps chromium
+
+      # 5. Verify installation
+      - name: Verify environment
+        run: |
+          python -c "import sys; print('Python:', sys.executable)"
+          python -m pip show playwright
+          python -c "from playwright.sync_api import sync_playwright; print('Browser automation ready!')"
+
+      # 6. Fetch football matches
       - name: Fetch matches
         timeout-minutes: 10
         run: |
           echo "Starting FotMob scraper..."
           python -u scripts/fetch_matches.py
 
-      # Build match feed
+      # 7. Build match feed
       - name: Build feed
         run: |
           echo "Building football match feed..."
           python -u scripts/build_feed.py
 
-      # Commit updated JSON files
+      # 8. Commit updated JSON files
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
@@ -78,7 +95,7 @@ jobs:
             git push
           fi
 
-      # Deploy to Cloudflare Pages
+      # 9. Deploy to Cloudflare Pages
       - name: Upload matchfeed to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
