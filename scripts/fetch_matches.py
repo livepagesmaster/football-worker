@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import base64
 import json
 import os
 import re
@@ -39,8 +40,32 @@ def find_leagues_payload(obj) -> dict | None:
     return None
 
 
+def decode_xhr_item(item: dict) -> dict | None:
+    """Extracts and parses JSON from any field name ZenRows uses in xhr items."""
+    for key in ("body", "response", "data", "text", "content"):
+        val = item.get(key)
+        if not val:
+            continue
+        if isinstance(val, dict):
+            return val
+        if isinstance(val, str):
+            s = val.strip()
+            if s.startswith("{"):
+                try:
+                    return json.loads(s)
+                except Exception:
+                    pass
+            try:
+                decoded = base64.b64decode(s).decode("utf-8", errors="ignore").strip()
+                if decoded.startswith("{"):
+                    return json.loads(decoded)
+            except Exception:
+                pass
+    return None
+
+
 def fetch_all_dates(date_list: list[str]) -> dict[str, dict]:
-    """Loads FotMob page via ZenRows js_render + json_response and extracts the matches payload."""
+    """Loads FotMob page via ZenRows js_render + json_response and extracts /api/data/matches."""
     if not ZENROWS_API_KEY:
         print("Error: ZENROWS_API_KEY environment variable is not set.", file=sys.stderr)
         return {}
@@ -69,33 +94,30 @@ def fetch_all_dates(date_list: list[str]) -> dict[str, dict]:
                 matched = None
 
                 for item in xhr_list:
-                    body = item.get("body")
-                    if isinstance(body, str):
-                        try:
-                            body = json.loads(body)
-                        except Exception:
-                            continue
-                    found = find_leagues_payload(body)
-                    if found:
-                        matched = found
-                        break
+                    if "/api/data/matches" in (item.get("url") or ""):
+                        parsed_body = decode_xhr_item(item)
+                        found = find_leagues_payload(parsed_body)
+                        if found:
+                            matched = found
+                            break
+                        elif idx == 0:
+                            print(
+                                f"  [DEBUG MATCH XHR] keys={list(item.keys())} raw_sample={str(item)[:300]}",
+                                file=sys.stderr,
+                            )
 
                 if not matched:
-                    html = bundle.get("html") or ""
-                    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
-                    if m:
-                        try:
-                            matched = find_leagues_payload(json.loads(m.group(1)))
-                        except Exception:
-                            pass
+                    for item in xhr_list:
+                        parsed_body = decode_xhr_item(item)
+                        found = find_leagues_payload(parsed_body)
+                        if found:
+                            matched = found
+                            break
 
                 if matched:
                     results[date_str] = matched
                     print(f"  [{date_str}] Extracted {len(matched.get('leagues', []))} leagues via ZenRows")
                 else:
-                    if idx == 0:
-                        for item in xhr_list:
-                            print(f"  [DEBUG XHR] status={item.get('status')} url={item.get('url')}", file=sys.stderr)
                     print(
                         f"  [{date_str}] Page loaded (xhr count={len(xhr_list)}), no matches payload found",
                         file=sys.stderr,
