@@ -2054,6 +2054,21 @@
       "duration": 2.2,
       "event_id": 401885352,
       "slug": "fcporto"
+    },
+    {
+      "team1": "Melbourne Victory ",
+      "team2": "Wellington Phoenix",
+      "team1_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/20284.png",
+      "team1_logo_fallback": "https://a.espncdn.com/i/teamlogos/soccer/500/20284.png",
+      "team2_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21133.png",
+      "team2_logo_fallback": "https://a.espncdn.com/i/teamlogos/soccer/500/21133.png",
+      "league": "Football",
+      "league_id": null,
+      "league_country": "",
+      "start": "2026-12-29T05:15Z",
+      "duration": 2.2,
+      "event_id": 401913212,
+      "slug": "melbournevictory"
     }
   ]
 }
