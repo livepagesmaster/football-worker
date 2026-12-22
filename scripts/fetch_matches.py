@@ -16,9 +16,28 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 OUT_FILE = DATA_DIR / "all-matches.json"
 
+# 'all' gets major leagues; extra slugs catch domestic cups & super cups omitted from 'all'
+ESPN_SLUGS = [
+    "all",
+    "ksa.1",
+    "ksa.super_cup",
+    "ksa.kings.cup",
+    "afc.champions",
+    "esp.super_cup",
+    "esp.copa_del_rey",
+    "ita.super_cup",
+    "ita.coppa_italia",
+    "eng.fa",
+    "eng.league_cup",
+    "eng.2",
+    "fra.coupe_de_france",
+    "ger.dfb_pokal",
+    "tur.1",
+    "ind.1",
+]
+
 
 def norm_key(name: str) -> str:
-    """Normalizes team names so 'Arsenal FC' and 'Arsenal' match reliably."""
     if not name:
         return ""
     s = name.lower().strip()
@@ -27,7 +46,6 @@ def norm_key(name: str) -> str:
 
 
 def load_singhs_team_map() -> dict[str, str]:
-    """Fetches https://singhs.com.np and extracts team_name -> team_id from its source code."""
     mapping: dict[str, str] = {}
     host = "img." + "singhs.com" + ".np"
     url = urlunparse(("https", host, "/", "", "", ""))
@@ -45,7 +63,6 @@ def load_singhs_team_map() -> dict[str, str]:
         with urllib.request.urlopen(req, timeout=15) as resp:
             html = resp.read().decode("utf-8", errors="ignore")
 
-        # Pattern 1: JSON-like objects {"id": 8650, "name": "Liverpool"} or {"name": "Liverpool", "id": 8650}
         for m in re.finditer(
             r'["\']?id["\']?\s*:\s*["\']?(\d+)["\']?\s*,\s*["\']?name["\']?\s*:\s*["\']([^"\']+)["\']',
             html,
@@ -64,7 +81,6 @@ def load_singhs_team_map() -> dict[str, str]:
             if k:
                 mapping[k] = tid
 
-        # Pattern 2: HTML img/card tags referencing /team/{id}.png with alt or label text
         for m in re.finditer(
             r'/team/(\d+)\.png[^>]*(?:alt|title|data-name)=["\']([^"\']+)["\']',
             html,
@@ -83,7 +99,6 @@ def load_singhs_team_map() -> dict[str, str]:
 
 
 def resolve_team_logos(team_name: str, espn_logo: str, singhs_map: dict[str, str]) -> tuple[str, str]:
-    """Returns (primary_logo, fallback_logo) using https://singhs.com.np first and ESPN as fallback."""
     k = norm_key(team_name)
     tid = singhs_map.get(k)
     if tid:
@@ -93,32 +108,46 @@ def resolve_team_logos(team_name: str, espn_logo: str, singhs_map: dict[str, str
     return espn_logo, espn_logo
 
 
-def fetch_all_dates(dates: list[str]) -> dict[str, dict]:
-    """Fetches daily worldwide football scoreboards from ESPN's open JSON API."""
-    results: dict[str, dict] = {}
+def fetch_all_dates(dates: list[str]) -> dict[str, list[dict]]:
+    """Fetches daily scoreboards across ESPN's global feed plus specific cup/super-cup slugs."""
+    results: dict[str, list[dict]] = {}
     espn_host = "site." + "api." + "espn." + "com"
 
     for date_str in dates:
-        path = "/".join(["", "apis", "site", "v2", "sports", "soccer", "all", "scoreboard"])
-        date_url = urlunparse(("https", espn_host, path, "", f"dates={date_str}&limit=500", ""))
-        req = urllib.request.Request(
-            date_url,
-            headers={
-                "User-Agent": (
-                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                    "AppleWebKit/537.36 (KHTML, like Gecko) "
-                    "Chrome/133.0.0.0 Safari/537.36"
-                ),
-                "Accept": "application/json",
-            },
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=20) as resp:
-                if resp.status == 200:
-                    results[date_str] = json.loads(resp.read().decode("utf-8"))
-                    print(f"  [{date_str}] Fetched successfully")
-        except Exception as e:
-            print(f"  [{date_str}] Failed to fetch API response: {e}", file=sys.stderr)
+        day_events: list[dict] = []
+        for slug in ESPN_SLUGS:
+            path = "/".join(["", "apis", "site", "v2", "sports", "soccer", slug, "scoreboard"])
+            limit_q = "limit=500" if slug == "all" else "limit=100"
+            date_url = urlunparse(("https", espn_host, path, "", f"dates={date_str}&{limit_q}", ""))
+            req = urllib.request.Request(
+                date_url,
+                headers={
+                    "User-Agent": (
+                        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                        "AppleWebKit/537.36 (KHTML, like Gecko) "
+                        "Chrome/133.0.0.0 Safari/537.36"
+                    ),
+                    "Accept": "application/json",
+                },
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=15) as resp:
+                    if resp.status == 200:
+                        payload = json.loads(resp.read().decode("utf-8"))
+                        # Attach top-level league metadata if event lacks its own league block
+                        top_leagues = payload.get("leagues") or []
+                        top_lg = top_leagues[0] if top_leagues else {}
+                        for ev in (payload.get("events") or []):
+                            if not ev.get("league") and top_lg:
+                                ev["league"] = top_lg
+                            day_events.append(ev)
+            except Exception:
+                # Ignore 404/400 on off-season cup slugs
+                pass
+
+        if day_events:
+            results[date_str] = day_events
+            print(f"  [{date_str}] Fetched {len(day_events)} raw events")
 
     return results
 
@@ -211,11 +240,7 @@ def main():
     seen_ids = set()
 
     for date_str in date_list:
-        data = date_payloads.get(date_str)
-        if not data:
-            continue
-
-        for ev in (data.get("events") or []):
+        for ev in (date_payloads.get(date_str) or []):
             try:
                 comps = ev.get("competitions") or []
                 if not comps:
