@@ -6,7 +6,7 @@ import sys
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import quote, urlencode, urlunparse
+from urllib.parse import urlencode, urlunparse
 from zoneinfo import ZoneInfo
 
 TIMEZONE = "Asia/Kathmandu"
@@ -19,8 +19,9 @@ OUT_FILE = DATA_DIR / "all-matches.json"
 
 ZENROWS_API_KEY = os.environ.get("ZENROWS_API_KEY", "").strip()
 
+
 def fetch_all_dates(date_list: list[str]) -> dict[str, dict]:
-    """Fetches FotMob /api/data/matches payloads via ZenRows anti-bot unlocker."""
+    """Loads FotMob page via ZenRows js_render + json_response to capture /api/data/matches XHR."""
     if not ZENROWS_API_KEY:
         print("Error: ZENROWS_API_KEY environment variable is not set.", file=sys.stderr)
         return {}
@@ -28,53 +29,62 @@ def fetch_all_dates(date_list: list[str]) -> dict[str, dict]:
     results: dict[str, dict] = {}
     fotmob_host = "www." + "fotmob" + ".com"
     zenrows_host = "api." + "zenrows" + ".com"
-    tz_encoded = quote(TIMEZONE, safe="")
-    decoder = json.JSONDecoder()
 
     for date_str in date_list:
-        fotmob_url = urlunparse((
-            "https",
-            fotmob_host,
-            "/api/data/matches",
-            "",
-            f"date={date_str}&timezone={tz_encoded}&ccode3=NPL",
-            "",
-        ))
+        page_url = urlunparse(("https", fotmob_host, "/", "", f"date={date_str}", ""))
         zenrows_params = urlencode({
             "apikey": ZENROWS_API_KEY,
-            "url": fotmob_url,
+            "url": page_url,
             "js_render": "true",
             "premium_proxy": "true",
+            "json_response": "true",
+            "wait": "4000",
         })
         api_url = urlunparse(("https", zenrows_host, "/v1/", "", zenrows_params, ""))
 
-        req = urllib.request.Request(
-            api_url,
-            headers={"Accept": "application/json"},
-        )
+        req = urllib.request.Request(api_url, headers={"Accept": "application/json"})
         try:
-            with urllib.request.urlopen(req, timeout=60) as resp:
-                raw_text = resp.read().decode("utf-8")
-                clean_text = re.sub(r"<[^>]+>", "", raw_text).strip()
-                json_start = clean_text.find("{")
-                if json_start != -1:
-                    payload, _ = decoder.raw_decode(clean_text, json_start)
-                    if isinstance(payload, dict) and "leagues" in payload:
-                        results[date_str] = payload
-                        print(f"  [{date_str}] Fetched successfully via ZenRows")
-                    else:
-                        print(f"  [{date_str}] Unexpected JSON keys: {list(payload.keys())}", file=sys.stderr)
+            with urllib.request.urlopen(req, timeout=90) as resp:
+                bundle = json.loads(resp.read().decode("utf-8"))
+                xhr_list = bundle.get("xhr") or []
+                matched = None
+                for item in xhr_list:
+                    if "/api/data/matches" in (item.get("url") or ""):
+                        body = item.get("body")
+                        if isinstance(body, str):
+                            body = json.loads(body)
+                        if isinstance(body, dict) and "leagues" in body:
+                            matched = body
+                            break
+
+                if matched:
+                    results[date_str] = matched
+                    print(f"  [{date_str}] Captured /api/data/matches via ZenRows XHR")
                 else:
-                    print(f"  [{date_str}] Non-JSON response received", file=sys.stderr)
+                    html = bundle.get("html") or ""
+                    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
+                    if m:
+                        nd = json.loads(m.group(1))
+                        props = (nd.get("props") or {}).get("pageProps") or {}
+                        if isinstance(props.get("leagues"), list):
+                            results[date_str] = props
+                            print(f"  [{date_str}] Extracted from __NEXT_DATA__")
+                            continue
+                    print(
+                        f"  [{date_str}] Page loaded (xhr count={len(xhr_list)}), no matches payload found",
+                        file=sys.stderr,
+                    )
         except Exception as e:
             print(f"  [{date_str}] ZenRows request failed: {e}", file=sys.stderr)
 
     return results
 
+
 def team_slug(name: str) -> str:
     if not name:
         return "unknown"
     return re.sub(r"[^a-z0-9]", "", name.strip().lower())
+
 
 def logo_url(team_id):
     if not team_id:
@@ -82,11 +92,13 @@ def logo_url(team_id):
     host = "img." + "singhs.com" + ".np"
     return urlunparse(("https", host, f"/team/{team_id}.png", "", "", ""))
 
+
 def logo_fallback(team_id):
     if not team_id:
         return ""
     host = "images." + "fotmob" + ".com"
     return urlunparse(("https", host, f"/image_resources/logo/teamlogo/{team_id}.png", "", "", ""))
+
 
 def normalize_start(utc_time):
     if not utc_time:
@@ -95,6 +107,7 @@ def normalize_start(utc_time):
     if m:
         return m.group(1) + "Z"
     return utc_time
+
 
 def transform_match(lg: dict, m: dict) -> dict:
     team1 = (m.get("home") or {}).get("name") or "TBD"
@@ -105,7 +118,9 @@ def transform_match(lg: dict, m: dict) -> dict:
     league_id = lg.get("primaryId") or lg.get("id")
     league_country = lg.get("ccode") or ""
 
-    fallback_ts = datetime.fromtimestamp((m.get("timeTS") or 0) / 1000, tz=timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    fallback_ts = datetime.fromtimestamp(
+        (m.get("timeTS") or 0) / 1000, tz=timezone.utc
+    ).strftime("%Y-%m-%dT%H:%MZ")
     start = normalize_start((m.get("status") or {}).get("utcTime") or fallback_ts)
     event_id = m.get("id")
 
@@ -124,6 +139,7 @@ def transform_match(lg: dict, m: dict) -> dict:
         "event_id": event_id,
         "slug": team_slug(team1),
     }
+
 
 def main():
     DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -159,9 +175,13 @@ def main():
                     if status.get("finished") or status.get("cancelled"):
                         continue
 
-                    fallback_ts = datetime.fromtimestamp((m.get("timeTS") or 0) / 1000, tz=timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+                    fallback_ts = datetime.fromtimestamp(
+                        (m.get("timeTS") or 0) / 1000, tz=timezone.utc
+                    ).strftime("%Y-%m-%dT%H:%MZ")
                     utc_time = status.get("utcTime") or fallback_ts
-                    start_dt = datetime.strptime(utc_time[:16], "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc)
+                    start_dt = datetime.strptime(
+                        utc_time[:16], "%Y-%m-%dT%H:%M"
+                    ).replace(tzinfo=timezone.utc)
 
                     if start_dt < cutoff_start or start_dt > cutoff_end:
                         continue
@@ -177,8 +197,12 @@ def main():
                     print(f"  Warning: skipping item — {e}", file=sys.stderr)
 
     all_matches.sort(key=lambda m: m.get("start") or "")
-    OUT_FILE.write_text(json.dumps({"matches": all_matches}, ensure_ascii=False, indent=2), encoding="utf-8")
+    OUT_FILE.write_text(
+        json.dumps({"matches": all_matches}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
     print(f"\nWrote {len(all_matches)} matches -> {OUT_FILE}")
+
 
 if __name__ == "__main__":
     main()
