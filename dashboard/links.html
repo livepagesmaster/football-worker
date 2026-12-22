@@ -5,293 +5,69 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Link Manager</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
-body{
- font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
- background:#f5f5f7;
- color:#222;
- padding:20px
-}
-
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f5f5f7;color:#222;padding:20px}
 .wrap{max-width:900px;margin:0 auto}
-
-#lock{
- display:flex;
- align-items:center;
- justify-content:center;
- min-height:80vh
-}
-
-#lock .box{
- background:#fff;
- border:1px solid #e0e0e0;
- border-radius:14px;
- padding:32px;
- width:100%;
- max-width:400px;
- text-align:center
-}
-
-#lock input{
- width:100%;
- padding:12px;
- border:1px solid #ddd;
- border-radius:8px;
- margin-bottom:12px
-}
-
-#lock button{
- width:100%;
- padding:12px;
- border:0;
- border-radius:8px;
- background:#2563eb;
- color:#fff;
- font-weight:700;
- cursor:pointer
-}
-
-#lock .err{
- color:#b91c1c;
- font-size:12px;
- margin-top:10px;
- display:none
-}
-
+#lock{display:flex;align-items:center;justify-content:center;min-height:80vh}
+#lock .box{background:#fff;border:1px solid #e0e0e0;border-radius:14px;padding:32px;width:100%;max-width:400px;text-align:center}
+#lock input{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;margin-bottom:12px}
+#lock button{width:100%;padding:12px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer}
+#lock .err{color:#b91c1c;font-size:12px;margin-top:10px;display:none}
 #app{display:none}
-
-.topbar{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:12px;
- margin-bottom:20px
-}
-
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
 .topbar h1{font-size:22px;font-weight:800}
-
-.btn-save{
- background:#16a34a;
- color:#fff;
- padding:10px 20px;
- border:0;
- border-radius:8px;
- font-weight:700;
- cursor:pointer;
- font-size:14px
-}
-
+.btn-save{background:#16a34a;color:#fff;padding:10px 20px;border:0;border-radius:8px;font-weight:700;cursor:pointer;font-size:14px}
 .btn-save:disabled{opacity:.7;cursor:default}
-
-.tabs{
- display:flex;
- gap:10px;
- margin-bottom:16px
-}
-
-.tab{
- padding:8px 16px;
- background:#fff;
- border:1px solid #ddd;
- border-radius:8px;
- cursor:pointer;
- font-weight:600;
- color:#555
-}
-
-.tab.active{
- background:#2563eb;
- color:#fff;
- border-color:#2563eb
-}
-
-.match-item{
- background:#fff;
- border:1px solid #e0e0e0;
- border-radius:10px;
- margin-bottom:12px;
- overflow:hidden
-}
-
-.match-header{
- padding:16px;
- background:#f9fafb;
- border-bottom:1px solid #eee;
- display:flex;
- justify-content:space-between;
- align-items:center;
- cursor:pointer;
- gap:10px
-}
-
-.match-header .title-wrap{
- flex:1;
- min-width:0
-}
-
-.match-header h3{
- font-size:16px;
- margin:0;
- overflow-wrap:anywhere
-}
-
-.match-header .meta{
- font-size:12px;
- color:#666;
- margin-top:4px;
- overflow-wrap:anywhere
-}
-
-.status-pill{
- display:inline-flex;
- align-items:center;
- gap:6px;
- padding:4px 10px;
- border-radius:20px;
- font-size:11px;
- font-weight:700;
- white-space:nowrap;
- flex-shrink:0
-}
-
-.status-dot{
- width:8px;
- height:8px;
- border-radius:50%;
- display:inline-block;
- flex-shrink:0
-}
-
+.tabs{display:flex;gap:10px;margin-bottom:16px}
+.tab{padding:8px 16px;background:#fff;border:1px solid #ddd;border-radius:8px;cursor:pointer;font-weight:600;color:#555}
+.tab.active{background:#2563eb;color:#fff;border-color:#2563eb}
+.match-item{background:#fff;border:1px solid #e0e0e0;border-radius:10px;margin-bottom:12px;overflow:hidden}
+.match-header{padding:16px;background:#f9fafb;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:10px}
+.match-header .title-wrap{flex:1;min-width:0}
+.match-header h3{font-size:16px;margin:0;overflow-wrap:anywhere}
+.match-header .meta{font-size:12px;color:#666;margin-top:4px;overflow-wrap:anywhere}
+.status-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;flex-shrink:0}
+.status-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0}
 .status-green{background:#dcfce7;color:#15803d}
 .status-green .status-dot{background:#16a34a}
 .status-orange{background:#ffedd5;color:#c2410c}
 .status-orange .status-dot{background:#ea580c}
-
-.match-body{
- padding:16px;
- display:none
-}
-
+.match-body{padding:16px;display:none}
 .match-item.open .match-body{display:block}
-
-.input-grid{
- display:grid;
- grid-template-columns:1fr;
- gap:12px
-}
-
-.input-group label{
- display:block;
- font-size:12px;
- font-weight:700;
- color:#555;
- margin-bottom:6px
-}
-
-.input-group input{
- width:100%;
- padding:10px 12px;
- border:1px solid #ddd;
- border-radius:6px;
- font-size:13px;
- outline:none;
- font-family:inherit
-}
-
+.input-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.input-group label{display:block;font-size:12px;font-weight:700;color:#555;margin-bottom:6px}
+.input-group input{width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;font-size:13px;outline:none;font-family:inherit}
 .input-group input:focus{border-color:#2563eb}
-
-.empty{
- text-align:center;
- padding:40px;
- color:#888;
- background:#fff;
- border-radius:10px;
- border:1px dashed #ccc
-}
-
-.error{
- background:#fef2f2;
- border-color:#fecaca;
- color:#b91c1c
-}
-
-/* Bulk paste */
-.bulk-box{
- background:#eff6ff;
- border:1px solid #bfdbfe;
- border-radius:9px;
- padding:14px;
- margin-bottom:16px
-}
-
-.bulk-box label{
- display:block;
- font-size:13px;
- font-weight:700;
- margin-bottom:8px;
- color:#1d4ed8
-}
-
-.bulk-box textarea{
- width:100%;
- min-height:115px;
- padding:10px;
- border:1px solid #bfdbfe;
- border-radius:7px;
- font-family:monospace;
- font-size:13px;
- resize:vertical
-}
-
-.bulk-btn{
- margin-top:8px;
- padding:9px 15px;
- background:#2563eb;
- color:white;
- border:0;
- border-radius:7px;
- font-weight:700;
- cursor:pointer
-}
-
+.empty{text-align:center;padding:40px;color:#888;background:#fff;border-radius:10px;border:1px dashed #ccc}
+.error{background:#fef2f2;border-color:#fecaca;color:#b91c1c}
+.bulk-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:9px;padding:14px;margin-bottom:16px}
+.bulk-box label{display:block;font-size:13px;font-weight:700;margin-bottom:8px;color:#1d4ed8}
+.bulk-box textarea{width:100%;min-height:115px;padding:10px;border:1px solid #bfdbfe;border-radius:7px;font-family:monospace;font-size:13px;resize:vertical}
+.bulk-btn{margin-top:8px;padding:9px 15px;background:#2563eb;color:white;border:0;border-radius:7px;font-weight:700;cursor:pointer}
 .bulk-btn:active{opacity:.8}
-
-.bulk-help{
- font-size:11px;
- color:#555;
- margin-top:6px
-}
-
+.bulk-help{font-size:11px;color:#555;margin-top:6px}
+.common-box{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:9px;padding:14px;margin-bottom:16px}
+.common-box label{display:block;font-size:13px;font-weight:700;color:#15803d;margin-bottom:8px}
+.common-box input{width:100%;padding:11px 12px;border:1px solid #bbf7d0;border-radius:7px;font-size:13px;font-family:inherit;outline:none}
+.common-box input:focus{border-color:#16a34a}
+.common-help{font-size:11px;color:#555;margin-top:6px}
 @media(max-width:600px){
  body{padding:12px}
- .topbar{
-  align-items:flex-start;
-  flex-direction:column
- }
+ .topbar{align-items:flex-start;flex-direction:column}
  .btn-save{width:100%}
  .tabs{gap:6px}
- .tab{
-  flex:1;
-  text-align:center;
-  padding:9px 5px;
-  font-size:13px
- }
+ .tab{flex:1;text-align:center;padding:9px 5px;font-size:13px}
  .match-header{padding:12px}
 }
 </style>
 </head>
-
 <body>
 
 <div id="lock">
  <div class="box">
   <h1>Link Manager</h1>
-  <p style="margin:0 0 20px;color:#666;font-size:14px">
-   Enter token to unlock
-  </p>
+  <p style="margin:0 0 20px;color:#666;font-size:14px">Enter token to unlock</p>
   <input type="password" id="tokenInput" placeholder="GitHub token">
   <button id="unlockBtn">Unlock</button>
   <div class="err" id="lockErr"></div>
@@ -299,33 +75,24 @@ body{
 </div>
 
 <div id="app" class="wrap">
-
  <div class="topbar">
   <h1>Manage Stream Links</h1>
-  <button class="btn-save" id="saveBtn" disabled>
-   Loading...
-  </button>
+  <button class="btn-save" id="saveBtn" disabled>Loading...</button>
  </div>
-
  <div class="tabs">
   <div class="tab active" data-tab="football">Football</div>
   <div class="tab" data-tab="cricket">Cricket</div>
   <div class="tab" data-tab="others">Others</div>
  </div>
-
  <div id="matchesList">
   <div class="empty">Loading matches...</div>
  </div>
-
 </div>
 
 <script>
 "use strict";
 
-/* CONFIGURATION */
-
 const EXPECTED_REPO_NAME="football-worker";
-
 const TOKEN_KEY="gh_token_fw";
 const ENV_KEY="links_env_v1";
 
@@ -335,136 +102,64 @@ const FEEDS={
 };
 
 const LINK_LABELS=[
- "Smooth",
- "HD",
- "Link 1",
- "Link 2",
- "Link 3",
- "Link 4",
- "Link 5",
- "Link 6",
- "Link 7"
+ "Smooth","HD","Link 1","Link 2","Link 3",
+ "Link 4","Link 5","Link 6","Link 7"
 ];
 
-/* APPLICATION STATE */
-
 let GITHUB=null;
-
 let currentLinks={};
-
-let activeMatches={
- football:[],
- cricket:[],
- others:[]
-};
-
+let activeMatches={football:[],cricket:[],others:[]};
 let currentTab="football";
-
 let isSaving=false;
 let dataLoaded=false;
-
 let loadErrors={};
-
-/* IDs of matches whose links have been edited */
 let dirtyMatches=new Set();
 
 const $=id=>document.getElementById(id);
 
-
-/* HELPERS */
-
 function escapeHTML(value){
  return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  })[c]);
 }
 
-function getToken(){
- return localStorage.getItem(TOKEN_KEY);
-}
-
+function getToken(){return localStorage.getItem(TOKEN_KEY)}
 function getEnv(){
  try{
   const raw=localStorage.getItem(ENV_KEY);
   return raw?JSON.parse(raw):null;
- }catch{
-  return null;
- }
+ }catch{return null}
 }
-
-function setEnv(value){
- localStorage.setItem(ENV_KEY,JSON.stringify(value));
-}
-
-function clearToken(){
- localStorage.removeItem(TOKEN_KEY);
-}
-
-function clearEnv(){
- localStorage.removeItem(ENV_KEY);
- clearToken();
-}
+function setEnv(value){localStorage.setItem(ENV_KEY,JSON.stringify(value))}
+function clearToken(){localStorage.removeItem(TOKEN_KEY)}
+function clearEnv(){localStorage.removeItem(ENV_KEY);clearToken()}
 
 function apiBase(){
  return `https://api.github.com/repos/${encodeURIComponent(GITHUB.owner)}/${encodeURIComponent(GITHUB.repo)}/contents/`;
 }
-
 function githubHeaders(){
- return {
-  Authorization:`Bearer ${GITHUB.token}`,
-  Accept:"application/vnd.github+json"
- };
+ return {Authorization:`Bearer ${GITHUB.token}`,Accept:"application/vnd.github+json"};
 }
-
 async function ghFetch(url,token){
- return fetch(url,{
-  headers:{
-   Authorization:`Bearer ${token}`,
-   Accept:"application/vnd.github+json"
-  }
- });
+ return fetch(url,{headers:{Authorization:`Bearer ${token}`,Accept:"application/vnd.github+json"}});
 }
-
-
-/* GITHUB LOGIN */
 
 async function discoverRepo(token){
  try{
   const uRes=await ghFetch("https://api.github.com/user",token);
-
   if(!uRes.ok)return null;
-
   const user=await uRes.json();
   const owner=user.login;
 
-  const rRes=await ghFetch(
-   "https://api.github.com/user/repos?per_page=100&type=owner",
-   token
-  );
-
+  const rRes=await ghFetch("https://api.github.com/user/repos?per_page=100&type=owner",token);
   if(!rRes.ok)return null;
-
   const repos=await rRes.json();
-
   if(!Array.isArray(repos))return null;
 
-  const match=repos.find(
-   r=>r&&r.name===EXPECTED_REPO_NAME
-  );
-
+  const match=repos.find(r=>r&&r.name===EXPECTED_REPO_NAME);
   if(!match)return null;
 
-  return {
-   owner,
-   repo:match.name,
-   branch:match.default_branch||"main",
-   token
-  };
-
+  return {owner,repo:match.name,branch:match.default_branch||"main",token};
  }catch(error){
   console.error(error);
   return null;
@@ -472,10 +167,8 @@ async function discoverRepo(token){
 }
 
 async function unlock(){
-
  const token=$("tokenInput").value.trim();
  const err=$("lockErr");
-
  err.style.display="none";
 
  if(!token){
@@ -485,7 +178,6 @@ async function unlock(){
  }
 
  const btn=$("unlockBtn");
-
  btn.disabled=true;
  btn.textContent="Checking...";
 
@@ -495,27 +187,19 @@ async function unlock(){
  btn.textContent="Unlock";
 
  if(!env){
-  err.textContent=
-   "Token cannot access football-worker. Check your token permissions.";
-
+  err.textContent="Token cannot access football-worker. Check your token permissions.";
   err.style.display="block";
   return;
  }
 
  GITHUB=env;
-
  setEnv(env);
-
  localStorage.setItem(TOKEN_KEY,token);
-
  showApp();
 }
 
 $("unlockBtn").addEventListener("click",unlock);
-
-$("tokenInput").addEventListener("keydown",e=>{
- if(e.key==="Enter")unlock();
-});
+$("tokenInput").addEventListener("keydown",e=>{if(e.key==="Enter")unlock()});
 
 function showApp(){
  $("lock").style.display="none";
@@ -523,105 +207,46 @@ function showApp(){
  loadData();
 }
 
-
-/* GITHUB FILE READER */
-
 function decodeBase64UTF8(value){
-
  const binary=atob(value.replace(/\s/g,""));
-
- const bytes=Uint8Array.from(
-  binary,c=>c.charCodeAt(0)
- );
-
+ const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
  return new TextDecoder("utf-8").decode(bytes);
 }
 
 async function readGitHubFile(path){
+ const url=`${apiBase()}${path}?ref=${encodeURIComponent(GITHUB.branch)}`;
+ const res=await fetch(url,{headers:githubHeaders()});
 
- const url=
-  `${apiBase()}${path}?ref=${encodeURIComponent(GITHUB.branch)}`;
-
- const res=await fetch(url,{
-  headers:githubHeaders()
- });
-
- if(res.status===404){
-  return {
-   missing:true,
-   data:null,
-   sha:null
-  };
- }
-
- if(!res.ok){
-  throw new Error(
-   `GitHub could not read ${path} (HTTP ${res.status}).`
-  );
- }
+ if(res.status===404)return {missing:true,data:null,sha:null};
+ if(!res.ok)throw new Error(`GitHub could not read ${path} (HTTP ${res.status}).`);
 
  const file=await res.json();
-
- if(!file.content){
-  throw new Error(`${path} has no readable content.`);
- }
+ if(!file.content)throw new Error(`${path} has no readable content.`);
 
  let data;
-
  try{
-  data=JSON.parse(
-   decodeBase64UTF8(file.content)
-  );
+  data=JSON.parse(decodeBase64UTF8(file.content));
  }catch(error){
-  throw new Error(
-   `${path} contains invalid JSON: ${error.message}`
-  );
+  throw new Error(`${path} contains invalid JSON: ${error.message}`);
  }
 
- return {
-  missing:false,
-  data,
-  sha:file.sha
- };
+ return {missing:false,data,sha:file.sha};
 }
 
-
-/* FOOTBALL MATCH ID GENERATION */
-
-/*
- EXACT SAME LOGIC AS scripts/build_feed.py.
-
- Manchester United = manchester
- Manchester City = manchester-2
- Another Manchester match = manchester-3
-
- IDs depend on selected.json order.
-*/
-
+/* Football IDs match scripts/build_feed.py */
 function generateFootballMatches(selected){
-
- const matches=Array.isArray(selected)
-  ?selected
-  :selected?.matches;
+ const matches=Array.isArray(selected)?selected:selected?.matches;
 
  if(!Array.isArray(matches)){
-  throw new Error(
-   "data/selected.json does not contain a valid matches array."
-  );
+  throw new Error("data/selected.json does not contain a valid matches array.");
  }
 
  const used=new Set();
 
  return matches.map(m=>{
-
   const team1=String(m.team1||"match").trim();
-
-  let firstWord=team1
-   ?team1.split(/\s+/)[0].toLowerCase()
-   :"match";
-
+  let firstWord=team1?team1.split(/\s+/)[0].toLowerCase():"match";
   firstWord=firstWord.replace(/[^a-z0-9]/g,"");
-
   if(!firstWord)firstWord="match";
 
   let matchId=firstWord;
@@ -631,7 +256,6 @@ function generateFootballMatches(selected){
    counter++;
    matchId=`${firstWord}-${counter}`;
   }
-
   used.add(matchId);
 
   return {
@@ -642,733 +266,403 @@ function generateFootballMatches(selected){
    time:m.start||"",
    _original:m
   };
-
  });
 }
 
-
-/* CRICKET AND OTHER MATCHES */
-
 function generateOtherMatches(data,source){
-
- const list=Array.isArray(data?.matches)
-  ?data.matches
-  :[];
-
+ const list=Array.isArray(data?.matches)?data.matches:[];
  const used=new Set();
 
  return list.map(m=>{
-
   let id=String(m.id||"").trim();
 
   if(!id){
-
-   const name=
-    m.team1?.name||
-    m.team1||
-    m.name||
-    "match";
-
-   id=String(name)
-    .trim()
-    .split(/\s+/)[0]
-    .toLowerCase()
-    .replace(/[^a-z0-9]/g,"")||"match";
+   const name=m.team1?.name||m.team1||m.name||"match";
+   id=String(name).trim().split(/\s+/)[0].toLowerCase().replace(/[^a-z0-9]/g,"")||"match";
   }
 
   const base=id;
   let counter=1;
-
   while(used.has(id)){
    counter++;
    id=`${base}-${counter}`;
   }
-
   used.add(id);
 
   return {
-   ...m,
-   id,
-   _source:source,
-   team1:typeof m.team1==="object"
-    ?m.team1
-    :{name:m.team1||"TBD"},
-   team2:typeof m.team2==="object"
-    ?m.team2
-    :{name:m.team2||"TBD"}
+   ...m,id,_source:source,
+   team1:typeof m.team1==="object"?m.team1:{name:m.team1||"TBD"},
+   team2:typeof m.team2==="object"?m.team2:{name:m.team2||"TBD"}
   };
-
  });
 }
 
 async function fetchPublishedFeed(url){
-
- const res=await fetch(
-  url+"?t="+Date.now()
- );
-
- if(!res.ok){
-  throw new Error(`Feed returned HTTP ${res.status}`);
- }
-
+ const res=await fetch(url+"?t="+Date.now());
+ if(!res.ok)throw new Error(`Feed returned HTTP ${res.status}`);
  const data=await res.json();
-
- if(!data||!Array.isArray(data.matches)){
-  throw new Error("Feed has an invalid matches format.");
- }
-
+ if(!data||!Array.isArray(data.matches))throw new Error("Feed has an invalid matches format.");
  return data;
 }
 
-
-/* LOAD ALL DATA */
-
 async function loadData(){
-
  dataLoaded=false;
-
  dirtyMatches.clear();
-
  $("saveBtn").disabled=true;
  $("saveBtn").textContent="Loading...";
-
- $("matchesList").innerHTML=
-  '<div class="empty">Loading matches and links from GitHub...</div>';
+ $("matchesList").innerHTML='<div class="empty">Loading matches and links from GitHub...</div>';
 
  try{
-
-  const [
-   selectedFile,
-   linksFile,
-   cricketResult,
-   othersResult
-  ]=await Promise.all([
-
+  const [selectedFile,linksFile,cricketResult,othersResult]=await Promise.all([
    readGitHubFile("data/selected.json"),
-
    readGitHubFile("data/links.json"),
-
-   fetchPublishedFeed(FEEDS.cricket)
-    .then(data=>({data}))
-    .catch(error=>({error})),
-
-   fetchPublishedFeed(FEEDS.others)
-    .then(data=>({data}))
-    .catch(error=>({error}))
-
+   fetchPublishedFeed(FEEDS.cricket).then(data=>({data})).catch(error=>({error})),
+   fetchPublishedFeed(FEEDS.others).then(data=>({data})).catch(error=>({error}))
   ]);
 
-  if(selectedFile.missing){
-   throw new Error(
-    "data/selected.json was not found in your repository."
-   );
-  }
+  if(selectedFile.missing)throw new Error("data/selected.json was not found in your repository.");
 
-  activeMatches.football=
-   generateFootballMatches(selectedFile.data);
+  activeMatches.football=generateFootballMatches(selectedFile.data);
 
   if(linksFile.missing){
-
    currentLinks={};
-
   }else{
-
    currentLinks=linksFile.data;
-
-   if(
-    !currentLinks||
-    typeof currentLinks!=="object"||
-    Array.isArray(currentLinks)
-   ){
-    throw new Error(
-     "data/links.json must contain a JSON object, such as {}."
-    );
+   if(!currentLinks||typeof currentLinks!=="object"||Array.isArray(currentLinks)){
+    throw new Error("data/links.json must contain a JSON object, such as {}.");
    }
-
   }
 
   loadErrors={};
 
   if(cricketResult.error){
-
    activeMatches.cricket=[];
    loadErrors.cricket=cricketResult.error.message;
-
   }else{
-
-   activeMatches.cricket=
-    generateOtherMatches(cricketResult.data,"cricket");
-
+   activeMatches.cricket=generateOtherMatches(cricketResult.data,"cricket");
   }
 
   if(othersResult.error){
-
    activeMatches.others=[];
    loadErrors.others=othersResult.error.message;
-
   }else{
-
-   activeMatches.others=
-    generateOtherMatches(othersResult.data,"others");
-
+   activeMatches.others=generateOtherMatches(othersResult.data,"others");
   }
 
   dataLoaded=true;
-
   $("saveBtn").disabled=false;
   $("saveBtn").textContent="Save to GitHub";
-
   renderList();
 
  }catch(error){
-
   console.error(error);
-
-  $("matchesList").innerHTML=
-   `<div class="empty error">
-    ${escapeHTML(error.message||"Failed to load data.")}
-    <br><br>
-    Nothing has been saved. Check your GitHub token and repository files, then reload.
-   </div>`;
-
+  $("matchesList").innerHTML=`<div class="empty error">
+   ${escapeHTML(error.message||"Failed to load data.")}
+   <br><br>Nothing has been saved. Check your GitHub token and repository files, then reload.
+  </div>`;
   $("saveBtn").textContent="Load failed";
   $("saveBtn").disabled=true;
-
  }
 }
 
-
-/* TABS */
-
 function switchTab(tab){
-
  currentTab=tab;
-
  document.querySelectorAll(".tab").forEach(el=>{
-  el.classList.toggle(
-   "active",
-   el.dataset.tab===tab
-  );
+  el.classList.toggle("active",el.dataset.tab===tab);
  });
-
  renderList();
 }
-
 document.querySelectorAll(".tab").forEach(el=>{
- el.addEventListener("click",()=>{
-  switchTab(el.dataset.tab);
- });
+ el.addEventListener("click",()=>switchTab(el.dataset.tab));
 });
 
-
-/* LINK HELPERS */
-
 function detectLinkType(url){
-
- return String(url||"")
-  .trim()
-  .toLowerCase()
-  .includes(".m3u8")
-   ?"hls"
-   :"redirect";
+ return String(url||"").trim().toLowerCase().includes(".m3u8")?"hls":"redirect";
 }
 
 function getSlotUrl(value){
-
  if(typeof value==="string")return value;
-
- if(value&&typeof value==="object"){
-  return value.url||"";
- }
-
+ if(value&&typeof value==="object")return value.url||"";
  return "";
 }
 
+/* Common Link may already be stored as an object or a string. */
+function getCommonUrl(saved){
+ return getSlotUrl(saved?.common);
+}
+
 function countLinks(mid){
-
  const saved=currentLinks[mid]||{};
-
  let count=0;
-
  for(let i=1;i<=9;i++){
-
-  if(
-   getSlotUrl(saved[`link${i}`]).trim()
-  ){
-   count++;
-  }
-
+  if(getSlotUrl(saved[`link${i}`]).trim())count++;
  }
-
  return count;
 }
 
 function getStatusPill(mid){
-
  const count=countLinks(mid);
-
  if(count===0){
-
-  return `
-   <span class="status-pill status-orange">
-    <span class="status-dot"></span>
-    No links
-   </span>
-  `;
-
+  return `<span class="status-pill status-orange"><span class="status-dot"></span>No links</span>`;
  }
-
- return `
-  <span class="status-pill status-green">
-   <span class="status-dot"></span>
-   ${count} / 9 links
-  </span>
- `;
+ return `<span class="status-pill status-green"><span class="status-dot"></span>${count} / 9 links</span>`;
 }
 
 function getMatchName(match,which){
-
  const team=match[which];
-
- if(team&&typeof team==="object"){
-  return team.name||"TBD";
- }
-
+ if(team&&typeof team==="object")return team.name||"TBD";
  return team||"TBD";
 }
 
-
-/* RENDER MATCHES */
-
 function renderList(){
-
  const container=$("matchesList");
  const matches=activeMatches[currentTab];
 
  if(loadErrors[currentTab]){
-
-  container.innerHTML=
-   `<div class="empty error">
-    Could not load ${escapeHTML(currentTab)} feed:
-    ${escapeHTML(loadErrors[currentTab])}
-   </div>`;
-
+  container.innerHTML=`<div class="empty error">
+   Could not load ${escapeHTML(currentTab)} feed: ${escapeHTML(loadErrors[currentTab])}
+  </div>`;
   return;
  }
 
  if(!matches||matches.length===0){
-
-  container.innerHTML=
-   `<div class="empty">
-    No ${escapeHTML(currentTab)} matches found.
-   </div>`;
-
+  container.innerHTML=`<div class="empty">No ${escapeHTML(currentTab)} matches found.</div>`;
   return;
  }
 
  const isFootball=currentTab==="football";
-
  const slotCount=isFootball?9:7;
 
  container.innerHTML=matches.map((m,index)=>{
-
   const mid=String(m.id);
-
   const saved=currentLinks[mid]||{};
-
-  const cardId=
-   `match-card-${currentTab}-${index}`;
+  const cardId=`match-card-${currentTab}-${index}`;
 
   let rows="";
 
   for(let i=1;i<=slotCount;i++){
-
    const key=`link${i}`;
-
    const value=getSlotUrl(saved[key]);
+   const label=isFootball?LINK_LABELS[i-1]:`Link ${i}`;
 
-   const label=isFootball
-    ?LINK_LABELS[i-1]
-    :`Link ${i}`;
-
-   rows+=`
-    <div class="input-group">
-
-     <label>${escapeHTML(label)}</label>
-
-     <input
-      type="text"
-      autocomplete="off"
-      spellcheck="false"
-      data-mid="${escapeHTML(mid)}"
-      data-slot="${key}"
-      value="${escapeHTML(value)}"
-      placeholder="Paste streaming URL here">
-
-    </div>
-   `;
-
+   rows+=`<div class="input-group">
+    <label>${escapeHTML(label)}</label>
+    <input type="text" autocomplete="off" spellcheck="false"
+     data-mid="${escapeHTML(mid)}" data-slot="${key}"
+     value="${escapeHTML(value)}" placeholder="Paste streaming URL here">
+   </div>`;
   }
 
   const team1=getMatchName(m,"team1");
   const team2=getMatchName(m,"team2");
-
   const league=m.type||m.league||currentTab;
   const time=m.time||"";
 
-  return `
-
-   <div class="match-item" id="${cardId}">
-
-    <div class="match-header" data-toggle="${cardId}">
-
-     <div class="title-wrap">
-
-      <h3>
-       ${escapeHTML(team1)} vs ${escapeHTML(team2)}
-      </h3>
-
-      <div class="meta">
-       ${escapeHTML(league)}
-       · ${escapeHTML(time)}
-       · ID: ${escapeHTML(mid)}
-      </div>
-
-     </div>
-
-     ${getStatusPill(mid)}
-
-     <span>▼</span>
-
+  return `<div class="match-item" id="${cardId}">
+   <div class="match-header" data-toggle="${cardId}">
+    <div class="title-wrap">
+     <h3>${escapeHTML(team1)} vs ${escapeHTML(team2)}</h3>
+     <div class="meta">${escapeHTML(league)} · ${escapeHTML(time)} · ID: ${escapeHTML(mid)}</div>
     </div>
-
-    <div class="match-body">
-
-     <div class="bulk-box">
-
-      <label>
-       Bulk Paste Links (one URL per line)
-      </label>
-
-      <textarea
-       data-bulk-mid="${escapeHTML(mid)}"
-       placeholder="Paste URL 1&#10;Paste URL 2&#10;Paste URL 3&#10;Paste URL 4"></textarea>
-
-      <button
-       type="button"
-       class="bulk-btn"
-       data-bulk-fill="${escapeHTML(mid)}"
-       data-slot-count="${slotCount}">
-       Fill Links
-      </button>
-
-      <div class="bulk-help">
-       Paste links one per line. They fill the slots in order.
-       Existing slots for this match will be replaced.
-      </div>
-
-     </div>
-
-     <div class="input-grid">
-      ${rows}
-     </div>
-
-    </div>
-
+    ${getStatusPill(mid)}
+    <span>▼</span>
    </div>
 
-  `;
+   <div class="match-body">
 
+    <!-- RESTORED COMMON LINK -->
+    <div class="common-box">
+     <label>Common Link (Overrides all ${slotCount} links below)</label>
+     <input type="text" autocomplete="off" spellcheck="false"
+      data-common-mid="${escapeHTML(mid)}"
+      value="${escapeHTML(getCommonUrl(saved))}"
+      placeholder="Paste common streaming URL here">
+     <div class="common-help">
+      This is a separate common stream link for this match. It does not erase your individual links.
+     </div>
+    </div>
+
+    <div class="bulk-box">
+     <label>Bulk Paste Links (one URL per line)</label>
+     <textarea data-bulk-mid="${escapeHTML(mid)}"
+      placeholder="Paste URL 1&#10;Paste URL 2&#10;Paste URL 3&#10;Paste URL 4"></textarea>
+     <button type="button" class="bulk-btn"
+      data-bulk-fill="${escapeHTML(mid)}" data-slot-count="${slotCount}">
+      Fill Links
+     </button>
+     <div class="bulk-help">
+      Paste links one per line. They fill the slots in order. Existing individual slots for this match will be replaced.
+     </div>
+    </div>
+
+    <div class="input-grid">${rows}</div>
+   </div>
+  </div>`;
  }).join("");
-
 }
 
-
 /* BULK PASTE */
-
 $("matchesList").addEventListener("click",event=>{
-
  const button=event.target.closest("[data-bulk-fill]");
-
  if(!button)return;
 
  const mid=button.dataset.bulkFill;
-
  const slotCount=Number(button.dataset.slotCount);
-
  const card=button.closest(".match-item");
-
  if(!card)return;
 
- const textarea=card.querySelector(
-  "textarea[data-bulk-mid]"
- );
-
+ const textarea=card.querySelector("textarea[data-bulk-mid]");
  if(!textarea)return;
 
- const urls=textarea.value
-  .split(/\r?\n/)
-  .map(url=>url.trim())
-  .filter(url=>url.length>0);
+ const urls=textarea.value.split(/\r?\n/).map(url=>url.trim()).filter(url=>url.length>0);
 
  if(urls.length===0){
-
   alert("Please paste at least one URL.");
-
   return;
  }
 
  if(urls.length>slotCount){
-
-  alert(
-   `Maximum ${slotCount} links allowed for this match. You pasted ${urls.length}.`
-  );
-
+  alert(`Maximum ${slotCount} links allowed for this match. You pasted ${urls.length}.`);
   return;
  }
-
- /*
-  * Replace this match's slots.
-  * Other matches are not affected.
-  */
 
  currentLinks[mid]=currentLinks[mid]||{};
 
- for(let i=1;i<=9;i++){
-
-  delete currentLinks[mid][`link${i}`];
-
- }
+ for(let i=1;i<=9;i++)delete currentLinks[mid][`link${i}`];
 
  for(let i=1;i<=slotCount;i++){
-
   const url=urls[i-1];
-
   if(url){
-
-   currentLinks[mid][`link${i}`]={
-    type:detectLinkType(url),
-    url
-   };
-
+   currentLinks[mid][`link${i}`]={type:detectLinkType(url),url};
   }
-
  }
 
  dirtyMatches.add(mid);
 
- /* Update individual fields immediately. */
-
- card.querySelectorAll(
-  "input[data-mid][data-slot]"
- ).forEach(input=>{
-
-  input.value=
-   getSlotUrl(currentLinks[mid][input.dataset.slot]);
-
+ card.querySelectorAll("input[data-mid][data-slot]").forEach(input=>{
+  input.value=getSlotUrl(currentLinks[mid][input.dataset.slot]);
  });
 
- /* Update link count. */
-
  const oldPill=card.querySelector(".status-pill");
-
  if(oldPill){
-
   const temp=document.createElement("div");
-
   temp.innerHTML=getStatusPill(mid);
-
   oldPill.replaceWith(temp.firstElementChild);
-
  }
 
  textarea.value="";
-
  button.textContent=`${urls.length} Links Filled!`;
-
- setTimeout(()=>{
-  button.textContent="Fill Links";
- },1800);
-
+ setTimeout(()=>{button.textContent="Fill Links"},1800);
 });
-
 
 /* EXPAND / COLLAPSE */
-
 $("matchesList").addEventListener("click",event=>{
-
  const header=event.target.closest("[data-toggle]");
-
  if(!header)return;
-
  const card=$(header.dataset.toggle);
-
- if(card){
-  card.classList.toggle("open");
- }
-
+ if(card)card.classList.toggle("open");
 });
 
-
-/* INDIVIDUAL LINK INPUTS */
-
+/* INDIVIDUAL AND COMMON LINK INPUTS */
 $("matchesList").addEventListener("input",event=>{
-
  const input=event.target;
 
- if(!input.matches("input[data-mid][data-slot]")){
+ /* Common Link field */
+ if(input.matches("input[data-common-mid]")){
+  const mid=input.dataset.commonMid;
+  const url=input.value.trim();
+
+  if(!currentLinks[mid])currentLinks[mid]={};
+
+  currentLinks[mid].common=url
+   ?{type:detectLinkType(url),url}
+   :null;
+
+  dirtyMatches.add(mid);
   return;
  }
 
+ /* Individual numbered link fields */
+ if(!input.matches("input[data-mid][data-slot]"))return;
+
  const mid=input.dataset.mid;
  const slot=input.dataset.slot;
-
  const url=input.value.trim();
 
- if(!currentLinks[mid]){
-  currentLinks[mid]={};
- }
+ if(!currentLinks[mid])currentLinks[mid]={};
 
  if(url){
-
-  currentLinks[mid][slot]={
-   type:detectLinkType(url),
-   url
-  };
-
+  currentLinks[mid][slot]={type:detectLinkType(url),url};
  }else{
-
   delete currentLinks[mid][slot];
-
  }
 
  dirtyMatches.add(mid);
 
- /* Update status count. */
-
  const card=input.closest(".match-item");
-
  if(card){
-
   const oldPill=card.querySelector(".status-pill");
-
   if(oldPill){
-
    const temp=document.createElement("div");
-
    temp.innerHTML=getStatusPill(mid);
-
    oldPill.replaceWith(temp.firstElementChild);
-
   }
-
  }
-
 });
 
-
 /* SAVE TO GITHUB */
-
 async function saveLinks(){
-
  if(!GITHUB||!dataLoaded||isSaving)return;
 
  isSaving=true;
-
  const btn=$("saveBtn");
-
  btn.disabled=true;
  btn.textContent="Saving...";
 
  try{
-
-  /*
-   * Read the latest version from GitHub first.
-   * This helps avoid overwriting unrelated changes.
-   */
-
   const latest=await readGitHubFile("data/links.json");
-
   let latestLinks={};
 
   if(!latest.missing){
-
    latestLinks=latest.data;
-
-   if(
-    !latestLinks||
-    typeof latestLinks!=="object"||
-    Array.isArray(latestLinks)
-   ){
-
-    throw new Error(
-     "The existing links.json is not a valid JSON object."
-    );
-
+   if(!latestLinks||typeof latestLinks!=="object"||Array.isArray(latestLinks)){
+    throw new Error("The existing links.json is not a valid JSON object.");
    }
-
   }
 
   const merged={...latestLinks};
 
-  /*
-   * Only update matches actually edited by the user.
-   * Preserve other matches and unrelated properties.
-   */
-
   dirtyMatches.forEach(mid=>{
-
-   const existing={
-    ...(merged[mid]||{})
-   };
-
+   const existing={...(merged[mid]||{})};
    const edited=currentLinks[mid]||{};
 
-   /*
-    * Replace link slots 1-9.
-    * This also correctly saves cleared slots.
-    */
+   /* Save or clear the Common Link separately. */
+   const commonUrl=getCommonUrl(edited).trim();
 
+   existing.common=commonUrl
+    ?{type:detectLinkType(commonUrl),url:commonUrl}
+    :null;
+
+   /* Replace numbered slots 1-9, preserving other properties. */
    for(let i=1;i<=9;i++){
-
     const key=`link${i}`;
-
     const url=getSlotUrl(edited[key]).trim();
 
     if(url){
-
-     existing[key]={
-      type:detectLinkType(url),
-      url
-     };
-
+     existing[key]={type:detectLinkType(url),url};
     }else{
-
      delete existing[key];
-
     }
-
    }
 
-   if(Object.keys(existing).length===0){
-
-    delete merged[mid];
-
-   }else{
-
-    merged[mid]=existing;
-
-   }
-
+   /*
+    * Keep the match entry because common:null is an intentional
+    * saved state when the Common Link field is empty.
+    */
+   merged[mid]=existing;
   });
 
-  const content=btoa(
-   unescape(
-    encodeURIComponent(
-     JSON.stringify(merged,null,2)
-    )
-   )
-  );
+  const content=btoa(unescape(encodeURIComponent(JSON.stringify(merged,null,2))));
 
   const body={
    message:"Update stream links",
@@ -1376,132 +670,78 @@ async function saveLinks(){
    branch:GITHUB.branch
   };
 
-  if(latest.sha){
-   body.sha=latest.sha;
-  }
+  if(latest.sha)body.sha=latest.sha;
 
-  const putRes=await fetch(
-   apiBase()+"data/links.json",
-   {
-    method:"PUT",
-    headers:{
-     ...githubHeaders(),
-     "Content-Type":"application/json"
-    },
-    body:JSON.stringify(body)
-   }
-  );
+  const putRes=await fetch(apiBase()+"data/links.json",{
+   method:"PUT",
+   headers:{...githubHeaders(),"Content-Type":"application/json"},
+   body:JSON.stringify(body)
+  });
 
   if(!putRes.ok){
-
    const errorText=await putRes.text();
-
-   throw new Error(
-    `GitHub save failed (HTTP ${putRes.status}): ${errorText.slice(0,400)}`
-   );
-
+   throw new Error(`GitHub save failed (HTTP ${putRes.status}): ${errorText.slice(0,400)}`);
   }
 
   await putRes.json();
 
   currentLinks=merged;
-
   dirtyMatches.clear();
 
   btn.textContent="Saved successfully!";
-
   renderList();
 
   setTimeout(()=>{
-
    btn.textContent="Save to GitHub";
    btn.disabled=false;
-
   },1800);
 
  }catch(error){
-
   console.error(error);
-
   alert(error.message||"Could not save links.");
-
   btn.textContent="Save failed - retry";
   btn.disabled=false;
-
  }finally{
-
   isSaving=false;
-
  }
-
 }
 
 $("saveBtn").addEventListener("click",saveLinks);
 
-
 /* RESTORE PREVIOUS LOGIN */
-
 (async function boot(){
-
  const savedEnv=getEnv();
  const savedToken=getToken();
 
- if(
-  savedEnv&&
-  savedEnv.owner&&
-  savedEnv.repo&&
-  savedEnv.token
- ){
-
+ if(savedEnv&&savedEnv.owner&&savedEnv.repo&&savedEnv.token){
   try{
-
    const res=await ghFetch(
     `https://api.github.com/repos/${savedEnv.owner}/${savedEnv.repo}`,
     savedEnv.token
    );
 
    if(res.ok){
-
     GITHUB=savedEnv;
-
     showApp();
-
     return;
-
    }
-
   }catch(error){
-
    console.error(error);
-
   }
-
   clearEnv();
-
  }
 
  if(savedToken){
-
   const env=await discoverRepo(savedToken);
-
   if(env){
-
    GITHUB=env;
-
    setEnv(env);
-
    showApp();
-
    return;
-
   }
-
   clearToken();
-
  }
-
 })();
 </script>
-
 </body>
 </html>
