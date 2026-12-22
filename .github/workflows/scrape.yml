@@ -14,7 +14,6 @@ on:
       - 'scripts/fetch_matches.py'
       - 'scripts/build_feed.py'
       - '.github/workflows/scrape.yml'
-      - 'requirements.txt'
 
 concurrency:
   group: scrape-feed
@@ -37,7 +36,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-          cache: 'pip'
 
       # 3. Install Playwright
       - name: Install Python dependencies
@@ -46,20 +44,20 @@ jobs:
           python -m pip install playwright
           python -c "from playwright.sync_api import sync_playwright; print('Playwright installed successfully')"
 
-      # 4. Install Chromium and system dependencies
+      # 4. Install Chromium
       - name: Install Playwright Chromium
         run: |
           python -m playwright install --with-deps chromium
 
-      # 5. Fetch football matches
+      # 5. Fetch matches
       - name: Fetch matches
         run: python scripts/fetch_matches.py
 
-      # 6. Build match feed
+      # 6. Build feed
       - name: Build feed
         run: python scripts/build_feed.py
 
-      # 7. Commit and push updated data
+      # 7. Commit and push
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
