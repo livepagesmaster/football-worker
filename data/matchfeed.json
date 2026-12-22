@@ -1,35 +1,4 @@
 {
   "matches": [
-    {
-      "id": "manchester",
-      "team1": {
-        "name": "Manchester United",
-        "img": "",
-        "img_fallback": "",
-        "code": "MAN"
-      },
-      "team2": {
-        "name": "Liverpool",
-        "img": "",
-        "img_fallback": "",
-        "code": "LIV"
-      },
-      "time": "26/12/26 20:00:00",
-      "status": "Upcoming",
-      "endTime": 2.2,
-      "type": "Premier League",
-      "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=manchester",
-      "links": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ]
-    }
   ]
 }
