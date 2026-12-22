@@ -27,7 +27,9 @@ def fetch_all_dates(date_list: list[str]) -> dict[str, dict]:
 
     results: dict[str, dict] = {}
     fotmob_host = "www." + "fotmob" + ".com"
+    zenrows_host = "api." + "zenrows" + ".com"
     tz_encoded = quote(TIMEZONE, safe="")
+    decoder = json.JSONDecoder()
 
     for date_str in date_list:
         fotmob_url = urlunparse((
@@ -44,7 +46,7 @@ def fetch_all_dates(date_list: list[str]) -> dict[str, dict]:
             "js_render": "true",
             "premium_proxy": "true",
         })
-        api_url = f"https://zenrows.com?{zenrows_params}"
+        api_url = urlunparse(("https", zenrows_host, "/v1/", "", zenrows_params, ""))
 
         req = urllib.request.Request(
             api_url,
@@ -53,11 +55,10 @@ def fetch_all_dates(date_list: list[str]) -> dict[str, dict]:
         try:
             with urllib.request.urlopen(req, timeout=60) as resp:
                 raw_text = resp.read().decode("utf-8")
-                # If ZenRows returns wrapped HTML around JSON, extract the JSON object
-                json_start = raw_text.find("{")
-                json_end = raw_text.rfind("}")
-                if json_start != -1 and json_end != -1:
-                    payload = json.loads(raw_text[json_start : json_end + 1])
+                clean_text = re.sub(r"<[^>]+>", "", raw_text).strip()
+                json_start = clean_text.find("{")
+                if json_start != -1:
+                    payload, _ = decoder.raw_decode(clean_text, json_start)
                     if isinstance(payload, dict) and "leagues" in payload:
                         results[date_str] = payload
                         print(f"  [{date_str}] Fetched successfully via ZenRows")
