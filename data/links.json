@@ -1,1 +1,72 @@
-{}
+{
+  "inter": {
+    "common": null,
+    "link1": {
+      "type": "redirect",
+      "url": "https://matchora.st/embed/match/2612849"
+    },
+    "link2": {
+      "type": "redirect",
+      "url": "https://matchora.st/embed/match/2612849"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link6": {
+      "type": "redirect",
+      "url": "https://matchora.st/embed/match/2612849"
+    },
+    "link7": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link9": {
+      "type": "redirect",
+      "url": "https://matchora.st/embed/match/2612849"
+    }
+  },
+  "india": {
+    "common": null,
+    "link1": {
+      "type": "redirect",
+      "url": "https://matchora.st/embed/match/2647295"
+    },
+    "link2": {
+      "type": "redirect",
+      "url": "https://matchora.st/embed/match/2647295"
+    },
+    "link3": {
+      "type": "redirect",
+      "url": "https://matchora.st/embed/match/2647295"
+    },
+    "link4": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/247-willow"
+    },
+    "link5": {
+      "type": "redirect",
+      "url": "https://matchora.st/embed/match/2647295"
+    },
+    "link6": {
+      "type": "redirect",
+      "url": "https://matchora.st/embed/match/2647295"
+    },
+    "link7": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/247-willow"
+    }
+  }
+}
