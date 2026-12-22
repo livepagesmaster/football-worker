@@ -7,14 +7,11 @@ on:
   push:
     paths:
       - 'data/selected.json'
+      - 'data/all-matches.json'
       - 'data/links.json'
       - 'scripts/fetch_matches.py'
       - 'scripts/build_feed.py'
       - '.github/workflows/scrape.yml'
-
-concurrency:
-  group: scrape-feed
-  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -37,8 +34,6 @@ jobs:
           playwright install --with-deps chromium
 
       - name: Fetch matches
-        env:
-          PROXY_URL: ${{ secrets.PROXY_URL }}
         run: python scripts/fetch_matches.py
 
       - name: Build feed
@@ -47,14 +42,13 @@ jobs:
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/all-matches.json data/matchfeed.json
           if git diff --staged --quiet; then
             echo "No changes to commit"
           else
             git commit -m "Refresh football match data"
-            git pull --rebase --autostash origin main
-            git push origin main
+            git push
           fi
 
       - name: Upload matchfeed to Cloudflare Pages
