@@ -5,76 +5,842 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manual Match Manager · Football Worker</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;padding:24px;background:#f4f6fa;color:#172033;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.wrap{max-width:1000px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-h1{font-size:24px;margin:0}.sub{color:#687386;font-size:13px;margin-top:5px}
-nav{display:flex;gap:8px}nav a,.btn{border:0;border-radius:8px;padding:10px 14px;text-decoration:none;font-weight:700;font-size:13px;cursor:pointer}
-nav a{background:white;color:#344054;border:1px solid #dce2eb}.btn-primary{background:#2563eb;color:white}.btn-muted{background:#e9edf4;color:#344054}.btn-danger{background:#fee2e2;color:#b42318}
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#f4f6fa;color:#172033;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:1000px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+h1{font-size:24px;margin:0}
+.sub{color:#687386;font-size:13px;margin-top:5px}
+nav{display:flex;gap:8px}
+nav a,.btn{border:0;border-radius:8px;padding:10px 14px;text-decoration:none;font-weight:700;font-size:13px;cursor:pointer}
+nav a{background:white;color:#344054;border:1px solid #dce2eb}
+.btn-primary{background:#2563eb;color:white}
+.btn-muted{background:#e9edf4;color:#344054}
+.btn-danger{background:#fee2e2;color:#b42318}
 .panel{background:white;border:1px solid #e1e6ee;border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 2px 8px #10182808}
-.panel h2{font-size:17px;margin:0 0 16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field label{display:block;font-size:12px;font-weight:700;color:#526071;margin-bottom:6px}.field input{width:100%;padding:11px 12px;border:1px solid #d6dce5;border-radius:8px;font:inherit;font-size:14px}.field input:focus{outline:2px solid #bfdbfe;border-color:#2563eb}.wide{grid-column:1/-1}.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
-.note{font-size:12px;color:#697586;margin-top:10px;line-height:1.5}.match{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-top:1px solid #edf0f4}.match:first-of-type{border-top:0}.teams{font-weight:750}.meta{font-size:12px;color:#667085;margin-top:5px}.tag{font-size:11px;background:#eff6ff;color:#1d4ed8;padding:4px 8px;border-radius:20px;white-space:nowrap}.empty{padding:26px;text-align:center;color:#8792a2;border:1px dashed #d7dde6;border-radius:10px}
-#lock{max-width:420px;margin:12vh auto}.err{color:#b42318;font-size:13px;margin-top:10px}#app{display:none}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#172033;color:white;padding:12px 18px;border-radius:9px;display:none;max-width:90vw}
-@media(max-width:640px){body{padding:14px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.panel{padding:16px}.match{align-items:flex-start}.match .actions{margin:0;flex-direction:column}}
+.panel h2{font-size:17px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field label{display:block;font-size:12px;font-weight:700;color:#526071;margin-bottom:6px}
+.field input,.field textarea{width:100%;padding:11px 12px;border:1px solid #d6dce5;border-radius:8px;font:inherit;font-size:14px}
+.field textarea{font-family:monospace;font-size:13px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:2px solid #bfdbfe;border-color:#2563eb}
+.wide{grid-column:1/-1}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.note{font-size:12px;color:#697586;margin-top:10px;line-height:1.5}
+.match{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-top:1px solid #edf0f4}
+.match:first-of-type{border-top:0}
+.teams{font-weight:750}
+.meta{font-size:12px;color:#667085;margin-top:5px}
+.tag{font-size:11px;background:#eff6ff;color:#1d4ed8;padding:4px 8px;border-radius:20px;white-space:nowrap}
+.empty{padding:26px;text-align:center;color:#8792a2;border:1px dashed #d7dde6;border-radius:10px}
+#lock{max-width:420px;margin:12vh auto}
+.err{color:#b42318;font-size:13px;margin-top:10px}
+#app{display:none}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#172033;color:white;padding:12px 18px;border-radius:9px;display:none;max-width:90vw;z-index:10}
+.status{font-size:12px;color:#667085;margin-top:10px}
+@media(max-width:640px){
+body{padding:14px}
+.grid{grid-template-columns:1fr}
+.wide{grid-column:auto}
+.panel{padding:16px}
+.match{align-items:flex-start}
+.match .actions{margin:0;flex-direction:column}
+}
 </style>
 </head>
+
 <body>
+
 <section id="lock" class="panel">
-  <h2>Unlock Manual Match Manager</h2>
-  <p class="sub">Use a GitHub token with Contents: Read and write permission for livepagesmaster/football-worker.</p>
-  <div class="field" style="margin-top:16px"><label>GitHub token</label><input id="token" type="password" autocomplete="off" placeholder="github_pat_…"></div>
-  <button class="btn btn-primary" id="unlock" style="width:100%;margin-top:12px">Connect repository</button>
-  <div id="lockError" class="err"></div>
+<h2>Unlock Manual Match Manager</h2>
+<p class="sub">Connect your GitHub repository to manage football fixtures.</p>
+
+<div class="field" style="margin-top:16px">
+<label>GitHub token</label>
+<input id="token" type="password" autocomplete="off" placeholder="github_pat_…">
+</div>
+
+<button class="btn btn-primary" id="unlock" style="width:100%;margin-top:12px">
+Connect repository
+</button>
+
+<div id="lockError" class="err"></div>
 </section>
+
+
 <main id="app" class="wrap">
-  <header class="top">
-    <div><h1>Manual Match Manager</h1><div class="sub">Add and maintain fixtures without an external match scraper.</div></div>
-    <nav><a href="index.html">Match selector</a><a href="links.html">Streaming links</a></nav>
-  </header>
-  <section class="panel">
-    <h2 id="formTitle">Add a match</h2>
-    <div class="grid">
-      <div class="field"><label>Home team *</label><input id="team1" value="Manchester United" required></div>
-      <div class="field"><label>Away team *</label><input id="team2" value="Liverpool" required></div>
-      <div class="field"><label>Competition / league *</label><input id="league" value="Premier League" required></div>
-      <div class="field"><label>Kickoff date and time (Nepal time) *</label><input id="kickoff" type="datetime-local" value="2026-12-26T20:00" required></div>
-      <div class="field"><label>Home team logo URL (optional)</label><input id="logo1" type="url" placeholder="https://…"></div>
-      <div class="field"><label>Away team logo URL (optional)</label><input id="logo2" type="url" placeholder="https://…"></div>
-      <div class="field"><label>Match duration (hours)</label><input id="duration" type="number" min="0.5" max="8" step="0.1" value="2.2"></div>
-    </div>
-    <div class="note">Kickoff is entered in Nepal time (UTC+05:45) and saved as a UTC ISO timestamp. Logos are optional; the widget can use its team-code fallback.</div>
-    <div class="actions"><button class="btn btn-muted" id="cancelEdit" style="display:none">Cancel edit</button><button class="btn btn-primary" id="saveMatch">Add match</button></div>
-  </section>
-  <section class="panel">
-    <div class="top"><div><h2 style="margin:0">Selected matches</h2><div class="sub" id="count"></div></div><button class="btn btn-primary" id="saveRepo">Save changes to GitHub</button></div>
-    <div id="matches"><div class="empty">Loading selected matches…</div></div>
-    <div class="note">Manual fixtures are saved in <code>data/selected.json</code>, the same source file already used by your feed builder. Existing selected fixtures are retained.</div>
-  </section>
+
+<header class="top">
+<div>
+<h1>Manual Match Manager</h1>
+<div class="sub">Manage fixtures manually or import them using JSON.</div>
+</div>
+
+<nav>
+<a href="index.html">Match selector</a>
+<a href="links.html">Streaming links</a>
+</nav>
+</header>
+
+
+<section class="panel">
+
+<h2 id="formTitle">Add a match</h2>
+
+<div class="grid">
+
+<div class="field">
+<label>Home team *</label>
+<input id="team1" placeholder="Manchester United">
+</div>
+
+<div class="field">
+<label>Away team *</label>
+<input id="team2" placeholder="Liverpool">
+</div>
+
+<div class="field">
+<label>Competition / league *</label>
+<input id="league" placeholder="Premier League">
+</div>
+
+<div class="field">
+<label>Kickoff date and time (Nepal time) *</label>
+<input id="kickoff" type="datetime-local">
+</div>
+
+<div class="field">
+<label>Home team logo URL</label>
+<input id="logo1" type="url" placeholder="https://...">
+</div>
+
+<div class="field">
+<label>Away team logo URL</label>
+<input id="logo2" type="url" placeholder="https://...">
+</div>
+
+<div class="field">
+<label>Match duration (hours)</label>
+<input id="duration" type="number" min="0.5" max="8" step="0.1" value="2.2">
+</div>
+
+</div>
+
+<div class="note">
+Kickoff is entered in Nepal time (UTC+05:45) and saved as UTC.
+Logo URLs are optional.
+</div>
+
+
+<div class="actions">
+<button class="btn btn-muted" id="cancelEdit" style="display:none">Cancel edit</button>
+<button class="btn btn-primary" id="saveMatch">Add match</button>
+</div>
+
+</section>
+
+
+<!-- JSON IMPORT -->
+
+<section class="panel">
+
+<h2>Import matches using JSON</h2>
+
+<p class="sub">
+Paste JSON from an automated match system or enter your own match data.
+</p>
+
+<div class="field" style="margin-top:16px">
+
+<label>JSON input</label>
+
+<textarea id="jsonInput" rows="12" placeholder='{
+  "matches": [
+    {
+      "team1": "Manchester United",
+      "team2": "Liverpool",
+      "league": "Premier League",
+      "start": "2026-12-26T14:15:00Z"
+    }
+  ]
+}'></textarea>
+
+</div>
+
+<div class="note">
+Accepted formats:
+<ul>
+<li>One match JSON object.</li>
+<li>An array containing multiple match objects.</li>
+<li>An object containing a "matches" array.</li>
+</ul>
+Use ISO timestamps with Z for UTC, for example 2026-12-26T14:15:00Z.
+</div>
+
+<div class="actions">
+<button class="btn btn-muted" id="clearJson">Clear JSON</button>
+<button class="btn btn-primary" id="importJson">Import matches</button>
+</div>
+
+<div id="importStatus" class="status"></div>
+
+</section>
+
+
+<!-- MATCH LIST -->
+
+<section class="panel">
+
+<div class="top">
+
+<div>
+<h2 style="margin:0">Selected matches</h2>
+<div class="sub" id="count"></div>
+</div>
+
+<button class="btn btn-primary" id="saveRepo">
+Save changes to GitHub
+</button>
+
+</div>
+
+<div id="matches">
+<div class="empty">Loading selected matches…</div>
+</div>
+
+<div class="note">
+All changes are local until you click Save changes to GitHub.
+Your fixtures are stored in data/selected.json.
+</div>
+
+</section>
+
 </main>
+
 <div id="toast" class="toast"></div>
+
+
 <script>
-const OWNER="livepagesmaster", REPO="football-worker", BRANCH="main", PATH="data/selected.json", TOKEN_KEY="gh_token_fw";
-let token=localStorage.getItem(TOKEN_KEY)||"", sha=null, matches=[], editId=null, dirty=false;
-const $=id=>document.getElementById(id);
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function toast(s){$("toast").textContent=s;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",3000);}
-function api(path){return `https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}`;}
-function decode64(s){const bytes=Uint8Array.from(atob(s.replace(/\n/g,"")),c=>c.charCodeAt(0));return new TextDecoder().decode(bytes);}
-function encode64(s){const bytes=new TextEncoder().encode(s);let bin="";bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin);}
-async function readFile(){const r=await fetch(`${api(PATH)}?ref=${BRANCH}&t=${Date.now()}`,{headers:{Authorization:`Bearer ${token}`,Accept:"application/vnd.github+json"}});if(!r.ok)throw Error(`Could not read selected.json (${r.status})`);const j=await r.json();sha=j.sha;const data=JSON.parse(decode64(j.content));matches=Array.isArray(data)?data:(data.matches||[]);render();}
-async function connect(){token=$("token").value.trim()||token;if(!token){$("lockError").textContent="Enter a GitHub token.";return;}$("unlock").disabled=true;$("unlock").textContent="Connecting…";try{const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}`,{headers:{Authorization:`Bearer ${token}`}});if(!r.ok)throw Error("Token cannot access this repository. Check repository Contents read/write permission.");localStorage.setItem(TOKEN_KEY,token);await readFile();$("lock").style.display="none";$("app").style.display="block";}catch(e){$("lockError").textContent=e.message;}finally{$("unlock").disabled=false;$("unlock").textContent="Connect repository";}}
-function slug(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"").slice(0,40)||"manual";}
-function toUtc(local){const m=local.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/);if(!m)throw Error("Enter a valid kickoff date and time.");const [_,y,mo,d,h,mi]=m;return new Date(Date.UTC(+y,+mo-1,+d,+h,+mi)-345*60000).toISOString().replace(".000Z","Z");}
-function toNepal(iso){if(!iso)return "";const d=new Date(iso);if(Number.isNaN(d.getTime()))return "";const n=new Date(d.getTime()+345*60000);return `${n.getUTCFullYear()}-${String(n.getUTCMonth()+1).padStart(2,"0")}-${String(n.getUTCDate()).padStart(2,"0")}T${String(n.getUTCHours()).padStart(2,"0")}:${String(n.getUTCMinutes()).padStart(2,"0")}`;}
-function manual(m){return m._manual===true||m.source==="manual";}
-function render(){const list=$("matches");$("count").textContent=`${matches.length} total fixture${matches.length===1?"":"s"} · ${matches.filter(manual).length} manual`;if(!matches.length){list.innerHTML='<div class="empty">No selected matches yet. Add your first match above.</div>';return;}list.innerHTML=matches.map((m,i)=>`<div class="match"><div><div class="teams">${esc(m.team1)} vs ${esc(m.team2)}</div><div class="meta">${esc(m.league||"Football")} · ${esc(m.start||"Kickoff not set")}</div></div><div style="display:flex;align-items:center;gap:8px"><span class="tag">${manual(m)?"MANUAL":"EXISTING"}</span>${manual(m)?`<button class="btn btn-muted" onclick="editMatch(${i})">Edit</button><button class="btn btn-danger" onclick="deleteMatch(${i})">Delete</button>`:""}</div></div>`).join("");}
-function resetForm(){$("team1").value="";$("team2").value="";$("league").value="";$("kickoff").value="";$("logo1").value="";$("logo2").value="";$("duration").value="2.2";editId=null;$("formTitle").textContent="Add a match";$("saveMatch").textContent="Add match";$("cancelEdit").style.display="none";}
-function addOrUpdate(){try{const team1=$("team1").value.trim(),team2=$("team2").value.trim(),league=$("league").value.trim();if(!team1||!team2||!league)throw Error("Home team, away team and league are required.");const start=toUtc($("kickoff").value);const duration=Math.max(.5,Math.min(8,Number($("duration").value)||2.2));if(editId!==null){const i=matches.findIndex(m=>String(m.event_id)===String(editId));if(i<0)throw Error("Match to edit was not found.");matches[i]={...matches[i],team1,team2,league,start,duration,team1_logo:$("logo1").value.trim(),team1_logo_fallback:$("logo1").value.trim(),team2_logo:$("logo2").value.trim(),team2_logo_fallback:$("logo2").value.trim(),slug:slug(team1),_manual:true,source:"manual"};}else{const event_id=Number(`${Date.now()}`);matches.push({team1,team2,team1_logo:$("logo1").value.trim(),team1_logo_fallback:$("logo1").value.trim(),team2_logo:$("logo2").value.trim(),team2_logo_fallback:$("logo2").value.trim(),league,league_id:null,league_country:"",start,duration,event_id,slug:slug(team1),_manual:true,source:"manual"});}dirty=true;render();resetForm();toast("Match updated locally — click Save changes to GitHub.");}catch(e){alert(e.message);}}
-window.editMatch=i=>{const m=matches[i];if(!manual(m))return;editId=m.event_id;$("team1").value=m.team1||"";$("team2").value=m.team2||"";$("league").value=m.league||"";$("kickoff").value=toNepal(m.start);$("logo1").value=m.team1_logo||"";$("logo2").value=m.team2_logo||"";$("duration").value=m.duration||2.2;$("formTitle").textContent="Edit match";$("saveMatch").textContent="Update match";$("cancelEdit").style.display="inline-block";window.scrollTo({top:0,behavior:"smooth"});};
-window.deleteMatch=i=>{const m=matches[i];if(!manual(m))return;if(!confirm(`Delete ${m.team1} vs ${m.team2}?`))return;matches.splice(i,1);dirty=true;render();toast("Match removed locally — save to GitHub to publish.");};
-async function save(){if(!dirty){toast("No unsaved changes.");return;}const btn=$("saveRepo");btn.disabled=true;btn.textContent="Saving…";try{const body={message:"Manage manual football matches",content:encode64(JSON.stringify({matches,updated_at:new Date().toISOString()},null,2)),branch:BRANCH,...(sha?{sha}:{})};const r=await fetch(api(PATH),{method:"PUT",headers:{Authorization:`Bearer ${token}`,Accept:"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw Error(j.message||`GitHub save failed (${r.status})`);sha=j.content?.sha||null;dirty=false;toast("Saved selected.json. Feed rebuild will run automatically.");}catch(e){alert(e.message);}finally{btn.disabled=false;btn.textContent="Save changes to GitHub";}}
-$("unlock").onclick=connect;$("token").addEventListener("keydown",e=>{if(e.key==="Enter")connect();});$("saveMatch").onclick=addOrUpdate;$("cancelEdit").onclick=resetForm;$("saveRepo").onclick=save;
-if(token){$("token").value=token;connect();}
+
+const OWNER = "livepagesmaster";
+const REPO = "football-worker";
+const BRANCH = "main";
+const PATH = "data/selected.json";
+const TOKEN_KEY = "gh_token_fw";
+
+let token = localStorage.getItem(TOKEN_KEY) || "";
+let sha = null;
+let matches = [];
+let editId = null;
+let dirty = false;
+
+const $ = id => document.getElementById(id);
+
+
+function esc(value){
+return String(value ?? "").replace(/[&<>"']/g, c => ({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
+}
+
+
+function toast(message){
+$("toast").textContent = message;
+$("toast").style.display = "block";
+
+setTimeout(()=>{
+$("toast").style.display = "none";
+},3000);
+}
+
+
+function api(path){
+return `https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}`;
+}
+
+
+function decode64(value){
+const bytes = Uint8Array.from(
+atob(value.replace(/\n/g,"")),
+c => c.charCodeAt(0)
+);
+
+return new TextDecoder().decode(bytes);
+}
+
+
+function encode64(value){
+const bytes = new TextEncoder().encode(value);
+let binary = "";
+
+bytes.forEach(b => binary += String.fromCharCode(b));
+
+return btoa(binary);
+}
+
+
+async function readFile(){
+
+const response = await fetch(
+`${api(PATH)}?ref=${BRANCH}&t=${Date.now()}`,
+{
+headers:{
+Authorization:`Bearer ${token}`,
+Accept:"application/vnd.github+json"
+}
+}
+);
+
+if(!response.ok){
+throw Error(`Could not read selected.json (${response.status})`);
+}
+
+const result = await response.json();
+
+sha = result.sha;
+
+const data = JSON.parse(decode64(result.content));
+
+matches = Array.isArray(data)
+? data
+: (data.matches || []);
+
+render();
+
+}
+
+
+async function connect(){
+
+token = $("token").value.trim() || token;
+
+if(!token){
+$("lockError").textContent = "Enter a GitHub token.";
+return;
+}
+
+$("unlock").disabled = true;
+$("unlock").textContent = "Connecting…";
+
+try{
+
+const response = await fetch(
+`https://api.github.com/repos/${OWNER}/${REPO}`,
+{
+headers:{
+Authorization:`Bearer ${token}`
+}
+}
+);
+
+if(!response.ok){
+throw Error("Token cannot access this repository. Check your GitHub permissions.");
+}
+
+localStorage.setItem(TOKEN_KEY,token);
+
+await readFile();
+
+$("lock").style.display = "none";
+$("app").style.display = "block";
+
+}catch(error){
+
+$("lockError").textContent = error.message;
+
+}finally{
+
+$("unlock").disabled = false;
+$("unlock").textContent = "Connect repository";
+
+}
+
+}
+
+
+function slug(value){
+return String(value || "")
+.toLowerCase()
+.replace(/[^a-z0-9]+/g,"")
+.slice(0,40) || "manual";
+}
+
+
+function toUtc(local){
+
+const match = local.match(
+/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/
+);
+
+if(!match){
+throw Error("Enter a valid kickoff date and time.");
+}
+
+const [_,year,month,day,hour,minute] = match;
+
+return new Date(
+Date.UTC(
++year,
++month-1,
++day,
++hour,
++minute
+) - 345*60000
+).toISOString().replace(".000Z","Z");
+
+}
+
+
+function toNepal(iso){
+
+if(!iso) return "";
+
+const date = new Date(iso);
+
+if(Number.isNaN(date.getTime())) return "";
+
+const nep = new Date(date.getTime() + 345*60000);
+
+return `${nep.getUTCFullYear()}-${String(nep.getUTCMonth()+1).padStart(2,"0")}-${String(nep.getUTCDate()).padStart(2,"0")}T${String(nep.getUTCHours()).padStart(2,"0")}:${String(nep.getUTCMinutes()).padStart(2,"0")}`;
+
+}
+
+
+function isManual(match){
+return match._manual === true || match.source === "manual";
+}
+
+
+function render(){
+
+const list = $("matches");
+
+$("count").textContent =
+`${matches.length} total fixtures · ${matches.filter(isManual).length} manual`;
+
+if(!matches.length){
+
+list.innerHTML = '<div class="empty">No selected matches yet. Add your first match above.</div>';
+
+return;
+
+}
+
+list.innerHTML = matches.map((match,index)=>`
+
+<div class="match">
+
+<div>
+<div class="teams">
+${esc(match.team1)} vs ${esc(match.team2)}
+</div>
+
+<div class="meta">
+${esc(match.league || "Football")} · ${esc(match.start || "Kickoff not set")}
+</div>
+</div>
+
+<div style="display:flex;align-items:center;gap:8px">
+
+<span class="tag">
+${isManual(match) ? "MANUAL" : "EXISTING"}
+</span>
+
+${isManual(match) ? `
+<button class="btn btn-muted" onclick="editMatch(${index})">Edit</button>
+<button class="btn btn-danger" onclick="deleteMatch(${index})">Delete</button>
+` : ""}
+
+</div>
+
+</div>
+
+`).join("");
+
+}
+
+
+function resetForm(){
+
+$("team1").value = "";
+$("team2").value = "";
+$("league").value = "";
+$("kickoff").value = "";
+$("logo1").value = "";
+$("logo2").value = "";
+$("duration").value = "2.2";
+
+editId = null;
+
+$("formTitle").textContent = "Add a match";
+$("saveMatch").textContent = "Add match";
+$("cancelEdit").style.display = "none";
+
+}
+
+
+function addOrUpdate(){
+
+try{
+
+const team1 = $("team1").value.trim();
+const team2 = $("team2").value.trim();
+const league = $("league").value.trim();
+
+if(!team1 || !team2 || !league){
+throw Error("Home team, away team and league are required.");
+}
+
+const start = toUtc($("kickoff").value);
+
+const duration = Math.max(
+0.5,
+Math.min(8,Number($("duration").value) || 2.2)
+);
+
+if(editId !== null){
+
+const index = matches.findIndex(
+m => String(m.event_id) === String(editId)
+);
+
+if(index < 0){
+throw Error("Match to edit was not found.");
+}
+
+matches[index] = {
+...matches[index],
+team1,
+team2,
+league,
+start,
+duration,
+team1_logo:$("logo1").value.trim(),
+team1_logo_fallback:$("logo1").value.trim(),
+team2_logo:$("logo2").value.trim(),
+team2_logo_fallback:$("logo2").value.trim(),
+slug:slug(team1),
+_manual:true,
+source:"manual"
+};
+
+}else{
+
+matches.push({
+
+team1,
+team2,
+
+team1_logo:$("logo1").value.trim(),
+team1_logo_fallback:$("logo1").value.trim(),
+
+team2_logo:$("logo2").value.trim(),
+team2_logo_fallback:$("logo2").value.trim(),
+
+league,
+league_id:null,
+league_country:"",
+
+start,
+duration,
+
+event_id:Date.now(),
+slug:slug(team1),
+
+_manual:true,
+source:"manual"
+
+});
+
+}
+
+dirty = true;
+
+render();
+resetForm();
+
+toast("Match added locally. Save to GitHub to publish.");
+
+}catch(error){
+
+alert(error.message);
+
+}
+
+}
+
+
+/* JSON IMPORT */
+
+function importJson(){
+
+try{
+
+const raw = $("jsonInput").value.trim();
+
+if(!raw){
+throw Error("Paste match JSON first.");
+}
+
+const parsed = JSON.parse(raw);
+
+let incoming = Array.isArray(parsed)
+? parsed
+: Array.isArray(parsed.matches)
+? parsed.matches
+: [parsed];
+
+if(!incoming.length){
+throw Error("No matches found in JSON.");
+}
+
+const imported = incoming.map((m,index)=>{
+
+if(!m || typeof m !== "object" || Array.isArray(m)){
+throw Error(`Match ${index+1} is not a valid JSON object.`);
+}
+
+const team1 = m.team1 || m.homeTeam || m.home_team;
+const team2 = m.team2 || m.awayTeam || m.away_team;
+
+const league = m.league || m.competition || "Football";
+
+const start = m.start || m.kickoff || m.date;
+
+if(!team1 || !team2 || !start){
+throw Error(`Match ${index+1}: team1, team2 and start are required.`);
+}
+
+const timestamp = Date.parse(start);
+
+if(Number.isNaN(timestamp)){
+throw Error(`Match ${index+1}: invalid start date.`);
+}
+
+return {
+
+team1,
+team2,
+
+team1_logo:
+m.team1_logo || m.homeLogo || m.home_logo || "",
+
+team1_logo_fallback:
+m.team1_logo_fallback || m.team1_logo || m.homeLogo || "",
+
+team2_logo:
+m.team2_logo || m.awayLogo || m.away_logo || "",
+
+team2_logo_fallback:
+m.team2_logo_fallback || m.team2_logo || m.awayLogo || "",
+
+league,
+
+league_id:m.league_id ?? null,
+
+league_country:m.league_country || "",
+
+start:new Date(timestamp).toISOString(),
+
+duration:Number(m.duration) || 2.2,
+
+event_id:m.event_id ?? m.id ?? Date.now()+index,
+
+slug:m.slug || slug(team1),
+
+_manual:true,
+source:"manual"
+
+};
+
+});
+
+// Append without deleting existing fixtures.
+
+matches.push(...imported);
+
+dirty = true;
+
+render();
+
+$("jsonInput").value = "";
+
+$("importStatus").textContent =
+`${imported.length} match(es) imported successfully.`;
+
+toast(`${imported.length} match(es) imported. Save to GitHub.`);
+
+}catch(error){
+
+$("importStatus").textContent = "Import failed: " + error.message;
+
+alert("JSON import failed: " + error.message);
+
+}
+
+}
+
+
+window.editMatch = index => {
+
+const match = matches[index];
+
+if(!isManual(match)) return;
+
+editId = match.event_id;
+
+$("team1").value = match.team1 || "";
+$("team2").value = match.team2 || "";
+$("league").value = match.league || "";
+$("kickoff").value = toNepal(match.start);
+
+$("logo1").value = match.team1_logo || "";
+$("logo2").value = match.team2_logo || "";
+
+$("duration").value = match.duration || 2.2;
+
+$("formTitle").textContent = "Edit match";
+$("saveMatch").textContent = "Update match";
+$("cancelEdit").style.display = "inline-block";
+
+window.scrollTo({top:0,behavior:"smooth"});
+
+};
+
+
+window.deleteMatch = index => {
+
+const match = matches[index];
+
+if(!isManual(match)) return;
+
+if(!confirm(`Delete ${match.team1} vs ${match.team2}?`)){
+return;
+}
+
+matches.splice(index,1);
+
+dirty = true;
+
+render();
+
+toast("Match removed locally. Save to GitHub to publish.");
+
+};
+
+
+/* SAVE TO GITHUB */
+
+async function save(){
+
+if(!dirty){
+toast("No unsaved changes.");
+return;
+}
+
+const button = $("saveRepo");
+
+button.disabled = true;
+button.textContent = "Saving…";
+
+try{
+
+const body = {
+
+message:"Manage manual football matches",
+
+content:encode64(
+JSON.stringify({
+matches,
+updated_at:new Date().toISOString()
+},null,2)
+),
+
+branch:BRANCH,
+
+...(sha ? {sha} : {})
+
+};
+
+const response = await fetch(api(PATH),{
+
+method:"PUT",
+
+headers:{
+Authorization:`Bearer ${token}`,
+Accept:"application/vnd.github+json",
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify(body)
+
+});
+
+const result = await response.json();
+
+if(!response.ok){
+throw Error(result.message || `GitHub save failed (${response.status})`);
+}
+
+sha = result.content?.sha || null;
+
+dirty = false;
+
+toast("Saved successfully to GitHub.");
+
+}catch(error){
+
+alert(error.message);
+
+}finally{
+
+button.disabled = false;
+button.textContent = "Save changes to GitHub";
+
+}
+
+}
+
+
+/* BUTTON EVENTS */
+
+$("unlock").onclick = connect;
+
+$("token").addEventListener("keydown",event=>{
+if(event.key === "Enter") connect();
+});
+
+$("saveMatch").onclick = addOrUpdate;
+
+$("cancelEdit").onclick = resetForm;
+
+$("saveRepo").onclick = save;
+
+$("importJson").onclick = importJson;
+
+$("clearJson").onclick = ()=>{
+$("jsonInput").value = "";
+$("importStatus").textContent = "";
+};
+
+
+/* AUTOMATIC CONNECTION IF TOKEN EXISTS */
+
+if(token){
+
+$("token").value = token;
+
+connect();
+
+}
+
 </script>
+
 </body>
 </html>
