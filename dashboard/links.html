@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,343 +6,759 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Link Manager</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f5f5f7; color: #222; padding: 20px; }
-  .wrap { max-width: 900px; margin: 0 auto; }
-  #lock { display: flex; align-items: center; justify-content: center; min-height: 80vh; }
-  #lock .box { background: #fff; border: 1px solid #e0e0e0; border-radius: 14px; padding: 32px; width: 100%; max-width: 400px; text-align: center; }
-  #lock input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 12px; }
-  #lock button { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 700; cursor: pointer; }
-  #lock .err { color: #b91c1c; font-size: 12px; margin-top: 10px; display: none; }
-
-  #app { display: none; }
-  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-  .topbar h1 { font-size: 22px; font-weight: 800; }
-  .btn-save { background: #16a34a; color: #fff; padding: 10px 20px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; }
-  .btn-save:disabled { opacity: 0.7; cursor: default; }
-
-  .tabs { display: flex; gap: 10px; margin-bottom: 16px; }
-  .tab { padding: 8px 16px; background: #fff; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; font-weight: 600; color: #555; }
-  .tab.active { background: #2563eb; color: #fff; border-color: #2563eb; }
-
-  .match-item { background: #fff; border: 1px solid #e0e0e0; border-radius: 10px; margin-bottom: 12px; overflow: hidden; }
-  .match-header { padding: 16px; background: #f9fafb; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 10px; }
-  .match-header .title-wrap { flex: 1; min-width: 0; }
-  .match-header h3 { font-size: 16px; margin: 0; }
-  .match-header .meta { font-size: 12px; color: #666; margin-top: 4px; }
-
-  .status-pill {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 4px 10px; border-radius: 20px;
-    font-size: 11px; font-weight: 700;
-    text-transform: uppercase; letter-spacing: .3px;
-    white-space: nowrap; flex-shrink: 0;
-  }
-  .status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
-  .status-red    { background: #fee2e2; color: #b91c1c; }
-  .status-red    .status-dot { background: #dc2626; }
-  .status-green  { background: #dcfce7; color: #15803d; }
-  .status-green  .status-dot { background: #16a34a; }
-  .status-blue   { background: #dbeafe; color: #1d4ed8; }
-  .status-blue   .status-dot { background: #2563eb; }
-  .status-orange { background: #ffedd5; color: #c2410c; }
-  .status-orange .status-dot { background: #ea580c; }
-
-  .match-body { padding: 16px; display: none; }
-  .match-item.open .match-body { display: block; }
-  .input-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
-  .input-group label { display: block; font-size: 12px; font-weight: 700; color: #555; margin-bottom: 6px; }
-  .input-group input { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; outline: none; font-family: inherit; }
-  .input-group input:focus { border-color: #2563eb; }
-  .common-box { margin-bottom: 20px; background: #eff6ff; padding: 12px; border-radius: 8px; border: 1px solid #bfdbfe; }
-  .common-box label { color: #1d4ed8; }
-
-  .empty { text-align: center; padding: 40px; color: #888; background: #fff; border-radius: 10px; border: 1px dashed #ccc; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f5f5f7;color:#222;padding:20px}
+.wrap{max-width:900px;margin:0 auto}
+#lock{display:flex;align-items:center;justify-content:center;min-height:80vh}
+#lock .box{background:#fff;border:1px solid #e0e0e0;border-radius:14px;padding:32px;width:100%;max-width:400px;text-align:center}
+#lock input{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;margin-bottom:12px}
+#lock button{width:100%;padding:12px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer}
+#lock .err{color:#b91c1c;font-size:12px;margin-top:10px;display:none}
+#app{display:none}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.topbar h1{font-size:22px;font-weight:800}
+.btn-save{background:#16a34a;color:#fff;padding:10px 20px;border:0;border-radius:8px;font-weight:700;cursor:pointer;font-size:14px}
+.btn-save:disabled{opacity:.7;cursor:default}
+.tabs{display:flex;gap:10px;margin-bottom:16px}
+.tab{padding:8px 16px;background:#fff;border:1px solid #ddd;border-radius:8px;cursor:pointer;font-weight:600;color:#555}
+.tab.active{background:#2563eb;color:#fff;border-color:#2563eb}
+.match-item{background:#fff;border:1px solid #e0e0e0;border-radius:10px;margin-bottom:12px;overflow:hidden}
+.match-header{padding:16px;background:#f9fafb;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:10px}
+.match-header .title-wrap{flex:1;min-width:0}
+.match-header h3{font-size:16px;margin:0;overflow-wrap:anywhere}
+.match-header .meta{font-size:12px;color:#666;margin-top:4px;overflow-wrap:anywhere}
+.status-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;flex-shrink:0}
+.status-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0}
+.status-green{background:#dcfce7;color:#15803d}
+.status-green .status-dot{background:#16a34a}
+.status-orange{background:#ffedd5;color:#c2410c}
+.status-orange .status-dot{background:#ea580c}
+.match-body{padding:16px;display:none}
+.match-item.open .match-body{display:block}
+.input-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.input-group label{display:block;font-size:12px;font-weight:700;color:#555;margin-bottom:6px}
+.input-group input{width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:6px;font-size:13px;outline:none;font-family:inherit}
+.input-group input:focus{border-color:#2563eb}
+.empty{text-align:center;padding:40px;color:#888;background:#fff;border-radius:10px;border:1px dashed #ccc}
+.notice{padding:12px 14px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;color:#1d4ed8;margin-bottom:16px;font-size:13px}
+.error{background:#fef2f2;border-color:#fecaca;color:#b91c1c}
+@media(max-width:600px){
+ body{padding:12px}
+ .topbar{align-items:flex-start;flex-direction:column}
+ .btn-save{width:100%}
+ .tabs{gap:6px}
+ .tab{flex:1;text-align:center;padding:9px 5px;font-size:13px}
+ .match-header{padding:12px}
+}
 </style>
 </head>
 <body>
 
 <div id="lock">
-  <div class="box">
-    <h1>Link Manager</h1>
-    <p style="margin-bottom:20px; color:#666; font-size:14px;">Enter token to unlock</p>
-    <input type="password" id="tokenInput" placeholder="ghp_...">
-    <button id="unlockBtn">Unlock</button>
-    <div class="err" id="lockErr"></div>
-  </div>
+ <div class="box">
+  <h1>Link Manager</h1>
+  <p style="margin:0 0 20px;color:#666;font-size:14px">Enter token to unlock</p>
+  <input type="password" id="tokenInput" placeholder="GitHub token">
+  <button id="unlockBtn">Unlock</button>
+  <div class="err" id="lockErr"></div>
+ </div>
 </div>
 
 <div id="app" class="wrap">
-  <div class="topbar">
-    <h1>Manage Stream Links</h1>
-    <button class="btn-save" id="saveBtn">Save to Cloudflare</button>
-  </div>
+ <div class="topbar">
+  <h1>Manage Stream Links</h1>
+  <button class="btn-save" id="saveBtn" disabled>Loading...</button>
+ </div>
 
-  <div class="tabs">
-    <div class="tab active" onclick="switchTab('football')">Football</div>
-    <div class="tab" onclick="switchTab('cricket')">Cricket</div>
-    <div class="tab" onclick="switchTab('others')">Others</div>
-  </div>
+ <div class="tabs">
+  <div class="tab active" data-tab="football">Football</div>
+  <div class="tab" data-tab="cricket">Cricket</div>
+  <div class="tab" data-tab="others">Others</div>
+ </div>
 
-  <div id="matchesList"></div>
+ <div id="matchesList">
+  <div class="empty">Loading matches...</div>
+ </div>
 </div>
 
 <script>
+"use strict";
+
 const EXPECTED_REPO_NAME = "football-worker";
 const TOKEN_KEY = "gh_token_fw";
-const ENV_KEY   = "links_env_v1";
+const ENV_KEY = "links_env_v1";
 
 const FEEDS = {
-    football: 'https://football-feed.pages.dev/matchfeed.json',
-    cricket: 'https://live-pages-be0.pages.dev/cricket-feed.json',
-    others: 'https://live-pages-be0.pages.dev/other-feed.json'
+ cricket: "https://live-pages-be0.pages.dev/cricket-feed.json",
+ others: "https://live-pages-be0.pages.dev/other-feed.json"
 };
-const LINKS_URL = 'https://football-feed.pages.dev/links.json';
 
-let activeMatches = { football: [], cricket: [], others: [] };
-let feedOk = { football: false, cricket: false, others: false };
-let currentLinks = {};
-let currentTab = 'football';
-let matchIdMap = new Map();
+const LINK_LABELS = [
+ "Smooth",
+ "HD",
+ "Link 1",
+ "Link 2",
+ "Link 3",
+ "Link 4",
+ "Link 5",
+ "Link 6",
+ "Link 7"
+];
+
 let GITHUB = null;
+let currentLinks = {};
+let activeMatches = {football:[],cricket:[],others:[]};
+let currentTab = "football";
 let isSaving = false;
+let dataLoaded = false;
+let fileSha = null;
+let loadErrors = {};
 
-function getToken() { return localStorage.getItem(TOKEN_KEY); }
-function getEnv() { try { const raw = localStorage.getItem(ENV_KEY); return raw ? JSON.parse(raw) : null; } catch { return null; } }
-function setEnv(o) { localStorage.setItem(ENV_KEY, JSON.stringify(o)); }
-function clearEnv() { localStorage.removeItem(ENV_KEY); clearToken(); }
-function clearToken() { localStorage.removeItem(TOKEN_KEY); }
-function apiBase() { return `https://api.github.com/repos/${GITHUB.owner}/${GITHUB.repo}/contents/`; }
+const $ = id => document.getElementById(id);
 
-function hashStr(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return (h>>>0).toString(36).slice(0,5);}
-function getBaseMatchId(m){ if(m.id) return String(m.id); const fw=(m.team1?.name||'match').split(' ')[0].toLowerCase().replace(/[^a-z0-9]/g,''); return fw||'match'; }
-function getMatchSignature(m){ return [m.team1?.name||'',m.team2?.name||'',m.time||'',m.league||'',m.type||''].join('|'); }
-function assignUniqueIds(){
-    matchIdMap=new Map(); const used=new Set();
-    Object.keys(activeMatches).forEach(tab=>{
-        activeMatches[tab].forEach(m=>{
-            const base=getBaseMatchId(m); let cand=base;
-            if(used.has(cand)){
-                const suf=hashStr(getMatchSignature(m)); cand=`${base}-${suf}`;
-                let n=2; while(used.has(cand)){ cand=`${base}-${suf}-${n}`; n++; }
-            }
-            used.add(cand); matchIdMap.set(m,cand);
-        });
-    });
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
 }
-function getUniqueMatchId(m){ return matchIdMap.get(m)||getBaseMatchId(m); }
 
-async function ghFetch(url,token){ return fetch(url,{headers:{Authorization:`Bearer ${token}`}}); }
+function getToken(){
+ return localStorage.getItem(TOKEN_KEY);
+}
+
+function getEnv(){
+ try{
+  const raw = localStorage.getItem(ENV_KEY);
+  return raw ? JSON.parse(raw) : null;
+ }catch{return null;}
+}
+
+function setEnv(value){
+ localStorage.setItem(ENV_KEY,JSON.stringify(value));
+}
+
+function clearToken(){
+ localStorage.removeItem(TOKEN_KEY);
+}
+
+function clearEnv(){
+ localStorage.removeItem(ENV_KEY);
+ clearToken();
+}
+
+function apiBase(){
+ return `https://api.github.com/repos/${encodeURIComponent(GITHUB.owner)}/${encodeURIComponent(GITHUB.repo)}/contents/`;
+}
+
+function githubHeaders(){
+ return {
+  Authorization:`Bearer ${GITHUB.token}`,
+  Accept:"application/vnd.github+json"
+ };
+}
+
+async function ghFetch(url,token){
+ return fetch(url,{
+  headers:{
+   Authorization:`Bearer ${token}`,
+   Accept:"application/vnd.github+json"
+  }
+ });
+}
+
 async function discoverRepo(token){
-    const uRes=await ghFetch("https://api.github.com/user",token); if(!uRes.ok) return null;
-    const user=await uRes.json(); const owner=user.login;
-    const rRes=await ghFetch(`https://api.github.com/user/repos?per_page=100&type=owner`,token); if(!rRes.ok) return null;
-    const repos=await rRes.json(); if(!Array.isArray(repos)) return null;
-    const match=repos.find(r=>r&&r.name===EXPECTED_REPO_NAME); if(!match) return null;
-    return { owner, repo: match.name, branch: match.default_branch||"main", token };
+ try{
+  const uRes = await ghFetch("https://api.github.com/user",token);
+  if(!uRes.ok) return null;
+
+  const user = await uRes.json();
+  const owner = user.login;
+
+  const rRes = await ghFetch(
+   "https://api.github.com/user/repos?per_page=100&type=owner",
+   token
+  );
+
+  if(!rRes.ok) return null;
+
+  const repos = await rRes.json();
+  if(!Array.isArray(repos)) return null;
+
+  const match = repos.find(r=>r && r.name===EXPECTED_REPO_NAME);
+  if(!match) return null;
+
+  return {
+   owner,
+   repo:match.name,
+   branch:match.default_branch || "main",
+   token
+  };
+ }catch(e){
+  console.error(e);
+  return null;
+ }
 }
+
 async function unlock(){
-    const token=document.getElementById("tokenInput").value.trim();
-    const errEl=document.getElementById("lockErr"); errEl.style.display="none";
-    if(!token){ errEl.textContent="Token is required."; errEl.style.display="block"; return; }
-    const btn=document.getElementById("unlockBtn"); btn.disabled=true; btn.textContent="Checking…";
-    const env=await discoverRepo(token);
-    btn.disabled=false; btn.textContent="Unlock";
-    if(!env){ errEl.textContent="Token can't access the expected repo."; errEl.style.display="block"; return; }
-    GITHUB=env; setEnv(env); localStorage.setItem(TOKEN_KEY,token); showApp();
+ const token = $("tokenInput").value.trim();
+ const err = $("lockErr");
+
+ err.style.display = "none";
+
+ if(!token){
+  err.textContent = "Token is required.";
+  err.style.display = "block";
+  return;
+ }
+
+ const btn = $("unlockBtn");
+ btn.disabled = true;
+ btn.textContent = "Checking...";
+
+ const env = await discoverRepo(token);
+
+ btn.disabled = false;
+ btn.textContent = "Unlock";
+
+ if(!env){
+  err.textContent = "Token cannot access the football-worker repository. Check your token permissions.";
+  err.style.display = "block";
+  return;
+ }
+
+ GITHUB = env;
+ setEnv(env);
+ localStorage.setItem(TOKEN_KEY,token);
+ showApp();
 }
-document.getElementById("unlockBtn").onclick=unlock;
-document.getElementById("tokenInput").addEventListener("keydown",e=>{ if(e.key==="Enter") unlock(); });
-function showApp(){ document.getElementById("lock").style.display="none"; document.getElementById("app").style.display="block"; loadData(); }
+
+$("unlockBtn").addEventListener("click",unlock);
+$("tokenInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter") unlock();
+});
+
+function showApp(){
+ $("lock").style.display = "none";
+ $("app").style.display = "block";
+ loadData();
+}
+
+/* Decode GitHub's base64 file content safely. */
+function decodeBase64UTF8(value){
+ const binary = atob(value.replace(/\s/g,""));
+ const bytes = Uint8Array.from(binary,c=>c.charCodeAt(0));
+ return new TextDecoder("utf-8").decode(bytes);
+}
+
+/* Read a file directly from the repository. */
+async function readGitHubFile(path){
+ const url = `${apiBase()}${path}?ref=${encodeURIComponent(GITHUB.branch)}`;
+ const res = await fetch(url,{headers:githubHeaders()});
+
+ if(res.status===404){
+  return {missing:true,data:null,sha:null};
+ }
+
+ if(!res.ok){
+  throw new Error(`GitHub could not read ${path} (HTTP ${res.status}).`);
+ }
+
+ const file = await res.json();
+
+ if(!file.content){
+  throw new Error(`${path} has no readable content.`);
+ }
+
+ return {
+  missing:false,
+  data:JSON.parse(decodeBase64UTF8(file.content)),
+  sha:file.sha
+ };
+}
+
+/*
+ * EXACT FOOTBALL ID GENERATION FROM build_feed.py.
+ * The order of selected.json matches is important.
+ */
+function generateFootballMatches(selected){
+ const matches = selected.matches;
+ if(!Array.isArray(matches)){
+  throw new Error("data/selected.json does not contain a matches array.");
+ }
+
+ const used = new Set();
+
+ return matches.map(m=>{
+  const team1 = String(m.team1 || "match").trim();
+  let firstWord = team1 ? team1.split(/\s+/)[0].toLowerCase() : "match";
+  firstWord = firstWord.replace(/[^a-z0-9]/g,"");
+
+  if(!firstWord) firstWord = "match";
+
+  let matchId = firstWord;
+  let counter = 1;
+
+  while(used.has(matchId)){
+   counter++;
+   matchId = `${firstWord}-${counter}`;
+  }
+
+  used.add(matchId);
+
+  return {
+   id:matchId,
+   team1:{name:m.team1 || "TBD"},
+   team2:{name:m.team2 || "TBD"},
+   type:m.league || "Football",
+   time:m.start || "",
+   _original:m
+  };
+ });
+}
+
+/* Other feeds keep their existing IDs where available. */
+function generateOtherMatches(data,source){
+ const list = Array.isArray(data?.matches) ? data.matches : [];
+ const used = new Set();
+
+ return list.map((m,index)=>{
+  let id = String(m.id || "").trim();
+
+  if(!id){
+   const name = m.team1?.name || m.team1 || m.name || "match";
+   id = String(name).trim().split(/\s+/)[0].toLowerCase().replace(/[^a-z0-9]/g,"") || "match";
+  }
+
+  const base = id;
+  let counter = 1;
+
+  while(used.has(id)){
+   counter++;
+   id = `${base}-${counter}`;
+  }
+
+  used.add(id);
+
+  return {
+   ...m,
+   id,
+   _source:source,
+   team1:typeof m.team1==="object" ? m.team1 : {name:m.team1 || "TBD"},
+   team2:typeof m.team2==="object" ? m.team2 : {name:m.team2 || "TBD"}
+  };
+ });
+}
+
+async function fetchPublishedFeed(url){
+ const res = await fetch(url+"?t="+Date.now());
+ if(!res.ok) throw new Error(`Feed returned HTTP ${res.status}`);
+ const data = await res.json();
+
+ if(!data || !Array.isArray(data.matches)){
+  throw new Error("Feed has an invalid matches format.");
+ }
+
+ return data;
+}
 
 async function loadData(){
-    try{
-        const [fb,cr,ot,linksRes]=await Promise.all([
-            fetch(FEEDS.football+"?t="+Date.now()).then(r=>r.json()).catch(()=>null),
-            fetch(FEEDS.cricket+"?t="+Date.now()).then(r=>r.json()).catch(()=>null),
-            fetch(FEEDS.others+"?t="+Date.now()).then(r=>r.json()).catch(()=>null),
-            fetch(LINKS_URL+"?t="+Date.now()).catch(()=>null)
-        ]);
+ dataLoaded = false;
+ $("saveBtn").disabled = true;
+ $("saveBtn").textContent = "Loading...";
+ $("matchesList").innerHTML = '<div class="empty">Loading matches and links from GitHub...</div>';
 
-        if(!linksRes || !linksRes.ok){
-            document.getElementById("matchesList").innerHTML='<div class="empty">Could not load links.json — reload the page before saving.</div>';
-            return;
-        }
-        currentLinks = await linksRes.json();
-        if(!currentLinks || typeof currentLinks !== "object") currentLinks = {};
+ try{
+  /*
+   * Football source is selected.json, not the published matchfeed.
+   * Links are read directly from the same GitHub repository.
+   */
+  const [selectedFile,linksFile,cricketResult,othersResult] = await Promise.all([
+   readGitHubFile("data/selected.json"),
+   readGitHubFile("data/links.json"),
+   fetchPublishedFeed(FEEDS.cricket).then(data=>({data})).catch(error=>({error})),
+   fetchPublishedFeed(FEEDS.others).then(data=>({data})).catch(error=>({error}))
+  ]);
 
-        feedOk.football = !!(fb && Array.isArray(fb.matches));
-        feedOk.cricket  = !!(cr && Array.isArray(cr.matches));
-        feedOk.others   = !!(ot && Array.isArray(ot.matches));
+  if(selectedFile.missing){
+   throw new Error("data/selected.json was not found in your repository.");
+  }
 
-        activeMatches.football = feedOk.football ? fb.matches : [];
-        activeMatches.cricket  = feedOk.cricket  ? cr.matches : [];
-        activeMatches.others   = feedOk.others   ? ot.matches : [];
+  if(!selectedFile.data){
+   throw new Error("Could not read data/selected.json.");
+  }
 
-        assignUniqueIds(); renderList();
-    }catch(e){ console.error(e); document.getElementById("matchesList").innerHTML='<div class="empty">Failed to load matches.</div>'; }
+  activeMatches.football = generateFootballMatches(selectedFile.data);
+
+  if(linksFile.missing){
+   currentLinks = {};
+   fileSha = null;
+  }else{
+   currentLinks = linksFile.data;
+   fileSha = linksFile.sha;
+
+   if(!currentLinks || typeof currentLinks!=="object" || Array.isArray(currentLinks)){
+    throw new Error("data/links.json must contain a JSON object.");
+   }
+  }
+
+  loadErrors = {};
+
+  if(cricketResult.error){
+   activeMatches.cricket = [];
+   loadErrors.cricket = cricketResult.error.message;
+  }else{
+   activeMatches.cricket = generateOtherMatches(cricketResult.data,"cricket");
+  }
+
+  if(othersResult.error){
+   activeMatches.others = [];
+   loadErrors.others = othersResult.error.message;
+  }else{
+   activeMatches.others = generateOtherMatches(othersResult.data,"others");
+  }
+
+  dataLoaded = true;
+  $("saveBtn").disabled = false;
+  $("saveBtn").textContent = "Save to GitHub";
+
+  renderList();
+
+ }catch(error){
+  console.error(error);
+  $("matchesList").innerHTML =
+   `<div class="empty error">${escapeHTML(error.message || "Failed to load data.")}<br><br>Nothing has been saved. Check your GitHub token and repository files, then reload.</div>`;
+  $("saveBtn").textContent = "Load failed";
+  $("saveBtn").disabled = true;
+ }
 }
+
 function switchTab(tab){
-    currentTab=tab;
-    document.querySelectorAll('.tab').forEach((el,i)=>el.classList.toggle('active',['football','cricket','others'][i]===tab));
-    renderList();
+ currentTab = tab;
+
+ document.querySelectorAll(".tab").forEach(el=>{
+  el.classList.toggle("active",el.dataset.tab===tab);
+ });
+
+ renderList();
 }
 
-function detectLinkType(url){ if(!url) return 'redirect'; const u=url.toLowerCase(); if(u.includes('.m3u8')) return 'hls'; if(u.includes('<iframe')||u.includes('embed')||u.includes('player')||u.includes('streamtape')) return 'iframe'; return 'redirect'; }
-function isPpv(url,type){ const u=String(url||'').toLowerCase(); if(u.includes('taifood-blog.asia')) return true; if(u.includes('ppvservices')||u.includes('ppv.st')) return true; if(type==='iframe') return true; return false; }
-function isCola(url,type){ const u=String(url||'').toLowerCase(); if(u.includes('colatv')) return true; if((type==='redirect'||type==='hls')&&!isPpv(u,type)) return true; return false; }
-function classifyLinks(mid){
-    const saved=currentLinks[mid]||{};
-    const items=[];
-    for(let i=1;i<=9;i++){ const v=saved[`link${i}`]; if(!v) continue; const u=typeof v==='string'?v:(v.url||''); if(u) items.push({url:u,type:v.type||detectLinkType(u)}); }
-    const c=saved.common; const cu=c?(typeof c==='string'?c:(c.url||'')):''; if(cu) items.push({url:cu,type:c.type||detectLinkType(cu)});
-    if(!items.length) return 'red';
-    let hc=false,hp=false;
-    items.forEach(e=>{ if(isCola(e.url,e.type)) hc=true; if(isPpv(e.url,e.type)) hp=true; });
-    if(hc&&hp) return 'green'; if(hp) return 'blue'; if(hc) return 'orange'; return 'red';
+document.querySelectorAll(".tab").forEach(el=>{
+ el.addEventListener("click",()=>switchTab(el.dataset.tab));
+});
+
+/* Determine the link type without classifying providers. */
+function detectLinkType(url){
+ const value = String(url || "").trim().toLowerCase();
+ return value.includes(".m3u8") ? "hls" : "redirect";
 }
-function statusPill(kind){
-    const m={red:{c:'status-red',l:'Empty'},green:{c:'status-green',l:'Cola + PPV'},blue:{c:'status-blue',l:'PPV only'},orange:{c:'status-orange',l:'Cola only'}}[kind]||{c:'status-red',l:'Empty'};
-    return `<span class="status-pill ${m.c}"><span class="status-dot"></span>${m.l}</span>`;
+
+function getSlotUrl(value){
+ if(typeof value==="string") return value;
+ if(value && typeof value==="object") return value.url || "";
+ return "";
+}
+
+function countLinks(mid){
+ const saved = currentLinks[mid] || {};
+ let count = 0;
+
+ for(let i=1;i<=9;i++){
+  if(getSlotUrl(saved[`link${i}`]).trim()) count++;
+ }
+
+ return count;
+}
+
+function getStatusPill(mid){
+ const count = countLinks(mid);
+
+ if(count===0){
+  return '<span class="status-pill status-orange"><span class="status-dot"></span>No links</span>';
+ }
+
+ return `<span class="status-pill status-green"><span class="status-dot"></span>${count} / 9 links</span>`;
+}
+
+function getMatchName(match,which){
+ const team = match[which];
+ if(team && typeof team==="object") return team.name || "TBD";
+ return team || "TBD";
 }
 
 function renderList(){
-    const container=document.getElementById("matchesList");
-    const matches=activeMatches[currentTab];
-    if(matches.length===0){ container.innerHTML=`<div class="empty">No ${currentTab} matches on widget right now.</div>`; return; }
-    const isFootball=currentTab==='football';
-    const slotCount = isFootball ? 9 : 7;
+ const container = $("matchesList");
+ const matches = activeMatches[currentTab];
 
-    container.innerHTML=matches.map(m=>{
-        const matchId=getUniqueMatchId(m); const safeId=matchId.replace(/[^a-zA-Z0-9]/g,'');
-        const saved=currentLinks[matchId]||{};
-        const pillHtml = isFootball ? statusPill(classifyLinks(matchId)) : '';
+ if(loadErrors[currentTab]){
+  container.innerHTML =
+   `<div class="empty error">Could not load ${escapeHTML(currentTab)} feed: ${escapeHTML(loadErrors[currentTab])}</div>`;
+  return;
+ }
 
-        let rows='';
-        for(let i=1;i<=slotCount;i++){
-            const lo=saved[`link${i}`]||{url:''};
-            const lUrl=typeof lo==='string'?lo:(lo.url||'');
-            rows+=`<div class="input-group">
-                <label>Link ${i}</label>
-                <input type="text" id="link${i}-${safeId}" data-mid="${matchId}" data-slot="link${i}"
-                       value="${lUrl}" placeholder="Paste link here"
-                       oninput="onInputChange(this)">
-            </div>`;
-        }
-        const commonUrl=saved.common?.url||(typeof saved.common==='string'?saved.common:'');
+ if(!matches || matches.length===0){
+  container.innerHTML =
+   `<div class="empty">No ${escapeHTML(currentTab)} matches found.</div>`;
+  return;
+ }
 
-        return `<div class="match-item" id="card-${safeId}" data-mid="${matchId}">
-            <div class="match-header" onclick="toggleItem('${safeId}')">
-                <div class="title-wrap">
-                    <h3>${m.team1.name} vs ${m.team2.name}</h3>
-                    <div class="meta">${m.type||m.league} · ${m.time} (ID: ${matchId})</div>
-                </div>
-                ${pillHtml}
-                <span>▼</span>
-            </div>
-            <div class="match-body">
-                <div class="common-box">
-                    <div class="input-group">
-                        <label>Common Link (Overrides all ${slotCount} links below)</label>
-                        <input type="text" id="common-${safeId}" data-mid="${matchId}" data-slot="common"
-                               value="${commonUrl}" placeholder="Paste common link here..."
-                               oninput="onInputChange(this)">
-                    </div>
-                </div>
-                <div class="input-grid">${rows}</div>
-            </div>
-        </div>`;
-    }).join("");
+ const isFootball = currentTab==="football";
+ const slotCount = isFootball ? 9 : 7;
+
+ container.innerHTML = matches.map((m,index)=>{
+  const mid = String(m.id);
+  const saved = currentLinks[mid] || {};
+  const cardId = `match-card-${currentTab}-${index}`;
+
+  let rows = "";
+
+  for(let i=1;i<=slotCount;i++){
+   const key = `link${i}`;
+   const value = getSlotUrl(saved[key]);
+
+   const label = isFootball ? LINK_LABELS[i-1] : `Link ${i}`;
+
+   rows += `
+    <div class="input-group">
+     <label>${escapeHTML(label)}</label>
+     <input
+      type="text"
+      autocomplete="off"
+      spellcheck="false"
+      data-mid="${escapeHTML(mid)}"
+      data-slot="${key}"
+      value="${escapeHTML(value)}"
+      placeholder="Paste streaming URL here">
+    </div>`;
+  }
+
+  const team1 = getMatchName(m,"team1");
+  const team2 = getMatchName(m,"team2");
+  const league = m.type || m.league || currentTab;
+  const time = m.time || "";
+
+  return `
+   <div class="match-item" id="${cardId}">
+    <div class="match-header" data-toggle="${cardId}">
+     <div class="title-wrap">
+      <h3>${escapeHTML(team1)} vs ${escapeHTML(team2)}</h3>
+      <div class="meta">${escapeHTML(league)} · ${escapeHTML(time)} · ID: ${escapeHTML(mid)}</div>
+     </div>
+     ${getStatusPill(mid)}
+     <span>▼</span>
+    </div>
+    <div class="match-body">
+     <div class="input-grid">${rows}</div>
+    </div>
+   </div>`;
+ }).join("");
 }
-window.toggleItem=function(safeId){ document.getElementById(`card-${safeId}`).classList.toggle('open'); };
-window.onInputChange=function(input){
-    const mid=input.dataset.mid, slot=input.dataset.slot, url=input.value.trim();
-    if(!currentLinks[mid]) currentLinks[mid]={};
 
-    if(url) currentLinks[mid][slot]={type:detectLinkType(url),url};
-    else { if(slot==='common') currentLinks[mid][slot]=null; else delete currentLinks[mid][slot]; }
+/* Expand/collapse match cards and handle inputs. */
+$("matchesList").addEventListener("click",event=>{
+ const header = event.target.closest("[data-toggle]");
+ if(!header) return;
 
-    if(currentTab!=='football') return;
-    const safeId=mid.replace(/[^a-zA-Z0-9]/g,'');
-    const card=document.getElementById(`card-${safeId}`);
-    if(!card) return;
-    const pill=card.querySelector('.status-pill');
-    if(pill){ const tmp=document.createElement('div'); tmp.innerHTML=statusPill(classifyLinks(mid)); pill.replaceWith(tmp.firstChild); }
-};
+ const card = $(header.dataset.toggle);
+ if(card) card.classList.toggle("open");
+});
 
-document.getElementById("saveBtn").onclick=async()=>{
-    if(!GITHUB||isSaving) return;
-    isSaving=true;
-    const btn=document.getElementById("saveBtn");
-    btn.textContent="Saving..."; btn.disabled=true;
+$("matchesList").addEventListener("input",event=>{
+ const input = event.target;
 
-    const allMatches=[...activeMatches.football,...activeMatches.cricket,...activeMatches.others];
-    allMatches.forEach(m=>{
-        const mid=getUniqueMatchId(m); const safeId=mid.replace(/[^a-zA-Z0-9]/g,'');
-        if(!document.getElementById(`common-${safeId}`)) return;
-        if(!currentLinks[mid]) currentLinks[mid]={};
+ if(!input.matches("input[data-mid][data-slot]")) return;
 
-        let source = null;
-        if (activeMatches.football.includes(m)) source = 'football';
-        else if (activeMatches.cricket.includes(m)) source = 'cricket';
-        else if (activeMatches.others.includes(m)) source = 'others';
+ const mid = input.dataset.mid;
+ const slot = input.dataset.slot;
+ const url = input.value.trim();
 
-        if (source) currentLinks[mid]._source = source;
+ if(!currentLinks[mid]) currentLinks[mid] = {};
 
-        const c=document.getElementById(`common-${safeId}`).value.trim();
-        currentLinks[mid].common=c?{type:detectLinkType(c),url:c}:null;
-        for(let i=1;i<=9;i++){
-            const el=document.getElementById(`link${i}-${safeId}`);
-            if(!el) continue;
-            const url=el.value.trim();
-            if(url) currentLinks[mid][`link${i}`]={type:detectLinkType(url),url};
-            else delete currentLinks[mid][`link${i}`];
-        }
-    });
+ if(url){
+  currentLinks[mid][slot] = {
+   type:detectLinkType(url),
+   url
+  };
+ }else{
+  delete currentLinks[mid][slot];
+ }
 
-    // CLEANUP — FOOTBALL ONLY.
-    // Cricket / other / untagged / manual entries are NEVER deleted here.
-    const footballIds = new Set(activeMatches.football.map(m => getUniqueMatchId(m)));
-    Object.keys(currentLinks).forEach(k => {
-        const entry = currentLinks[k] || {};
-        if (entry._source === 'football' && !footballIds.has(k)) {
-            delete currentLinks[k];
-        }
-    });
+ /* Update only the card's link count. */
+ const card = input.closest(".match-item");
+ if(card){
+  const oldPill = card.querySelector(".status-pill");
+  if(oldPill){
+   const tmp = document.createElement("div");
+   tmp.innerHTML = getStatusPill(mid);
+   oldPill.replaceWith(tmp.firstElementChild);
+  }
+ }
+});
 
-    try{
-        const token=GITHUB.token;
-        const content=btoa(unescape(encodeURIComponent(JSON.stringify(currentLinks,null,2))));
-        const filePath="data/links.json";
+/* Save the entire links object without deleting unrelated entries. */
+async function saveLinks(){
+ if(!GITHUB || !dataLoaded || isSaving) return;
 
-        const getRes=await fetch(`${apiBase()}${filePath}?ref=${GITHUB.branch}`,{headers:{Authorization:`Bearer ${token}`}});
-        let sha; if(getRes.ok){ const j=await getRes.json(); sha=j.sha; }
+ isSaving = true;
 
-        const putRes=await fetch(`${apiBase()}${filePath}`,{
-            method:"PUT",
-            headers:{Authorization:`Bearer ${token}`,"Content-Type":"application/json"},
-            body:JSON.stringify({message:"Update stream links",content,branch:GITHUB.branch,sha})
-        });
+ const btn = $("saveBtn");
+ btn.disabled = true;
+ btn.textContent = "Saving...";
 
-        if(putRes.ok){
-            btn.textContent="Saved!";
-            setTimeout(()=>{ btn.textContent="Save to Cloudflare"; btn.disabled=false; }, 1200);
-        } else {
-            alert("Failed to save links.");
-            btn.textContent="Save to Cloudflare"; btn.disabled=false;
-        }
-    }catch(e){ console.error(e); alert("Network error."); btn.textContent="Save to Cloudflare"; btn.disabled=false; }
-    finally{ isSaving=false; }
-};
+ try{
+  /*
+   * Read the latest file before saving.
+   * This protects against accidentally overwriting a newer version.
+   */
+  const latest = await readGitHubFile("data/links.json");
 
-(async function boot(){
-    const savedEnv=getEnv();
-    const savedToken=getToken();
-    if(savedEnv&&savedEnv.owner&&savedEnv.repo&&savedEnv.token){
-        const ok=(await ghFetch(`https://api.github.com/repos/${savedEnv.owner}/${savedEnv.repo}`,savedEnv.token)).ok;
-        if(ok){ GITHUB=savedEnv; showApp(); return; } clearEnv();
+  let latestLinks = {};
+
+  if(!latest.missing){
+   latestLinks = latest.data;
+
+   if(!latestLinks || typeof latestLinks!=="object" || Array.isArray(latestLinks)){
+    throw new Error("The existing links.json is not a valid JSON object.");
+   }
+  }
+
+  /*
+   * Merge current edits into the latest file.
+   * Existing unrelated entries and old match links are preserved.
+   */
+  const merged = {...latestLinks};
+
+  Object.keys(currentLinks).forEach(mid=>{
+   const entry = currentLinks[mid];
+
+   if(entry && typeof entry==="object"){
+    merged[mid] = {...(merged[mid] || {}),...entry};
+   }
+  });
+
+  /*
+   * Remove empty link slots only for displayed matches.
+   * Do not delete any other match entries.
+   */
+  const displayedMatches = [
+   ...activeMatches.football,
+   ...activeMatches.cricket,
+   ...activeMatches.others
+  ];
+
+  displayedMatches.forEach(match=>{
+   const mid = String(match.id);
+   const entry = merged[mid];
+
+   if(!entry) return;
+
+   const count = currentTab==="football" ? 9 : 9;
+
+   for(let i=1;i<=count;i++){
+    const key = `link${i}`;
+    const url = getSlotUrl(entry[key]);
+
+    if(!url.trim()){
+     delete entry[key];
+    }else{
+     entry[key] = {
+      type:detectLinkType(url),
+      url:url.trim()
+     };
     }
-    if(savedToken){ const env=await discoverRepo(savedToken); if(env){ GITHUB=env; setEnv(env); showApp(); return; } clearToken(); }
+   }
+  });
+
+  const content = btoa(unescape(encodeURIComponent(
+   JSON.stringify(merged,null,2)
+  )));
+
+  const body = {
+   message:"Update stream links",
+   content,
+   branch:GITHUB.branch
+  };
+
+  if(latest.sha){
+   body.sha = latest.sha;
+  }
+
+  const putRes = await fetch(apiBase()+"data/links.json",{
+   method:"PUT",
+   headers:{
+    ...githubHeaders(),
+    "Content-Type":"application/json"
+   },
+   body:JSON.stringify(body)
+  });
+
+  if(!putRes.ok){
+   const errorText = await putRes.text();
+   throw new Error(`GitHub save failed (HTTP ${putRes.status}): ${errorText.slice(0,400)}`);
+  }
+
+  const result = await putRes.json();
+
+  currentLinks = merged;
+  fileSha = result.content?.sha || null;
+
+  btn.textContent = "Saved successfully!";
+  renderList();
+
+  setTimeout(()=>{
+   btn.textContent = "Save to GitHub";
+   btn.disabled = false;
+  },1500);
+
+ }catch(error){
+  console.error(error);
+  alert(error.message || "Could not save links.");
+
+  btn.textContent = "Save failed - retry";
+  btn.disabled = false;
+
+ }finally{
+  isSaving = false;
+ }
+}
+
+$("saveBtn").addEventListener("click",saveLinks);
+
+/* Restore a previous login if its token still works. */
+(async function boot(){
+ const savedEnv = getEnv();
+ const savedToken = getToken();
+
+ if(savedEnv && savedEnv.owner && savedEnv.repo && savedEnv.token){
+  try{
+   const res = await ghFetch(
+    `https://api.github.com/repos/${savedEnv.owner}/${savedEnv.repo}`,
+    savedEnv.token
+   );
+
+   if(res.ok){
+    GITHUB = savedEnv;
+    showApp();
+    return;
+   }
+  }catch(e){
+   console.error(e);
+  }
+
+  clearEnv();
+ }
+
+ if(savedToken){
+  const env = await discoverRepo(savedToken);
+
+  if(env){
+   GITHUB = env;
+   setEnv(env);
+   showApp();
+   return;
+  }
+
+  clearToken();
+ }
 })();
 </script>
 </body>
