@@ -20,8 +20,27 @@ OUT_FILE = DATA_DIR / "all-matches.json"
 ZENROWS_API_KEY = os.environ.get("ZENROWS_API_KEY", "").strip()
 
 
+def find_leagues_payload(obj) -> dict | None:
+    """Recursively finds any dict containing 'leagues' with a 'matches' list."""
+    if isinstance(obj, dict):
+        leagues = obj.get("leagues")
+        if isinstance(leagues, list) and len(leagues) > 0:
+            if any(isinstance(lg, dict) and isinstance(lg.get("matches"), list) for lg in leagues):
+                return obj
+        for v in obj.values():
+            found = find_leagues_payload(v)
+            if found:
+                return found
+    elif isinstance(obj, list):
+        for item in obj:
+            found = find_leagues_payload(item)
+            if found:
+                return found
+    return None
+
+
 def fetch_all_dates(date_list: list[str]) -> dict[str, dict]:
-    """Loads FotMob page via ZenRows js_render + json_response to capture /api/data/matches XHR."""
+    """Loads FotMob page via ZenRows js_render + json_response and extracts the matches payload."""
     if not ZENROWS_API_KEY:
         print("Error: ZENROWS_API_KEY environment variable is not set.", file=sys.stderr)
         return {}
@@ -30,7 +49,7 @@ def fetch_all_dates(date_list: list[str]) -> dict[str, dict]:
     fotmob_host = "www." + "fotmob" + ".com"
     zenrows_host = "api." + "zenrows" + ".com"
 
-    for date_str in date_list:
+    for idx, date_str in enumerate(date_list):
         page_url = urlunparse(("https", fotmob_host, "/", "", f"date={date_str}", ""))
         zenrows_params = urlencode({
             "apikey": ZENROWS_API_KEY,
@@ -38,7 +57,7 @@ def fetch_all_dates(date_list: list[str]) -> dict[str, dict]:
             "js_render": "true",
             "premium_proxy": "true",
             "json_response": "true",
-            "wait": "4000",
+            "wait": "5000",
         })
         api_url = urlunparse(("https", zenrows_host, "/v1/", "", zenrows_params, ""))
 
@@ -48,28 +67,35 @@ def fetch_all_dates(date_list: list[str]) -> dict[str, dict]:
                 bundle = json.loads(resp.read().decode("utf-8"))
                 xhr_list = bundle.get("xhr") or []
                 matched = None
-                for item in xhr_list:
-                    if "/api/data/matches" in (item.get("url") or ""):
-                        body = item.get("body")
-                        if isinstance(body, str):
-                            body = json.loads(body)
-                        if isinstance(body, dict) and "leagues" in body:
-                            matched = body
-                            break
 
-                if matched:
-                    results[date_str] = matched
-                    print(f"  [{date_str}] Captured /api/data/matches via ZenRows XHR")
-                else:
+                for item in xhr_list:
+                    body = item.get("body")
+                    if isinstance(body, str):
+                        try:
+                            body = json.loads(body)
+                        except Exception:
+                            continue
+                    found = find_leagues_payload(body)
+                    if found:
+                        matched = found
+                        break
+
+                if not matched:
                     html = bundle.get("html") or ""
                     m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
                     if m:
-                        nd = json.loads(m.group(1))
-                        props = (nd.get("props") or {}).get("pageProps") or {}
-                        if isinstance(props.get("leagues"), list):
-                            results[date_str] = props
-                            print(f"  [{date_str}] Extracted from __NEXT_DATA__")
-                            continue
+                        try:
+                            matched = find_leagues_payload(json.loads(m.group(1)))
+                        except Exception:
+                            pass
+
+                if matched:
+                    results[date_str] = matched
+                    print(f"  [{date_str}] Extracted {len(matched.get('leagues', []))} leagues via ZenRows")
+                else:
+                    if idx == 0:
+                        for item in xhr_list:
+                            print(f"  [DEBUG XHR] status={item.get('status')} url={item.get('url')}", file=sys.stderr)
                     print(
                         f"  [{date_str}] Page loaded (xhr count={len(xhr_list)}), no matches payload found",
                         file=sys.stderr,
