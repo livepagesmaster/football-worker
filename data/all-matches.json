@@ -376,6 +376,21 @@
       "slug": "venadosfc"
     },
     {
+      "team1": "Alajuelense",
+      "team2": "Cartaginés",
+      "team1_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2057.png",
+      "team1_logo_fallback": "https://a.espncdn.com/i/teamlogos/soccer/500/2057.png",
+      "team2_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7239.png",
+      "team2_logo_fallback": "https://a.espncdn.com/i/teamlogos/soccer/500/7239.png",
+      "league": "Football",
+      "league_id": null,
+      "league_country": "",
+      "start": "2026-12-24T02:00Z",
+      "duration": 2.2,
+      "event_id": 401915250,
+      "slug": "alajuelense"
+    },
+    {
       "team1": "Uberlândia",
       "team2": "URT",
       "team1_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/9460.png",
@@ -1439,6 +1454,21 @@
       "duration": 2.2,
       "event_id": 401878732,
       "slug": "newcastleunited"
+    },
+    {
+      "team1": "Cartaginés",
+      "team2": "Alajuelense",
+      "team1_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7239.png",
+      "team1_logo_fallback": "https://a.espncdn.com/i/teamlogos/soccer/500/7239.png",
+      "team2_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2057.png",
+      "team2_logo_fallback": "https://a.espncdn.com/i/teamlogos/soccer/500/2057.png",
+      "league": "Football",
+      "league_id": null,
+      "league_country": "",
+      "start": "2026-12-27T02:00Z",
+      "duration": 2.2,
+      "event_id": 401915248,
+      "slug": "cartagins"
     },
     {
       "team1": "Melbourne City",
