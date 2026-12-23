@@ -99,5 +99,44 @@
       "type": "redirect",
       "url": "https://matchora.st/embed/match/2620642"
     }
+  },
+  "al": {
+    "common": null,
+    "link1": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/al-ahli-vs-al-nassr-34162"
+    },
+    "link2": {
+      "type": "redirect",
+      "url": "https://matchora.st/embed/match/ls5856725"
+    },
+    "link3": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/al-ahli-vs-al-nassr-34162"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    },
+    "link6": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    },
+    "link7": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/al-ahli-vs-al-nassr-34162"
+    },
+    "link8": {
+      "type": "redirect",
+      "url": "https://matchora.st/embed/match/ls5856725"
+    },
+    "link9": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    }
   }
 }
