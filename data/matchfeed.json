@@ -20,15 +20,51 @@
       "type": "Super Cup",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=al",
       "links": [
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        {
+          "label": "Smooth",
+          "type": "redirect",
+          "url": "https://streamer.st/embed/al-ahli-vs-al-nassr-34162"
+        },
+        {
+          "label": "HD",
+          "type": "redirect",
+          "url": "https://matchora.st/embed/match/ls5856725"
+        },
+        {
+          "label": "Link 1",
+          "type": "redirect",
+          "url": "https://streamer.st/embed/al-ahli-vs-al-nassr-34162"
+        },
+        {
+          "label": "Link 2",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/33982309.m3u8"
+        },
+        {
+          "label": "Link 3",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/33982309.m3u8"
+        },
+        {
+          "label": "Link 4",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/33982309.m3u8"
+        },
+        {
+          "label": "Link 5",
+          "type": "redirect",
+          "url": "https://streamer.st/embed/al-ahli-vs-al-nassr-34162"
+        },
+        {
+          "label": "Link 6",
+          "type": "redirect",
+          "url": "https://matchora.st/embed/match/ls5856725"
+        },
+        {
+          "label": "Link 7",
+          "type": "hls",
+          "url": "https://live05.wecile.app/live/33982309.m3u8"
+        }
       ]
     }
   ]
