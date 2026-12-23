@@ -68,5 +68,36 @@
       "type": "redirect",
       "url": "https://matchora.st/embed/match/2647295"
     }
+  },
+  "adelaide": {
+    "common": null,
+    "link1": {
+      "type": "redirect",
+      "url": "https://matchora.st/embed/match/2620642"
+    },
+    "link2": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/247-fox-cricket"
+    },
+    "link3": {
+      "type": "redirect",
+      "url": "https://matchora.st/embed/match/2620642"
+    },
+    "link4": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/247-fox-cricket"
+    },
+    "link5": {
+      "type": "redirect",
+      "url": "https://matchora.st/embed/match/2620642"
+    },
+    "link6": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/247-fox-cricket"
+    },
+    "link7": {
+      "type": "redirect",
+      "url": "https://matchora.st/embed/match/2620642"
+    }
   }
 }
