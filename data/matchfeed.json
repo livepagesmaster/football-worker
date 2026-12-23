@@ -1,70 +1,34 @@
 {
   "matches": [
     {
-      "id": "inter",
+      "id": "al",
       "team1": {
-        "name": "Inter",
-        "img": "https://img.singhs.com.np/team/8636.png",
-        "img_fallback": "https://img.singhs.com.np/team/8636.png",
-        "code": "INT"
+        "name": "Al Ahli",
+        "img": "https://img.singhs.com.np/team/2530.png",
+        "img_fallback": "https://img.singhs.com.np/team/2530.png",
+        "code": "AL "
       },
       "team2": {
-        "name": "Lazio",
-        "img": "https://img.singhs.com.np/team/8543.png",
-        "img_fallback": "https://img.singhs.com.np/team/8543.png",
-        "code": "LAZ"
+        "name": "Al-Nassr",
+        "img": "https://img.singhs.com.np/team/101918.png",
+        "img_fallback": "https://img.singhs.com.np/team/101918.png",
+        "code": "AL-"
       },
-      "time": "26/12/23 01:45:00",
-      "status": "Ended",
+      "time": "26/12/23 21:45:00",
+      "status": "Upcoming",
       "endTime": 2.2,
-      "type": "Supercoppa Italiana",
-      "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=inter",
+      "type": "Super Cup",
+      "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=al",
       "links": [
-        {
-          "label": "Smooth",
-          "type": "redirect",
-          "url": "https://matchora.st/embed/match/2612849"
-        },
-        {
-          "label": "HD",
-          "type": "redirect",
-          "url": "https://matchora.st/embed/match/2612849"
-        },
-        {
-          "label": "Link 1",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/08552895.m3u8"
-        },
-        {
-          "label": "Link 2",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/08552895.m3u8"
-        },
-        {
-          "label": "Link 3",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/08552895.m3u8"
-        },
-        {
-          "label": "Link 4",
-          "type": "redirect",
-          "url": "https://matchora.st/embed/match/2612849"
-        },
-        {
-          "label": "Link 5",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/08552895.m3u8"
-        },
-        {
-          "label": "Link 6",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/08552895.m3u8"
-        },
-        {
-          "label": "Link 7",
-          "type": "redirect",
-          "url": "https://matchora.st/embed/match/2612849"
-        }
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     }
   ]
