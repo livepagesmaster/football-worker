@@ -15,56 +15,20 @@
         "code": "LEE"
       },
       "time": "26/12/26 18:15:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=aston",
       "links": [
-        {
-          "label": "Smooth",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-26/avl-lee"
-        },
-        {
-          "label": "HD",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-26/avl-lee_540p"
-        },
-        {
-          "label": "Link 1",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 2",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 3",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 4",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-26/avl-lee"
-        },
-        {
-          "label": "Link 5",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-26/avl-lee"
-        },
-        {
-          "label": "Link 6",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 7",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-26/avl-lee"
-        }
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -82,56 +46,20 @@
         "code": "A B"
       },
       "time": "26/12/26 20:45:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=tottenham",
       "links": [
-        {
-          "label": "Smooth",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-26/tot-bou"
-        },
-        {
-          "label": "HD",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-26/tot-bou_540p"
-        },
-        {
-          "label": "Link 1",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 2",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 3",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 4",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-26/tot-bou"
-        },
-        {
-          "label": "Link 5",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-26/tot-bou"
-        },
-        {
-          "label": "Link 6",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 7",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-26/tot-bou"
-        }
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -149,56 +77,20 @@
         "code": "LIV"
       },
       "time": "26/12/26 23:15:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=hull",
       "links": [
-        {
-          "label": "Smooth",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-26/hul-liv"
-        },
-        {
-          "label": "HD",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-26/hul-liv_540p"
-        },
-        {
-          "label": "Link 1",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 2",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 3",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 4",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-26/hul-liv"
-        },
-        {
-          "label": "Link 5",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-26/hul-liv"
-        },
-        {
-          "label": "Link 6",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 7",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-26/hul-liv"
-        }
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -216,56 +108,20 @@
         "code": "MAN"
       },
       "time": "26/12/27 01:45:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=newcastle",
       "links": [
-        {
-          "label": "Smooth",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-26/new-mci"
-        },
-        {
-          "label": "HD",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-26/new-mci_540p"
-        },
-        {
-          "label": "Link 1",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/79665343.m3u8"
-        },
-        {
-          "label": "Link 2",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/79665343.m3u8"
-        },
-        {
-          "label": "Link 3",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/79665343.m3u8"
-        },
-        {
-          "label": "Link 4",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-26/new-mci"
-        },
-        {
-          "label": "Link 5",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-26/new-mci"
-        },
-        {
-          "label": "Link 6",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/79665343.m3u8"
-        },
-        {
-          "label": "Link 7",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-26/new-mci"
-        }
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     }
   ]
