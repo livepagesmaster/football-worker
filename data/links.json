@@ -93,7 +93,10 @@
     }
   },
   "hobart": {
-    "common": null,
+    "common": {
+      "type": "redirect",
+      "url": "https://freecdn.st/hembedplayer/csstream3/1/960/540"
+    },
     "link1": {
       "type": "redirect",
       "url": "https://freecdn.st/hembedplayer/csstream5/1/960/540"
