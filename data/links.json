@@ -93,13 +93,10 @@
     }
   },
   "hobart": {
-    "common": {
-      "type": "redirect",
-      "url": "https://freecdn.st/hembedplayer/csstream3/1/960/540"
-    },
+    "common": null,
     "link1": {
       "type": "redirect",
-      "url": "https://freecdn.st/hembedplayer/csstream5/1/960/540"
+      "url": "https://freecdn.st/hembedplayer/csstream3/1/960/540"
     },
     "link2": {
       "type": "redirect",
@@ -107,11 +104,11 @@
     },
     "link3": {
       "type": "redirect",
-      "url": "https://matchora.st/embed/match/2647297"
+      "url": "https://freecdn.st/hembedplayer/csstream3/1/960/540"
     },
     "link4": {
       "type": "redirect",
-      "url": "https://freecdn.st/hembedplayer/csstream5/1/960/540"
+      "url": "https://freecdn.st/hembedplayer/csstream3/1/960/540"
     },
     "link5": {
       "type": "redirect",
@@ -119,18 +116,18 @@
     },
     "link6": {
       "type": "redirect",
-      "url": "https://matchora.st/embed/match/2647297"
+      "url": "https://freecdn.st/hembedplayer/csstream3/1/960/540"
     },
     "link7": {
       "type": "redirect",
-      "url": "https://freecdn.st/hembedplayer/csstream5/1/960/540"
+      "url": "https://freecdn.st/hembedplayer/csstream3/1/960/540"
     }
   },
   "perth": {
     "common": null,
     "link1": {
       "type": "redirect",
-      "url": "https://freecdn.st/hembedplayer/csstream5/1/960/540"
+      "url": "https://freecdn.st/hembedplayer/csstream3/1/960/540"
     },
     "link2": {
       "type": "redirect",
@@ -138,11 +135,11 @@
     },
     "link3": {
       "type": "redirect",
-      "url": "https://matchora.st/embed/match/2647297"
+      "url": "https://freecdn.st/hembedplayer/csstream3/1/960/540"
     },
     "link4": {
       "type": "redirect",
-      "url": "https://freecdn.st/hembedplayer/csstream5/1/960/540"
+      "url": "https://freecdn.st/hembedplayer/csstream3/1/960/540"
     },
     "link5": {
       "type": "redirect",
@@ -150,18 +147,18 @@
     },
     "link6": {
       "type": "redirect",
-      "url": "https://matchora.st/embed/match/2647297"
+      "url": "https://freecdn.st/hembedplayer/csstream3/1/960/540"
     },
     "link7": {
       "type": "redirect",
-      "url": "https://freecdn.st/hembedplayer/csstream5/1/960/540"
+      "url": "https://freecdn.st/hembedplayer/csstream3/1/960/540"
     }
   },
   "adelaide": {
     "common": null,
     "link1": {
       "type": "redirect",
-      "url": "https://freecdn.st/hembedplayer/csstream5/1/960/540"
+      "url": "https://freecdn.st/hembedplayer/csstream3/1/960/540"
     },
     "link2": {
       "type": "redirect",
@@ -169,11 +166,11 @@
     },
     "link3": {
       "type": "redirect",
-      "url": "https://matchora.st/embed/match/2647297"
+      "url": "https://freecdn.st/hembedplayer/csstream3/1/960/540"
     },
     "link4": {
       "type": "redirect",
-      "url": "https://freecdn.st/hembedplayer/csstream5/1/960/540"
+      "url": "https://freecdn.st/hembedplayer/csstream3/1/960/540"
     },
     "link5": {
       "type": "redirect",
@@ -181,11 +178,11 @@
     },
     "link6": {
       "type": "redirect",
-      "url": "https://matchora.st/embed/match/2647297"
+      "url": "https://freecdn.st/hembedplayer/csstream3/1/960/540"
     },
     "link7": {
       "type": "redirect",
-      "url": "https://freecdn.st/hembedplayer/csstream5/1/960/540"
+      "url": "https://freecdn.st/hembedplayer/csstream3/1/960/540"
     }
   },
   "coventry": {
