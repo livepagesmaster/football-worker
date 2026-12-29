@@ -1,271 +1,96 @@
 {
   "matches": [
     {
-      "id": "coventry",
+      "id": "spurs",
       "team1": {
-        "name": "Coventry",
-        "img": "https://img.singhs.com.np/team/8669.png",
-        "img_fallback": "https://img.singhs.com.np/team/8669.png",
-        "code": "COV"
+        "name": "Spurs",
+        "img": "https://img.singhs.com.np/team/8586.png",
+        "img_fallback": "https://img.singhs.com.np/team/8586.png",
+        "code": "SPU"
       },
       "team2": {
-        "name": "Chelsea",
-        "img": "https://img.singhs.com.np/team/8455.png",
-        "img_fallback": "https://img.singhs.com.np/team/8455.png",
-        "code": "CHE"
+        "name": "Brighton",
+        "img": "https://img.singhs.com.np/team/10204.png",
+        "img_fallback": "https://img.singhs.com.np/team/10204.png",
+        "code": "BRI"
       },
-      "time": "26/12/27 19:45:00",
-      "status": "Ended",
+      "time": "26/12/30 01:15:00",
+      "status": "Upcoming",
       "endTime": 2.2,
       "type": "Premier League",
-      "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=coventry",
+      "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=spurs",
       "links": [
-        {
-          "label": "Smooth",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-27/cov-che"
-        },
-        {
-          "label": "HD",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-27/cov-che_540p"
-        },
-        {
-          "label": "Link 1",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 2",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 3",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 4",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-27/cov-che"
-        },
-        {
-          "label": "Link 5",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-27/cov-che"
-        },
-        {
-          "label": "Link 6",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 7",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-27/cov-che"
-        }
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
-      "id": "alnassr",
+      "id": "everton",
       "team1": {
-        "name": "Al-Nassr",
-        "img": "https://img.singhs.com.np/team/101918.png",
-        "img_fallback": "https://img.singhs.com.np/team/101918.png",
-        "code": "AL-"
+        "name": "Everton",
+        "img": "https://img.singhs.com.np/team/8668.png",
+        "img_fallback": "https://img.singhs.com.np/team/8668.png",
+        "code": "EVE"
       },
       "team2": {
-        "name": "Al Wasl",
-        "img": "https://upload.wikimedia.org/wikipedia/en/3/3d/Al_Wasl_FC_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
-        "img_fallback": "https://upload.wikimedia.org/wikipedia/en/3/3d/Al_Wasl_FC_Logo.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
-        "code": "AL "
-      },
-      "time": "26/12/27 21:45:00",
-      "status": "Ended",
-      "endTime": 2.2,
-      "type": "AFC Champions League",
-      "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=alnassr",
-      "links": [
-        {
-          "label": "Smooth",
-          "type": "redirect",
-          "url": "https://matchora.st/embed/match/2579939"
-        },
-        {
-          "label": "HD",
-          "type": "redirect",
-          "url": "https://matchora.st/embed/match/2579939"
-        },
-        {
-          "label": "Link 1",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/79665343.m3u8"
-        },
-        {
-          "label": "Link 2",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/79665343.m3u8"
-        },
-        {
-          "label": "Link 3",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/79665343.m3u8"
-        },
-        {
-          "label": "Link 4",
-          "type": "redirect",
-          "url": "https://matchora.st/embed/match/2579939"
-        },
-        {
-          "label": "Link 5",
-          "type": "redirect",
-          "url": "https://matchora.st/embed/match/2579939"
-        },
-        {
-          "label": "Link 6",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/79665343.m3u8"
-        },
-        {
-          "label": "Link 7",
-          "type": "redirect",
-          "url": "https://matchora.st/embed/match/2579939"
-        }
-      ]
-    },
-    {
-      "id": "man",
-      "team1": {
-        "name": "Man Utd",
-        "img": "https://img.singhs.com.np/team/10260.png",
-        "img_fallback": "https://img.singhs.com.np/team/10260.png",
+        "name": "Man City",
+        "img": "https://img.singhs.com.np/team/8456.png",
+        "img_fallback": "https://img.singhs.com.np/team/8456.png",
         "code": "MAN"
       },
-      "team2": {
-        "name": "Nottm Forest",
-        "img": "https://img.singhs.com.np/team/10203.png",
-        "img_fallback": "https://img.singhs.com.np/team/10203.png",
-        "code": "NOT"
-      },
-      "time": "26/12/27 22:15:00",
-      "status": "Ended",
+      "time": "26/12/30 02:00:00",
+      "status": "Upcoming",
       "endTime": 2.2,
       "type": "Premier League",
-      "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=man",
+      "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=everton",
       "links": [
-        {
-          "label": "Smooth",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-27/mun-nfo"
-        },
-        {
-          "label": "HD",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-27/mun-nfo_540p"
-        },
-        {
-          "label": "Link 1",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 2",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 3",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 4",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-27/mun-nfo"
-        },
-        {
-          "label": "Link 5",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-27/mun-nfo"
-        },
-        {
-          "label": "Link 6",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 7",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-27/mun-nfo"
-        }
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
-      "id": "palace",
+      "id": "benfica",
       "team1": {
-        "name": "Palace",
-        "img": "https://img.singhs.com.np/team/9826.png",
-        "img_fallback": "https://img.singhs.com.np/team/9826.png",
-        "code": "PAL"
+        "name": "Benfica",
+        "img": "https://img.singhs.com.np/team/9772.png",
+        "img_fallback": "https://img.singhs.com.np/team/9772.png",
+        "code": "BEN"
       },
       "team2": {
-        "name": "Arsenal",
-        "img": "https://img.singhs.com.np/team/9825.png",
-        "img_fallback": "https://img.singhs.com.np/team/9825.png",
-        "code": "ARS"
+        "name": "Sporting",
+        "img": "https://img.singhs.com.np/team/9768.png",
+        "img_fallback": "https://img.singhs.com.np/team/9768.png",
+        "code": "SPO"
       },
-      "time": "26/12/28 00:45:00",
-      "status": "Ended",
+      "time": "26/12/30 02:30:00",
+      "status": "Upcoming",
       "endTime": 2.2,
-      "type": "Premier League",
-      "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=palace",
+      "type": "Liga Portugal",
+      "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=benfica",
       "links": [
-        {
-          "label": "Smooth",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-27/cry-ars"
-        },
-        {
-          "label": "HD",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-27/cry-ars_540p"
-        },
-        {
-          "label": "Link 1",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 2",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 3",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 4",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-27/cry-ars"
-        },
-        {
-          "label": "Link 5",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-27/cry-ars"
-        },
-        {
-          "label": "Link 6",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 7",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-27/cry-ars"
-        }
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     }
   ]
