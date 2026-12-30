@@ -268,5 +268,278 @@
       "type": "hls",
       "url": "https://live05.wecile.app/live/99121525.m3u8"
     }
+  },
+  "fulham": {
+    "common": null,
+    "link1": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/ful-ars"
+    },
+    "link2": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/ful-ars_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/07428422.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/07428422.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/07428422.m3u8"
+    },
+    "link6": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/ful-ars"
+    },
+    "link7": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/ful-ars"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/07428422.m3u8"
+    },
+    "link9": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/ful-ars"
+    }
+  },
+  "man": {
+    "common": null,
+    "link1": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/mun-sun"
+    },
+    "link2": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/mun-sun_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    },
+    "link6": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/mun-sun"
+    },
+    "link7": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/mun-sun"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    },
+    "link9": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/mun-sun"
+    }
+  },
+  "newcastle": {
+    "common": null,
+    "link1": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/new-nfo"
+    },
+    "link2": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/new-nfo_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/14707124.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/14707124.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/14707124.m3u8"
+    },
+    "link6": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/new-nfo"
+    },
+    "link7": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/new-nfo"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/14707124.m3u8"
+    },
+    "link9": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/new-nfo"
+    }
+  },
+  "palace": {
+    "common": null,
+    "link1": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/cry-bou"
+    },
+    "link2": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/cry-bou_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/97885009.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/97885009.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/97885009.m3u8"
+    },
+    "link6": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/cry-bou"
+    },
+    "link7": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/cry-bou"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/97885009.m3u8"
+    },
+    "link9": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/cry-bou"
+    }
+  },
+  "coventry": {
+    "common": null,
+    "link1": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/cov-bre"
+    },
+    "link2": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/cov-bre_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/88508431.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/88508431.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/88508431.m3u8"
+    },
+    "link6": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/cov-bre"
+    },
+    "link7": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/cov-bre"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/88508431.m3u8"
+    },
+    "link9": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/cov-bre"
+    }
+  },
+  "aston": {
+    "common": null,
+    "link1": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/avl-liv"
+    },
+    "link2": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/avl-liv_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/79665343.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/79665343.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/79665343.m3u8"
+    },
+    "link6": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/avl-liv"
+    },
+    "link7": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/avl-liv"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/79665343.m3u8"
+    },
+    "link9": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/avl-liv"
+    }
+  },
+  "ipswich": {
+    "common": null,
+    "link1": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/ips-che"
+    },
+    "link2": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/ips-che_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/16226575.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/16226575.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/16226575.m3u8"
+    },
+    "link6": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/ips-che"
+    },
+    "link7": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/ips-che"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/16226575.m3u8"
+    },
+    "link9": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2026-12-30/ips-che"
+    }
   }
 }
