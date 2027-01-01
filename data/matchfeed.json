@@ -15,56 +15,20 @@
         "code": "ARS"
       },
       "time": "26/12/31 01:15:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=fulham",
       "links": [
-        {
-          "label": "Smooth",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/ful-ars"
-        },
-        {
-          "label": "HD",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/ful-ars_540p"
-        },
-        {
-          "label": "Link 1",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/07428422.m3u8"
-        },
-        {
-          "label": "Link 2",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/07428422.m3u8"
-        },
-        {
-          "label": "Link 3",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/07428422.m3u8"
-        },
-        {
-          "label": "Link 4",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/ful-ars"
-        },
-        {
-          "label": "Link 5",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/ful-ars"
-        },
-        {
-          "label": "Link 6",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/07428422.m3u8"
-        },
-        {
-          "label": "Link 7",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/ful-ars"
-        }
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -82,56 +46,20 @@
         "code": "SUN"
       },
       "time": "26/12/31 01:15:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=man",
       "links": [
-        {
-          "label": "Smooth",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/mun-sun"
-        },
-        {
-          "label": "HD",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/mun-sun_540p"
-        },
-        {
-          "label": "Link 1",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 2",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 3",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 4",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/mun-sun"
-        },
-        {
-          "label": "Link 5",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/mun-sun"
-        },
-        {
-          "label": "Link 6",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/33982309.m3u8"
-        },
-        {
-          "label": "Link 7",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/mun-sun"
-        }
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -149,56 +77,20 @@
         "code": "NOT"
       },
       "time": "26/12/31 01:15:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=newcastle",
       "links": [
-        {
-          "label": "Smooth",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/new-nfo"
-        },
-        {
-          "label": "HD",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/new-nfo_540p"
-        },
-        {
-          "label": "Link 1",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/14707124.m3u8"
-        },
-        {
-          "label": "Link 2",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/14707124.m3u8"
-        },
-        {
-          "label": "Link 3",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/14707124.m3u8"
-        },
-        {
-          "label": "Link 4",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/new-nfo"
-        },
-        {
-          "label": "Link 5",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/new-nfo"
-        },
-        {
-          "label": "Link 6",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/14707124.m3u8"
-        },
-        {
-          "label": "Link 7",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/new-nfo"
-        }
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -216,56 +108,20 @@
         "code": "BOU"
       },
       "time": "26/12/31 01:15:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=palace",
       "links": [
-        {
-          "label": "Smooth",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/cry-bou"
-        },
-        {
-          "label": "HD",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/cry-bou_540p"
-        },
-        {
-          "label": "Link 1",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/97885009.m3u8"
-        },
-        {
-          "label": "Link 2",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/97885009.m3u8"
-        },
-        {
-          "label": "Link 3",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/97885009.m3u8"
-        },
-        {
-          "label": "Link 4",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/cry-bou"
-        },
-        {
-          "label": "Link 5",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/cry-bou"
-        },
-        {
-          "label": "Link 6",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/97885009.m3u8"
-        },
-        {
-          "label": "Link 7",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/cry-bou"
-        }
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -283,56 +139,20 @@
         "code": "BRE"
       },
       "time": "26/12/31 01:15:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=coventry",
       "links": [
-        {
-          "label": "Smooth",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/cov-bre"
-        },
-        {
-          "label": "HD",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/cov-bre_540p"
-        },
-        {
-          "label": "Link 1",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/88508431.m3u8"
-        },
-        {
-          "label": "Link 2",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/88508431.m3u8"
-        },
-        {
-          "label": "Link 3",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/88508431.m3u8"
-        },
-        {
-          "label": "Link 4",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/cov-bre"
-        },
-        {
-          "label": "Link 5",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/cov-bre"
-        },
-        {
-          "label": "Link 6",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/88508431.m3u8"
-        },
-        {
-          "label": "Link 7",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/cov-bre"
-        }
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -350,56 +170,20 @@
         "code": "LIV"
       },
       "time": "26/12/31 02:00:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=aston",
       "links": [
-        {
-          "label": "Smooth",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/avl-liv"
-        },
-        {
-          "label": "HD",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/avl-liv_540p"
-        },
-        {
-          "label": "Link 1",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/79665343.m3u8"
-        },
-        {
-          "label": "Link 2",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/79665343.m3u8"
-        },
-        {
-          "label": "Link 3",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/79665343.m3u8"
-        },
-        {
-          "label": "Link 4",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/avl-liv"
-        },
-        {
-          "label": "Link 5",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/avl-liv"
-        },
-        {
-          "label": "Link 6",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/79665343.m3u8"
-        },
-        {
-          "label": "Link 7",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/avl-liv"
-        }
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     },
     {
@@ -417,56 +201,20 @@
         "code": "CHE"
       },
       "time": "26/12/31 02:00:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=ipswich",
       "links": [
-        {
-          "label": "Smooth",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/ips-che"
-        },
-        {
-          "label": "HD",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/ips-che_540p"
-        },
-        {
-          "label": "Link 1",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/16226575.m3u8"
-        },
-        {
-          "label": "Link 2",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/16226575.m3u8"
-        },
-        {
-          "label": "Link 3",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/16226575.m3u8"
-        },
-        {
-          "label": "Link 4",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/ips-che"
-        },
-        {
-          "label": "Link 5",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/ips-che"
-        },
-        {
-          "label": "Link 6",
-          "type": "hls",
-          "url": "https://live05.wecile.app/live/16226575.m3u8"
-        },
-        {
-          "label": "Link 7",
-          "type": "redirect",
-          "url": "https://streamer.st/embed/pl/2026-12-30/ips-che"
-        }
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
       ]
     }
   ]
