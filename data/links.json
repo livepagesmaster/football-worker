@@ -29,5 +29,145 @@
       "type": "redirect",
       "url": "https://matchora.st/embed/match/2647297"
     }
+  },
+  "renegades": {
+    "common": null,
+    "link1": {
+      "type": "redirect",
+      "url": "https://freecdn.st/hembedplayer/csstream3/1/960/540"
+    },
+    "link2": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/247-fox-cricket"
+    },
+    "link3": {
+      "type": "redirect",
+      "url": "https://matchora.st/embed/match/2620655"
+    },
+    "link4": {
+      "type": "redirect",
+      "url": "https://freecdn.st/hembedplayer/csstream3/1/960/540"
+    },
+    "link5": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/247-fox-cricket"
+    },
+    "link6": {
+      "type": "redirect",
+      "url": "https://matchora.st/embed/match/2620655"
+    },
+    "link7": {
+      "type": "redirect",
+      "url": "https://freecdn.st/hembedplayer/csstream3/1/960/540"
+    }
+  },
+  "brisbane": {
+    "common": null,
+    "link1": {
+      "type": "redirect",
+      "url": "https://freecdn.st/hembedplayer/csstream3/1/960/540"
+    },
+    "link2": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/247-fox-cricket"
+    },
+    "link3": {
+      "type": "redirect",
+      "url": "https://matchora.st/embed/match/2620655"
+    },
+    "link4": {
+      "type": "redirect",
+      "url": "https://freecdn.st/hembedplayer/csstream3/1/960/540"
+    },
+    "link5": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/247-fox-cricket"
+    },
+    "link6": {
+      "type": "redirect",
+      "url": "https://matchora.st/embed/match/2620655"
+    },
+    "link7": {
+      "type": "redirect",
+      "url": "https://freecdn.st/hembedplayer/csstream3/1/960/540"
+    }
+  },
+  "alnassr": {
+    "common": null,
+    "link1": {
+      "type": "redirect",
+      "url": "https://matchora.st/embed/match/2573449"
+    },
+    "link2": {
+      "type": "redirect",
+      "url": "https://matchora.st/embed/match/2573449"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link6": {
+      "type": "redirect",
+      "url": "https://matchora.st/embed/match/2573449"
+    },
+    "link7": {
+      "type": "redirect",
+      "url": "https://matchora.st/embed/match/2573449"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link9": {
+      "type": "redirect",
+      "url": "https://matchora.st/embed/match/2573449"
+    }
+  },
+  "leeds": {
+    "common": null,
+    "link1": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2027-01-01/lee-eve"
+    },
+    "link2": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2027-01-01/lee-eve_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link6": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2027-01-01/lee-eve"
+    },
+    "link7": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2027-01-01/lee-eve"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link9": {
+      "type": "redirect",
+      "url": "https://streamer.st/embed/pl/2027-01-01/lee-eve"
+    }
   }
 }
