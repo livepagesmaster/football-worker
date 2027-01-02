@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Match Selector</title>
+<title>Football Match Selector</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f5f5f7; color: #222; min-height: 100vh; }
@@ -20,15 +20,14 @@
   .counter { font-size: 13px; font-weight: 700; color: #2563eb; background: #eff6ff; padding: 6px 14px; border-radius: 8px; border: 1px solid #dbeafe; }
   .my-sel-btn { font-size: 13px; font-weight: 700; color: #fff; background: #7c3aed; padding: 6px 14px; border-radius: 8px; border: none; cursor: pointer; position: relative; }
   .logout { padding: 6px 14px; font-size: 12px; font-weight: 600; background: #e5e7eb; border: none; border-radius: 6px; cursor: pointer; color: #444; }
-  .sport-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-  .sport-tab { padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; border: 1px solid #e0e0e0; background: #fff; color: #444; }
-  .sport-tab.active { background: #2563eb; color: #fff; border-color: #2563eb; }
-  .manual-btn { background: #f59e0b; color: #fff; border: none; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; }
-  .manual-form { background: #fff; border: 1px solid #e0e0e0; border-radius: 10px; padding: 16px; margin-bottom: 16px; display: none; }
+  .manual-btn { background: #f59e0b; color: #fff; border: none; border-radius: 8px; padding: 10px 16px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .manual-form { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.05); display: none; }
   .manual-form.open { display: block; }
+  .manual-form h3 { font-size: 15px; margin-bottom: 12px; font-weight: 800; }
   .manual-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
   .manual-form label { font-size: 12px; font-weight: 700; color: #555; display: block; margin-bottom: 4px; }
-  .manual-form input { width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; font-family: inherit; outline: none; }
+  .manual-form input { width: 100%; padding: 9px 11px; border: 1px solid #ddd; border-radius: 7px; font-size: 13px; font-family: inherit; outline: none; }
+  .manual-form input:focus { border-color: #2563eb; }
   .manual-form .actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
   .search-hero { background: #fff; border: 1px solid #e0e0e0; border-radius: 14px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
   .search-hero input { width: 100%; padding: 14px 18px; border: 2px solid #dbeafe; border-radius: 12px; font-size: 16px; font-family: inherit; outline: none; transition: border-color .15s; background: #f8fbff; }
@@ -51,6 +50,7 @@
   .match .col-time { text-align: right; flex-shrink: 0; }
   .match .date { font-size: 13px; font-weight: 700; color: #333; white-space: nowrap; }
   .match .time { font-size: 11px; color: #888; margin-top: 3px; white-space: nowrap; }
+  .badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: #fef3c7; color: #92400e; margin-left: 6px; }
   .empty { text-align: center; padding: 60px 20px; color: #999; font-size: 14px; }
   .loading { text-align: center; padding: 40px; color: #888; }
   .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px); background: #16a34a; color: #fff; padding: 12px 22px; border-radius: 8px; font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 300; }
@@ -88,7 +88,7 @@
 <div id="lock">
   <div class="box">
     <div style="font-size:32px; margin-bottom:10px;">🔒</div>
-    <h1>Match Selector</h1>
+    <h1>Football Match Selector</h1>
     <p style="margin-bottom:20px; font-size:14px; color:#666;">Enter token to unlock</p>
     <input type="password" id="tokenInput" placeholder="ghp_...">
     <button id="unlockBtn">Unlock</button>
@@ -98,7 +98,7 @@
 
 <div id="app">
   <div class="topbar">
-    <h1>Match Selector</h1>
+    <h1>⚽ Football Match Selector</h1>
     <div class="topbar-right">
       <span class="counter" id="counter">Selected: 0</span>
       <button class="my-sel-btn" id="mySelBtn">My Selection (0)</button>
@@ -106,53 +106,44 @@
     </div>
   </div>
 
-  <div class="sport-tabs">
-    <button class="sport-tab active" data-sport="football">⚽ Football</button>
-    <button class="sport-tab" data-sport="cricket">🏏 Cricket</button>
-    <button class="sport-tab" data-sport="others">🥊 Others</button>
+  <div style="margin-bottom:16px;">
+    <button class="manual-btn" onclick="openManualForm()">+ Add Manual Match (if scraper missed it)</button>
   </div>
 
   <div class="manual-form" id="manualForm">
-    <h3 style="margin-bottom:10px;">Add manual match</h3>
+    <h3>Add manual football match</h3>
     <div class="row">
-      <div><label>Team 1</label><input id="mf-team1"></div>
-      <div><label>Team 2</label><input id="mf-team2"></div>
+      <div><label>Team 1</label><input id="mf-team1" placeholder="e.g. Arsenal"></div>
+      <div><label>Team 2</label><input id="mf-team2" placeholder="e.g. Chelsea"></div>
     </div>
     <div class="row">
-      <div><label>Team 1 logo</label><input id="mf-t1logo"></div>
-      <div><label>Team 2 logo</label><input id="mf-t2logo"></div>
+      <div><label>Team 1 logo URL</label><input id="mf-t1logo" placeholder="https://..."></div>
+      <div><label>Team 2 logo URL</label><input id="mf-t2logo" placeholder="https://..."></div>
     </div>
     <div class="row">
-      <div><label>League</label><input id="mf-league"></div>
-      <div><label>Start (UTC ISO)</label><input id="mf-start" placeholder="2027-01-01T16:30:00Z"></div>
+      <div><label>League</label><input id="mf-league" placeholder="Premier League"></div>
+      <div><label>Start (UTC ISO)</label><input id="mf-start" placeholder="2027-01-02T16:30:00Z"></div>
     </div>
     <div class="row">
-      <div><label>Redirect URL</label><input id="mf-redirect"></div>
-      <div><label>Slug (id)</label><input id="mf-slug" placeholder="auto"></div>
+      <div><label>Duration (hours)</label><input id="mf-duration" value="2.2"></div>
+      <div><label>Redirect URL</label><input id="mf-redirect" placeholder="https://www.yashintv.xyz/p/match-details.html?id=..."></div>
     </div>
     <div class="actions">
       <button class="btn-cancel" onclick="document.getElementById('manualForm').classList.remove('open')">Cancel</button>
-      <button class="btn-apply" onclick="saveManualMatch()">Save</button>
+      <button class="btn-apply" onclick="saveManualMatch()">Add to selection</button>
     </div>
   </div>
 
-  <div id="footballPanel">
-    <div class="search-hero">
-      <input type="text" id="search" placeholder="Type team or league to search…" autofocus autocomplete="off">
-      <div class="hint" id="hint">Start typing to see matches — results are sorted by date.</div>
-    </div>
-    <div class="filters" id="filters"></div>
-    <div class="toolbar">
-      <label class="toggle"><input type="checkbox" id="onlySelected"><span>Only selected</span></label>
-      <span class="count" id="resultCount"></span>
-      <button class="btn-save" id="saveBtn">Save</button>
-    </div>
+  <div class="search-hero">
+    <input type="text" id="search" placeholder="Type team or league to search…" autofocus autocomplete="off">
+    <div class="hint" id="hint">Start typing to see matches — results are sorted by date.</div>
   </div>
-
-  <div id="sportToolbar" style="display:none; margin-bottom:16px;">
-    <button class="manual-btn" onclick="openManualForm()">+ Add manual match</button>
+  <div class="filters" id="filters"></div>
+  <div class="toolbar">
+    <label class="toggle"><input type="checkbox" id="onlySelected"><span>Only selected</span></label>
+    <span class="count" id="resultCount"></span>
+    <button class="btn-save" id="saveBtn">Save</button>
   </div>
-
   <div id="content"><div class="empty">Start typing above to search for matches.</div></div>
 </div>
 
@@ -177,12 +168,8 @@ const REPO_OWNER = "livepagesmaster";
 const REPO_NAME  = "football-worker";
 const BRANCH     = "main";
 const MATCHES_URL = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/data/all-matches.json`;
-const SELECTED_PATHS = {
-  football: "data/selected.json",
-  cricket:  "data/cricket-selected.json",
-  others:   "data/other-selected.json"
-};
-const API_BASE = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${SELECTED_PATHS.football}`;
+const SELECTED_PATH = "data/selected.json";
+const API_BASE = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${SELECTED_PATH}`;
 const TOKEN_KEY = "gh_token_fw";
 
 const LINKS_READ_URL = "https://football-feed.pages.dev/links.json";
@@ -194,9 +181,7 @@ const WOMEN_KEYWORDS = ["women", "wsl", "nwsl", "(w)", " w ", "femminile", "fém
 let allMatches = [];
 let selectedMatches = [];
 let selectedIds = new Set();
-let selectedBySport = { football: [], cricket: [], others: [] };
 let pendingSave = false;
-let currentSport = "football";
 
 function getToken() { return localStorage.getItem(TOKEN_KEY) || ""; }
 function setToken(t) { localStorage.setItem(TOKEN_KEY, t); }
@@ -243,19 +228,13 @@ function lock() { clearToken(); location.reload(); }
 async function loadAll() { const r = await fetch(MATCHES_URL + "?t=" + Date.now(), { cache: "no-store" }); const j = await r.json(); allMatches = Array.isArray(j.matches) ? j.matches : []; }
 
 async function loadSelected() {
-  const results = await Promise.all(Object.entries(SELECTED_PATHS).map(async ([sport, path]) => {
-    try {
-      const r = await fetch(`https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/${path}?t=${Date.now()}`, { cache: "no-store" });
-      if (!r.ok) return [sport, []];
-      const j = await r.json();
-      return [sport, Array.isArray(j.matches) ? j.matches : []];
-    } catch { return [sport, []]; }
-  }));
-  results.forEach(([sport, list]) => {
-    selectedBySport[sport] = list.map(m => ({ ...m }));
-  });
-  selectedMatches = selectedBySport.football;
-  selectedIds = new Set(selectedMatches.map(m => String(m.slug || m.event_id || m.id)));
+  try {
+    const r = await fetch(`https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/${SELECTED_PATH}?t=${Date.now()}`, { cache: "no-store" });
+    if (!r.ok) { selectedMatches = []; selectedIds = new Set(); return; }
+    const j = await r.json();
+    selectedMatches = (j.matches || []).map(m => ({ ...m }));
+    selectedIds = new Set(selectedMatches.map(m => String(m.event_id || m.slug || m.id)));
+  } catch { selectedMatches = []; selectedIds = new Set(); }
 }
 
 function buildQuickFilters() {
@@ -267,7 +246,6 @@ function buildQuickFilters() {
 }
 
 function render() {
-  if (currentSport !== "football") { renderSportListView(); return; }
   const q = document.getElementById("search").value.trim().toLowerCase(), onlySelected = document.getElementById("onlySelected").checked;
   const content = document.getElementById("content"), countEl = document.getElementById("resultCount");
   const searching = q.length > 0; let list = allMatches;
@@ -283,12 +261,14 @@ function render() {
   const MAX_RESULTS = 500, truncated = sorted.length > MAX_RESULTS, show = truncated ? sorted.slice(0, MAX_RESULTS) : sorted;
 
   const rows = show.map(m => {
-    const checked = selectedIds.has(String(m.event_id)) ? "checked" : "";
+    const eid = String(m.event_id || m.slug || m.id);
+    const checked = selectedIds.has(eid) ? "checked" : "";
+    const manualBadge = m._manual ? `<span class="badge">MANUAL</span>` : "";
     return `
       <label class="match">
-        <input type="checkbox" ${checked} data-eid="${escapeHtml(String(m.event_id))}" onchange="toggleMatch(this)">
+        <input type="checkbox" ${checked} data-eid="${escapeHtml(eid)}" onchange="toggleMatch(this)">
         <div class="col-main">
-          <div class="teams">${escapeHtml(m.team1)} vs ${escapeHtml(m.team2)}</div>
+          <div class="teams">${escapeHtml(m.team1)} vs ${escapeHtml(m.team2)}${manualBadge}</div>
           <div class="league">${escapeHtml(m.league || "")}</div>
         </div>
         <div class="col-time">
@@ -303,35 +283,15 @@ function render() {
   updateCounter();
 }
 
-function renderSportListView() {
-  const content = document.getElementById("content");
-  const selected = selectedBySport[currentSport] || [];
-  if (!selected.length) {
-    content.innerHTML = `<div class="empty">No ${currentSport} matches yet. Click "Add manual match".</div>`;
-    return;
-  }
-  const rows = selected.map(m => `
-    <div class="match" style="cursor:default;">
-      <div class="col-main">
-        <div class="teams">${escapeHtml(m.team1)} vs ${escapeHtml(m.team2)}</div>
-        <div class="league">${escapeHtml(m.league || "")} · ${escapeHtml(formatDate(m.start))}</div>
-      </div>
-      <div class="col-time">
-        <button class="btn-remove" onclick="deleteSportMatch('${escapeHtml(String(m.slug || m.id))}')">Delete</button>
-      </div>
-    </div>`).join("");
-  content.innerHTML = `<div class="match-list">${rows}</div>`;
-}
-
 function toggleMatch(cb) {
   const eid = String(cb.getAttribute("data-eid"));
   if (cb.checked) {
     selectedIds.add(eid);
-    const feed = allMatches.find(m => String(m.event_id) === eid);
-    if (feed && !selectedMatches.find(s => String(s.event_id) === eid)) selectedMatches.push({ ...feed });
+    const feed = allMatches.find(m => String(m.event_id || m.slug || m.id) === eid);
+    if (feed && !selectedMatches.find(s => String(s.event_id || s.slug || s.id) === eid)) selectedMatches.push({ ...feed });
   } else {
     selectedIds.delete(eid);
-    selectedMatches = selectedMatches.filter(s => String(s.event_id) !== eid);
+    selectedMatches = selectedMatches.filter(s => String(s.event_id || s.slug || s.id) !== eid);
   }
   pendingSave = true; updateCounter(); updateMySelButton();
 }
@@ -347,22 +307,25 @@ function renderModalBody() {
   title.textContent = `My Selection (${selectedMatches.length})`;
   foot.textContent = `${selectedMatches.length} matches selected`;
   if (!selectedMatches.length) { body.innerHTML = `<div class="empty" style="padding:20px;">No matches selected yet.</div>`; return; }
-  body.innerHTML = [...selectedMatches].sort((a,b) => parseStart(a.start) - parseStart(b.start)).map(m => `
+  body.innerHTML = [...selectedMatches].sort((a,b) => parseStart(a.start) - parseStart(b.start)).map(m => {
+    const eid = String(m.event_id || m.slug || m.id);
+    const manualBadge = m._manual ? `<span class="badge">MANUAL</span>` : "";
+    return `
       <div class="sel-item">
         <div class="sel-info">
-          <div class="sel-teams">${escapeHtml(m.team1)} vs ${escapeHtml(m.team2)}</div>
+          <div class="sel-teams">${escapeHtml(m.team1)} vs ${escapeHtml(m.team2)}${manualBadge}</div>
           <div class="sel-meta">${escapeHtml(m.league || "")} · ${escapeHtml(formatDate(m.start))}</div>
         </div>
         <div class="sel-actions">
-          <button class="btn-edit" onclick="editMatch('${escapeHtml(String(m.event_id))}')">Edit</button>
-          <button class="btn-remove" onclick="removeFromSelection('${escapeHtml(String(m.event_id))}')">Delete</button>
+          <button class="btn-edit" onclick="editMatch('${escapeHtml(eid)}')">Edit</button>
+          <button class="btn-remove" onclick="removeFromSelection('${escapeHtml(eid)}')">Delete</button>
         </div>
-      </div>
-    `).join("");
+      </div>`;
+  }).join("");
 }
 
 function editMatch(eid) {
-  const m = selectedMatches.find(x => String(x.event_id) === String(eid));
+  const m = selectedMatches.find(x => String(x.event_id || x.slug || x.id) === String(eid));
   if (!m) return;
   const body = document.getElementById("modalBody");
   body.innerHTML = `
@@ -386,14 +349,14 @@ function editMatch(eid) {
       <input id="ef-redirect" type="text" value="${escapeHtml(m.redirect_url || "")}" placeholder="https://...">
       <div class="form-actions">
         <button class="btn-cancel" onclick="renderModalBody()">Cancel</button>
-        <button class="btn-apply" onclick="applyEdit('${escapeHtml(String(m.event_id))}')">Apply</button>
+        <button class="btn-apply" onclick="applyEdit('${escapeHtml(String(eid))}')">Apply</button>
       </div>
     </div>
   `;
 }
 
 function applyEdit(eid) {
-  const idx = selectedMatches.findIndex(m => String(m.event_id) === String(eid));
+  const idx = selectedMatches.findIndex(m => String(m.event_id || m.slug || m.id) === String(eid));
   if (idx === -1) return;
   const get = id => document.getElementById(id).value.trim();
   selectedMatches[idx] = {
@@ -407,13 +370,59 @@ function applyEdit(eid) {
   pendingSave = true; renderModalBody(); updateMySelButton(); toast("Updated — click Save to apply");
 }
 
-function removeFromSelection(eid) { selectedIds.delete(String(eid)); selectedMatches = selectedMatches.filter(s => String(s.event_id) !== String(eid)); pendingSave = true; updateCounter(); updateMySelButton(); renderModalBody(); render(); }
-function clearAllSelection() { if (!selectedMatches.length) return; if (!confirm(`Clear all ${selectedMatches.length} selected matches?`)) return; selectedIds.clear(); selectedMatches = []; pendingSave = true; updateCounter(); updateMySelButton(); renderModalBody(); render(); toast("Cleared — click Save to apply"); }
+function removeFromSelection(eid) {
+  selectedIds.delete(String(eid));
+  selectedMatches = selectedMatches.filter(s => String(s.event_id || s.slug || s.id) !== String(eid));
+  pendingSave = true; updateCounter(); updateMySelButton(); renderModalBody(); render();
+}
+function clearAllSelection() {
+  if (!selectedMatches.length) return;
+  if (!confirm(`Clear all ${selectedMatches.length} selected matches?`)) return;
+  selectedIds.clear(); selectedMatches = []; pendingSave = true;
+  updateCounter(); updateMySelButton(); renderModalBody(); render(); toast("Cleared — click Save to apply");
+}
 
-/* ============================================================
-   SAVE — split into two independent operations.
-   ============================================================ */
+/* ---- Manual football match ---- */
+function openManualForm() {
+  document.getElementById("manualForm").classList.add("open");
+}
 
+function saveManualMatch() {
+  const get = id => document.getElementById(id).value.trim();
+  const team1 = get("mf-team1"), team2 = get("mf-team2");
+  if (!team1 || !team2) { toast("Team names required", true); return; }
+  const start = get("mf-start") || new Date().toISOString();
+  const slug = team1.split(" ")[0].toLowerCase().replace(/[^a-z0-9]/g, "") || "match";
+  const eid = "manual-" + Date.now();
+  const entry = {
+    team1, team2,
+    team1_logo: get("mf-t1logo"),
+    team1_logo_fallback: get("mf-t1logo"),
+    team2_logo: get("mf-t2logo"),
+    team2_logo_fallback: get("mf-t2logo"),
+    league: get("mf-league") || "Football",
+    league_id: null,
+    league_country: "",
+    start,
+    duration: parseFloat(get("mf-duration")) || 2.2,
+    event_id: eid,
+    slug,
+    redirect_url: get("mf-redirect") || `https://www.yashintv.xyz/p/match-details.html?id=${slug}`,
+    _manual: true,
+    source: "manual",
+  };
+  selectedMatches.push(entry);
+  selectedIds.add(eid);
+  pendingSave = true;
+  document.getElementById("manualForm").classList.remove("open");
+  // Clear form
+  ["mf-team1","mf-team2","mf-t1logo","mf-t2logo","mf-league","mf-start","mf-redirect"].forEach(id => document.getElementById(id).value = "");
+  updateCounter(); updateMySelButton();
+  toast("Manual match added — click Save to apply");
+  render();
+}
+
+/* ---- Save + link sync ---- */
 async function getFileSha(apiUrl, token) {
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
@@ -475,7 +484,6 @@ async function saveSelection() {
 
   if (result.ok) {
     pendingSave = false;
-    selectedBySport.football = selectedMatches;
     toast("Matches saved — links updating in background…");
     syncLinks().then(res => {
       if (res.ok) toast("Links updated — feed rebuilds in a minute");
@@ -610,9 +618,9 @@ async function syncLinks() {
 
   selectedMatches.forEach((mf, idx) => {
     const t1Raw = (mf.team1 || "match").trim();
-    const baseSlug = t1Raw.split(" ")[0].toLowerCase().replace(/[^a-z0-9]/g, "") || "match";
+    const baseSlug = mf.slug || t1Raw.split(" ")[0].toLowerCase().replace(/[^a-z0-9]/g, "") || "match";
     const earlier = selectedMatches.slice(0, idx);
-    const sameBaseCount = earlier.filter(x => ((x.team1 || "match").trim().split(" ")[0].toLowerCase().replace(/[^a-z0-9]/g, "") || "match") === baseSlug).length;
+    const sameBaseCount = earlier.filter(x => ((x.slug || (x.team1 || "match").trim().split(" ")[0].toLowerCase().replace(/[^a-z0-9]/g, "")) || "match") === baseSlug).length;
     const matchSlug = sameBaseCount > 0 ? `${baseSlug}-${sameBaseCount + 1}` : baseSlug;
     activeSlugs.add(matchSlug);
 
@@ -668,105 +676,10 @@ async function syncLinks() {
   return await putFile(linksApi, token, JSON.stringify(links, null, 2), "Sync links with selected matches", sha);
 }
 
-/* ---- Manual add + delete for cricket/others ---- */
-window.deleteSportMatch = async function(slug) {
-  if (!confirm("Delete this match and its links?")) return;
-  const token = getToken();
-  if (!token) return lock();
-  const sport = currentSport;
-  const path = SELECTED_PATHS[sport];
-
-  const list = (selectedBySport[sport] || []).filter(m => String(m.slug || m.id) !== slug);
-  const payload = { matches: list, updated_at: new Date().toISOString() };
-  const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${path}`;
-  const sha = await getFileSha(apiUrl, token);
-  const putRes = await putFile(apiUrl, token, JSON.stringify(payload, null, 2), `Remove ${sport} match ${slug}`, sha);
-  if (!putRes.ok) { toast("Delete failed: " + putRes.err, true); return; }
-
-  try {
-    const linksApi = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${LINKS_WRITE_PATH}`;
-    const linksSha = await getFileSha(linksApi, token);
-    const r = await fetchWithTimeout(`${LINKS_READ_URL}?t=${Date.now()}`, { cache: "no-store" });
-    if (r.ok) {
-      const links = await r.json();
-      if (links && links[slug]) {
-        delete links[slug];
-        await putFile(linksApi, token, JSON.stringify(links, null, 2), `Remove links for ${slug}`, linksSha);
-      }
-    }
-  } catch {}
-
-  selectedBySport[sport] = list;
-  toast("Deleted — rebuilding feed");
-  renderSportListView();
-};
-
-function openManualForm() {
-  if (currentSport === "football") { toast("Use the football selector for football matches", true); return; }
-  document.getElementById("manualForm").classList.add("open");
-}
-
-async function saveManualMatch() {
-  const token = getToken();
-  if (!token) return lock();
-  const get = id => document.getElementById(id).value.trim();
-  const sport = currentSport;
-  const team1 = get("mf-team1"), team2 = get("mf-team2");
-  if (!team1 || !team2) { toast("Team names required", true); return; }
-  const slug = get("mf-slug") || team1.split(" ")[0].toLowerCase().replace(/[^a-z0-9]/g, "");
-  const entry = {
-    team1, team2,
-    team1_logo: get("mf-t1logo"),
-    team2_logo: get("mf-t2logo"),
-    league: get("mf-league"),
-    start: get("mf-start"),
-    redirect_url: get("mf-redirect") || "https://www.yashintv.xyz/p/m20.html",
-    slug,
-    _manual: true,
-    source: "manual"
-  };
-  const list = [...(selectedBySport[sport] || []), entry];
-  const path = SELECTED_PATHS[sport];
-  const payload = { matches: list, updated_at: new Date().toISOString() };
-  const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${path}`;
-  const sha = await getFileSha(apiUrl, token);
-  const res = await putFile(apiUrl, token, JSON.stringify(payload, null, 2), `Add manual ${sport} match`, sha);
-  if (!res.ok) { toast("Save failed: " + res.err, true); return; }
-  selectedBySport[sport] = list;
-  document.getElementById("manualForm").classList.remove("open");
-  toast("Added — feed rebuilds in a minute");
-  renderSportListView();
-}
-
-window.openManualForm = openManualForm;
-window.saveManualMatch = saveManualMatch;
-window.renderSportListView = renderSportListView;
-
-function setupSportTabs() {
-  document.querySelectorAll(".sport-tab").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".sport-tab").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentSport = btn.dataset.sport;
-      const fb = document.getElementById("footballPanel");
-      const st = document.getElementById("sportToolbar");
-      if (currentSport === "football") {
-        fb.style.display = "block"; st.style.display = "none";
-        render();
-      } else {
-        fb.style.display = "none"; st.style.display = "block";
-        document.getElementById("manualForm").classList.remove("open");
-        renderSportListView();
-      }
-    });
-  });
-}
-
 async function init() {
   document.getElementById("content").innerHTML = `<div class="loading">Loading matches…</div>`;
   try { await loadSelected(); await loadAll(); } catch (e) { return; }
-  buildQuickFilters(); updateMySelButton(); setupSportTabs();
-  setTimeout(() => document.getElementById("search").focus(), 100); render();
+  buildQuickFilters(); updateMySelButton(); setTimeout(() => document.getElementById("search").focus(), 100); render();
 }
 
 document.getElementById("unlockBtn").addEventListener("click", unlock);
@@ -779,7 +692,7 @@ document.getElementById("mySelBtn").addEventListener("click", openModal);
 document.getElementById("modalClose").addEventListener("click", closeModal);
 document.getElementById("modalClearBtn").addEventListener("click", clearAllSelection);
 document.getElementById("modalBackdrop").addEventListener("click", e => { if (e.target.id === "modalBackdrop") closeModal(); });
-window.toggleMatch = toggleMatch; window.removeFromSelection = removeFromSelection; window.editMatch = editMatch; window.applyEdit = applyEdit; window.renderModalBody = renderModalBody;
+window.toggleMatch = toggleMatch; window.removeFromSelection = removeFromSelection; window.editMatch = editMatch; window.applyEdit = applyEdit; window.renderModalBody = renderModalBody; window.openManualForm = openManualForm; window.saveManualMatch = saveManualMatch;
 
 if (getToken()) { fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}`, { headers: { Authorization: `Bearer ${getToken()}` } }).then(r => { if (r.ok) showDashboard(); else clearToken(); }); }
 </script>
