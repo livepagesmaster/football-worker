@@ -5,6 +5,9 @@ Builds all three feeds from selected files + links.json.
   selected.json          -> matchfeed.json    (football)
   cricket-selected.json  -> cricket-feed.json (cricket)
   other-selected.json    -> other-feed.json   (others)
+
+Football: status derived from start time + duration, unless status_override is set.
+Cricket/Others: status comes ONLY from status_override (manual), default "Upcoming".
 """
 import json
 import re
@@ -49,7 +52,9 @@ def iso_to_widget_time(iso: str) -> str:
         return ""
 
 
-def compute_status(start_iso: str, duration_hours: float) -> str:
+def compute_status_football(start_iso: str, duration_hours: float, override: str | None = None) -> str:
+    if override and override in ("Upcoming", "LIVE", "Ended"):
+        return override
     if not start_iso:
         return "Upcoming"
     try:
@@ -63,6 +68,12 @@ def compute_status(start_iso: str, duration_hours: float) -> str:
         return "Upcoming"
     except Exception:
         return "Upcoming"
+
+
+def compute_status_manual(override: str | None) -> str:
+    if override in ("Upcoming", "LIVE", "Ended"):
+        return override
+    return "Upcoming"
 
 
 def load_links() -> dict:
@@ -135,6 +146,12 @@ def build_feed(selected_file: Path, out_file: Path, sport: str, has_duration: bo
         start_iso = m.get("start") or ""
         duration = float(m.get("duration") or 2.2) if has_duration else 2.2
         match_id = slug_for(m, seen)
+        status_override = m.get("status_override") or None
+
+        if has_duration:
+            status = compute_status_football(start_iso, duration, status_override)
+        else:
+            status = compute_status_manual(status_override)
 
         redirect = m.get("redirect_url") or f"https://www.yashintv.xyz/p/match-details.html?id={match_id}"
         league = m.get("league") or "Football"
@@ -154,7 +171,7 @@ def build_feed(selected_file: Path, out_file: Path, sport: str, has_duration: bo
                 "code": team_code(m.get("team2") or ""),
             },
             "time": iso_to_widget_time(start_iso),
-            "status": compute_status(start_iso, duration),
+            "status": status,
             "endTime": duration,
             "type": league,
             "redirectUrl": redirect,
