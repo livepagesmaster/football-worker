@@ -16,7 +16,6 @@
   #app { display: none; padding: 20px; max-width: 900px; margin: 0 auto; }
   .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
   .topbar h1 { font-size: 22px; font-weight: 800; }
-  .topbar-right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .logout { padding: 6px 14px; font-size: 12px; font-weight: 600; background: #e5e7eb; border: none; border-radius: 6px; cursor: pointer; color: #444; }
   .tabs { display: flex; gap: 10px; margin-bottom: 16px; }
   .tab { padding: 10px 18px; background: #fff; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; font-weight: 700; color: #555; font-size: 14px; }
@@ -27,8 +26,8 @@
   .manual-form h3 { font-size: 15px; margin-bottom: 12px; font-weight: 800; }
   .manual-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
   .manual-form label { font-size: 12px; font-weight: 700; color: #555; display: block; margin-bottom: 4px; }
-  .manual-form input { width: 100%; padding: 9px 11px; border: 1px solid #ddd; border-radius: 7px; font-size: 13px; font-family: inherit; outline: none; }
-  .manual-form input:focus { border-color: #2563eb; }
+  .manual-form input, .manual-form select { width: 100%; padding: 9px 11px; border: 1px solid #ddd; border-radius: 7px; font-size: 13px; font-family: inherit; outline: none; }
+  .manual-form input:focus, .manual-form select:focus { border-color: #2563eb; }
   .manual-form .actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
   .btn-apply { background: #2563eb; color: #fff; border: none; padding: 8px 16px; border-radius: 7px; font-weight: 700; cursor: pointer; }
   .btn-cancel { background: #e5e7eb; color: #444; border: none; padding: 8px 16px; border-radius: 7px; font-weight: 700; cursor: pointer; }
@@ -41,10 +40,14 @@
   .match .col-actions button { font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 6px; cursor: pointer; border: none; }
   .btn-edit { background: #dbeafe; color: #1e40af; }
   .btn-remove { background: #fee2e2; color: #b91c1c; }
+  .status-pill { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 20px; font-size: 10px; font-weight: 700; text-transform: uppercase; margin-left: 6px; }
+  .st-up { background: #dbeafe; color: #1d4ed8; }
+  .st-live { background: #dcfce7; color: #15803d; }
+  .st-ended { background: #f3f4f6; color: #6b7280; }
   .edit-inline { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px; margin: 4px 14px 14px; }
   .edit-inline .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
   .edit-inline label { font-size: 12px; font-weight: 700; color: #555; display: block; margin-bottom: 4px; }
-  .edit-inline input { width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; font-family: inherit; outline: none; }
+  .edit-inline input, .edit-inline select { width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; font-family: inherit; outline: none; }
   .edit-inline .actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
   .empty { text-align: center; padding: 60px 20px; color: #999; font-size: 14px; }
   .loading { text-align: center; padding: 40px; color: #888; }
@@ -69,9 +72,7 @@
 <div id="app">
   <div class="topbar">
     <h1>🏏 Cricket & 🥊 Other Sports</h1>
-    <div class="topbar-right">
-      <button class="logout" id="logoutBtn">Lock</button>
-    </div>
+    <button class="logout" id="logoutBtn">Lock</button>
   </div>
 
   <div class="tabs">
@@ -93,10 +94,20 @@
     </div>
     <div class="row">
       <div><label>League / Type</label><input id="mf-league" placeholder="🏆 3rd T20I"></div>
-      <div><label>Start (UTC ISO)</label><input id="mf-start" placeholder="2027-01-02T16:30:00Z"></div>
+      <div><label>Start (your local time)</label><input id="mf-start" type="datetime-local"></div>
     </div>
     <div class="row">
+      <div><label>Status</label>
+        <select id="mf-status">
+          <option value="auto">Auto (from time)</option>
+          <option value="Upcoming">Upcoming</option>
+          <option value="LIVE">LIVE</option>
+          <option value="Ended">Ended</option>
+        </select>
+      </div>
       <div><label>Redirect URL</label><input id="mf-redirect" placeholder="https://www.yashintv.xyz/p/m20.html"></div>
+    </div>
+    <div class="row">
       <div><label>Slug (id, auto if empty)</label><input id="mf-slug" placeholder="e.g. india"></div>
     </div>
     <div class="actions">
@@ -131,8 +142,47 @@ function setToken(t) { localStorage.setItem(TOKEN_KEY, t); }
 function clearToken() { localStorage.removeItem(TOKEN_KEY); }
 function toast(msg, isError = false) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.toggle("error", isError); t.classList.add("show"); clearTimeout(t._tid); t._tid = setTimeout(() => t.classList.remove("show"), 3200); }
 function escapeHtml(s) { if (s == null) return ""; return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
-function formatDate(iso) { if (!iso) return ""; try { return new Date(iso).toLocaleDateString([], { month: "short", day: "numeric" }); } catch { return ""; } }
-function formatTimeOnly(iso) { if (!iso) return ""; try { return new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); } catch { return ""; } }
+
+function localInputToUtcIso(val) {
+  if (!val) return "";
+  try {
+    const d = new Date(val);
+    return d.toISOString().replace(/\.\d{3}Z$/, "Z");
+  } catch { return ""; }
+}
+function utcIsoToLocalInput(iso) {
+  if (!iso) return "";
+  try {
+    const d = new Date(iso);
+    const pad = n => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  } catch { return ""; }
+}
+function computeAutoStatus(startIso) {
+  if (!startIso) return "Upcoming";
+  const s = new Date(startIso).getTime();
+  if (isNaN(s)) return "Upcoming";
+  const end = s + 2.2 * 3600 * 1000;
+  const now = Date.now();
+  if (now >= end) return "Ended";
+  if (now >= s) return "LIVE";
+  return "Upcoming";
+}
+function effectiveStatus(m) {
+  if (m.status_override) return m.status_override;
+  return computeAutoStatus(m.start);
+}
+function statusPill(status) {
+  const cls = status === "LIVE" ? "st-live" : status === "Ended" ? "st-ended" : "st-up";
+  return `<span class="status-pill ${cls}">${status}</span>`;
+}
+function formatLocal(iso) {
+  if (!iso) return "";
+  try {
+    const d = new Date(iso);
+    return d.toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+  } catch { return ""; }
+}
 
 function b64EncodeUnicode(str) {
   const bytes = new TextEncoder().encode(str);
@@ -199,11 +249,12 @@ function renderList() {
   const rows = list.map(m => {
     const slug = String(m.slug || m.id || "");
     const isEditing = editingSlug === slug;
+    const st = effectiveStatus(m);
     return `
       <div class="match">
         <div class="col-main">
-          <div class="teams">${escapeHtml(m.team1)} vs ${escapeHtml(m.team2)}</div>
-          <div class="league">${escapeHtml(m.league || "")} · ${escapeHtml(formatDate(m.start))} ${escapeHtml(formatTimeOnly(m.start))}</div>
+          <div class="teams">${escapeHtml(m.team1)} vs ${escapeHtml(m.team2)}${statusPill(st)}</div>
+          <div class="league">${escapeHtml(m.league || "")} · ${escapeHtml(formatLocal(m.start))}</div>
         </div>
         <div class="col-actions">
           <button class="btn-edit" onclick="editMatch('${escapeHtml(slug)}')">Edit</button>
@@ -218,6 +269,7 @@ function renderList() {
 
 function renderEditInline(m) {
   const slug = String(m.slug || m.id || "");
+  const st = m.status_override || "auto";
   return `
     <div class="edit-inline">
       <div class="row">
@@ -230,11 +282,18 @@ function renderEditInline(m) {
       </div>
       <div class="row">
         <div><label>League / Type</label><input id="ef-league" value="${escapeHtml(m.league || "")}"></div>
-        <div><label>Start (UTC ISO)</label><input id="ef-start" value="${escapeHtml(m.start || "")}"></div>
+        <div><label>Start (your local time)</label><input id="ef-start" type="datetime-local" value="${escapeHtml(utcIsoToLocalInput(m.start))}"></div>
       </div>
       <div class="row">
+        <div><label>Status</label>
+          <select id="ef-status">
+            <option value="auto" ${st === "auto" ? "selected" : ""}>Auto (from time)</option>
+            <option value="Upcoming" ${st === "Upcoming" ? "selected" : ""}>Upcoming</option>
+            <option value="LIVE" ${st === "LIVE" ? "selected" : ""}>LIVE</option>
+            <option value="Ended" ${st === "Ended" ? "selected" : ""}>Ended</option>
+          </select>
+        </div>
         <div><label>Redirect URL</label><input id="ef-redirect" value="${escapeHtml(m.redirect_url || "")}"></div>
-        <div><label>Slug</label><input id="ef-slug" value="${escapeHtml(slug)}" disabled></div>
       </div>
       <div class="actions">
         <button class="btn-cancel" onclick="cancelEdit()">Cancel</button>
@@ -243,20 +302,17 @@ function renderEditInline(m) {
     </div>`;
 }
 
-function editMatch(slug) {
-  editingSlug = slug;
-  renderList();
-}
-function cancelEdit() {
-  editingSlug = null;
-  renderList();
-}
+function editMatch(slug) { editingSlug = slug; renderList(); }
+function cancelEdit() { editingSlug = null; renderList(); }
 
 async function applyEdit(slug) {
   const get = id => document.getElementById(id).value.trim();
   const sport = currentSport;
   const list = (selectedBySport[sport] || []).map(m => {
     if (String(m.slug || m.id) !== slug) return m;
+    const startLocal = get("ef-start");
+    const startUtc = startLocal ? localInputToUtcIso(startLocal) : m.start;
+    const stChoice = get("ef-status");
     return {
       ...m,
       team1: get("ef-team1"),
@@ -264,7 +320,8 @@ async function applyEdit(slug) {
       team1_logo: get("ef-t1logo"),
       team2_logo: get("ef-t2logo"),
       league: get("ef-league"),
-      start: get("ef-start"),
+      start: startUtc,
+      status_override: stChoice === "auto" ? null : stChoice,
       redirect_url: get("ef-redirect"),
     };
   });
@@ -286,13 +343,16 @@ async function saveManualMatch() {
   const sport = currentSport;
   const team1 = get("mf-team1"), team2 = get("mf-team2");
   if (!team1 || !team2) { toast("Team names required", true); return; }
+  const startUtc = localInputToUtcIso(get("mf-start")) || new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+  const stChoice = get("mf-status");
   const slug = get("mf-slug") || team1.split(" ")[0].toLowerCase().replace(/[^a-z0-9]/g, "") || "match";
   const entry = {
     team1, team2,
     team1_logo: get("mf-t1logo"),
     team2_logo: get("mf-t2logo"),
     league: get("mf-league") || (sport === "cricket" ? "🏏 Cricket" : "🥊 Other"),
-    start: get("mf-start"),
+    start: startUtc,
+    status_override: stChoice === "auto" ? null : stChoice,
     redirect_url: get("mf-redirect") || "https://www.yashintv.xyz/p/m20.html",
     slug,
     _manual: true,
@@ -304,6 +364,7 @@ async function saveManualMatch() {
   selectedBySport[sport] = list;
   document.getElementById("manualForm").classList.remove("open");
   ["mf-team1","mf-team2","mf-t1logo","mf-t2logo","mf-league","mf-start","mf-redirect","mf-slug"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("mf-status").value = "auto";
   toast("Added — feed rebuilds in a minute");
   renderList();
 }
@@ -315,7 +376,6 @@ async function deleteMatch(slug) {
   const ok = await saveSportList(sport, list);
   if (!ok) return;
   selectedBySport[sport] = list;
-  // Also delete links entry
   try { await deleteLinksEntry(slug); } catch {}
   toast("Deleted — feed rebuilds in a minute");
   renderList();
