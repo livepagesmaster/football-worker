@@ -58,6 +58,192 @@
         null,
         null
       ]
+    },
+    {
+      "id": "sydney",
+      "team1": {
+        "name": "Sydney Sixers",
+        "img": "https://img.singhs.com.np/cricket/sydneythunder.png",
+        "img_fallback": "https://img.singhs.com.np/cricket/sydneythunder.png",
+        "code": "SYD"
+      },
+      "team2": {
+        "name": "Adelaide Strikers",
+        "img": "https://img.singhs.com.np/cricket/adelaidestrikers.png",
+        "img_fallback": "https://img.singhs.com.np/cricket/adelaidestrikers.png",
+        "code": "ADE"
+      },
+      "time": "27/01/03 14:00:00",
+      "status": "Upcoming",
+      "endTime": 2.2,
+      "type": "🏆 Big Bash League",
+      "redirectUrl": "https://www.yashintv.xyz/p/m20.html",
+      "links": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "melbourne",
+      "team1": {
+        "name": "Melbourne Stars",
+        "img": "https://img.singhs.com.np/cricket/melbournestars.png",
+        "img_fallback": "https://img.singhs.com.np/cricket/melbournestars.png",
+        "code": "MEL"
+      },
+      "team2": {
+        "name": "Renegades",
+        "img": "https://img.singhs.com.np/cricket/melbournerenegades.png",
+        "img_fallback": "https://img.singhs.com.np/cricket/melbournerenegades.png",
+        "code": "REN"
+      },
+      "time": "27/01/04 14:00:00",
+      "status": "Upcoming",
+      "endTime": 2.2,
+      "type": "🏆 Big Bash League",
+      "redirectUrl": "https://www.yashintv.xyz/p/m20.html",
+      "links": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "hobart",
+      "team1": {
+        "name": "Hobart Hurricanes",
+        "img": "https://img.singhs.com.np/cricket/hobarthurricanes.png",
+        "img_fallback": "https://img.singhs.com.np/cricket/hobarthurricanes.png",
+        "code": "HOB"
+      },
+      "team2": {
+        "name": "Sydney Thunder",
+        "img": "https://img.singhs.com.np/cricket/sydneythunder.png",
+        "img_fallback": "https://img.singhs.com.np/cricket/sydneythunder.png",
+        "code": "SYD"
+      },
+      "time": "27/01/05 14:00:00",
+      "status": "Upcoming",
+      "endTime": 2.2,
+      "type": "🏆 Big Bash League",
+      "redirectUrl": "https://www.yashintv.xyz/p/m20.html",
+      "links": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "adelaide",
+      "team1": {
+        "name": "Adelaide Strikers",
+        "img": "https://img.singhs.com.np/cricket/adelaidestrikers.png",
+        "img_fallback": "https://img.singhs.com.np/cricket/adelaidestrikers.png",
+        "code": "ADE"
+      },
+      "team2": {
+        "name": "Renegades",
+        "img": "https://img.singhs.com.np/cricket/melbournerenegades.png",
+        "img_fallback": "https://img.singhs.com.np/cricket/melbournerenegades.png",
+        "code": "REN"
+      },
+      "time": "27/01/06 14:00:00",
+      "status": "Upcoming",
+      "endTime": 2.2,
+      "type": "🏆 Big Bash League",
+      "redirectUrl": "https://www.yashintv.xyz/p/m20.html",
+      "links": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "australia",
+      "team1": {
+        "name": "Australia",
+        "img": "https://img.singhs.com.np/cricket/australia.png",
+        "img_fallback": "https://img.singhs.com.np/cricket/australia.png",
+        "code": "AUS"
+      },
+      "team2": {
+        "name": "Newzealand",
+        "img": "https://img.singhs.com.np/cricket/newzealand.png",
+        "img_fallback": "https://img.singhs.com.np/cricket/newzealand.png",
+        "code": "NEW"
+      },
+      "time": "27/01/04 05:15:00",
+      "status": "Upcoming",
+      "endTime": 2.2,
+      "type": "🏆 4th Test",
+      "redirectUrl": "https://www.yashintv.xyz/p/m20.html",
+      "links": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "south",
+      "team1": {
+        "name": "South Africa",
+        "img": "https://img.singhs.com.np/cricket/southafrica.png",
+        "img_fallback": "https://img.singhs.com.np/cricket/southafrica.png",
+        "code": "SOU"
+      },
+      "team2": {
+        "name": "England",
+        "img": "https://img.singhs.com.np/cricket/england.png",
+        "img_fallback": "https://img.singhs.com.np/cricket/england.png",
+        "code": "ENG"
+      },
+      "time": "27/01/03 14:15:00",
+      "status": "Upcoming",
+      "endTime": 2.2,
+      "type": "🏆 3rd Test",
+      "redirectUrl": "https://www.yashintv.xyz/p/m20.html",
+      "links": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
     }
   ]
 }
