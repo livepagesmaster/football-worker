@@ -26,9 +26,11 @@
   .manual-form h3 { font-size: 15px; margin-bottom: 12px; font-weight: 800; }
   .manual-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
   .manual-form label { font-size: 12px; font-weight: 700; color: #555; display: block; margin-bottom: 4px; }
-  .manual-form input { width: 100%; padding: 9px 11px; border: 1px solid #ddd; border-radius: 7px; font-size: 13px; font-family: inherit; outline: none; }
-  .manual-form input:focus { border-color: #2563eb; }
+  .manual-form input, .manual-form select { width: 100%; padding: 9px 11px; border: 1px solid #ddd; border-radius: 7px; font-size: 13px; font-family: inherit; outline: none; }
+  .manual-form input:focus, .manual-form select:focus { border-color: #2563eb; }
   .manual-form .actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+  .btn-apply { background: #2563eb; color: #fff; border: none; padding: 8px 16px; border-radius: 7px; font-weight: 700; cursor: pointer; }
+  .btn-cancel { background: #e5e7eb; color: #444; border: none; padding: 8px 16px; border-radius: 7px; font-weight: 700; cursor: pointer; }
   .search-hero { background: #fff; border: 1px solid #e0e0e0; border-radius: 14px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
   .search-hero input { width: 100%; padding: 14px 18px; border: 2px solid #dbeafe; border-radius: 12px; font-size: 16px; font-family: inherit; outline: none; transition: border-color .15s; background: #f8fbff; }
   .search-hero input:focus { border-color: #2563eb; background: #fff; }
@@ -73,12 +75,10 @@
   .btn-remove { background: #fee2e2; color: #b91c1c; }
   .edit-form { padding: 4px 0; }
   .edit-form label { display: block; font-size: 12px; font-weight: 700; color: #555; margin-bottom: 4px; margin-top: 10px; }
-  .edit-form input { width: 100%; padding: 9px 12px; border: 1px solid #ddd; border-radius: 7px; font-size: 13px; font-family: inherit; outline: none; }
+  .edit-form input, .edit-form select { width: 100%; padding: 9px 12px; border: 1px solid #ddd; border-radius: 7px; font-size: 13px; font-family: inherit; outline: none; }
   .edit-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .edit-form .form-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
   .edit-form .form-actions button { padding: 8px 16px; border: none; border-radius: 7px; font-size: 13px; font-weight: 700; cursor: pointer; }
-  .btn-cancel { background: #e5e7eb; color: #444; }
-  .btn-apply { background: #2563eb; color: #fff; }
   .modal-foot { padding: 12px 20px; border-top: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #666; }
   .modal-foot .danger { background: #fee2e2; color: #b91c1c; border: none; border-radius: 6px; padding: 8px 14px; font-weight: 700; font-size: 13px; cursor: pointer; }
 </style>
@@ -122,11 +122,21 @@
     </div>
     <div class="row">
       <div><label>League</label><input id="mf-league" placeholder="Premier League"></div>
-      <div><label>Start (UTC ISO)</label><input id="mf-start" placeholder="2027-01-02T16:30:00Z"></div>
+      <div><label>Start (your local time)</label><input id="mf-start" type="datetime-local"></div>
     </div>
     <div class="row">
       <div><label>Duration (hours)</label><input id="mf-duration" value="2.2"></div>
-      <div><label>Redirect URL</label><input id="mf-redirect" placeholder="https://www.yashintv.xyz/p/match-details.html?id=..."></div>
+      <div><label>Status</label>
+        <select id="mf-status">
+          <option value="auto">Auto (from time)</option>
+          <option value="Upcoming">Upcoming</option>
+          <option value="LIVE">LIVE</option>
+          <option value="Ended">Ended</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div style="grid-column:1/-1;"><label>Redirect URL</label><input id="mf-redirect" placeholder="https://www.yashintv.xyz/p/match-details.html?id=..."></div>
     </div>
     <div class="actions">
       <button class="btn-cancel" onclick="document.getElementById('manualForm').classList.remove('open')">Cancel</button>
@@ -192,6 +202,32 @@ function isWomenLeague(name) { const lower = (name || "").toLowerCase(); return 
 function parseStart(iso) { if (!iso) return Infinity; const t = new Date(iso).getTime(); return isNaN(t) ? Infinity : t; }
 function formatDate(iso) { if (!iso) return ""; try { return new Date(iso).toLocaleDateString([], { month: "short", day: "numeric" }); } catch { return ""; } }
 function formatTimeOnly(iso) { if (!iso) return ""; try { return new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); } catch { return ""; } }
+
+function localInputToUtcIso(val) {
+  if (!val) return "";
+  try {
+    const d = new Date(val);
+    return d.toISOString().replace(/\.\d{3}Z$/, "Z");
+  } catch { return ""; }
+}
+function utcIsoToLocalInput(iso) {
+  if (!iso) return "";
+  try {
+    const d = new Date(iso);
+    const pad = n => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  } catch { return ""; }
+}
+function computeAutoStatus(startIso, durationHours) {
+  if (!startIso) return "Upcoming";
+  const s = new Date(startIso).getTime();
+  if (isNaN(s)) return "Upcoming";
+  const end = s + (durationHours || 2.2) * 3600 * 1000;
+  const now = Date.now();
+  if (now >= end) return "Ended";
+  if (now >= s) return "LIVE";
+  return "Upcoming";
+}
 
 function b64EncodeUnicode(str) {
   const bytes = new TextEncoder().encode(str);
@@ -328,6 +364,7 @@ function editMatch(eid) {
   const m = selectedMatches.find(x => String(x.event_id || x.slug || x.id) === String(eid));
   if (!m) return;
   const body = document.getElementById("modalBody");
+  const st = m.status_override || "auto";
   body.innerHTML = `
     <div class="edit-form">
       <h3>Edit match</h3>
@@ -342,11 +379,20 @@ function editMatch(eid) {
       <label>League</label>
       <input id="ef-league" type="text" value="${escapeHtml(m.league || "")}">
       <div class="row">
-        <div><label>Start (ISO)</label><input id="ef-start" type="text" value="${escapeHtml(m.start || "")}" placeholder="2026-10-16T08:30Z"></div>
+        <div><label>Start (your local time)</label><input id="ef-start" type="datetime-local" value="${escapeHtml(utcIsoToLocalInput(m.start))}"></div>
         <div><label>Duration (hours)</label><input id="ef-duration" type="text" value="${escapeHtml(String(m.duration ?? "2.2"))}"></div>
       </div>
-      <label>Redirect URL (stream link)</label>
-      <input id="ef-redirect" type="text" value="${escapeHtml(m.redirect_url || "")}" placeholder="https://...">
+      <div class="row">
+        <div><label>Status</label>
+          <select id="ef-status">
+            <option value="auto" ${st === "auto" ? "selected" : ""}>Auto (from time)</option>
+            <option value="Upcoming" ${st === "Upcoming" ? "selected" : ""}>Upcoming</option>
+            <option value="LIVE" ${st === "LIVE" ? "selected" : ""}>LIVE</option>
+            <option value="Ended" ${st === "Ended" ? "selected" : ""}>Ended</option>
+          </select>
+        </div>
+        <div><label>Redirect URL (stream link)</label><input id="ef-redirect" type="text" value="${escapeHtml(m.redirect_url || "")}" placeholder="https://..."></div>
+      </div>
       <div class="form-actions">
         <button class="btn-cancel" onclick="renderModalBody()">Cancel</button>
         <button class="btn-apply" onclick="applyEdit('${escapeHtml(String(eid))}')">Apply</button>
@@ -359,12 +405,16 @@ function applyEdit(eid) {
   const idx = selectedMatches.findIndex(m => String(m.event_id || m.slug || m.id) === String(eid));
   if (idx === -1) return;
   const get = id => document.getElementById(id).value.trim();
+  const startLocal = get("ef-start");
+  const startUtc = startLocal ? localInputToUtcIso(startLocal) : selectedMatches[idx].start;
+  const stChoice = get("ef-status");
   selectedMatches[idx] = {
     ...selectedMatches[idx],
     team1: get("ef-team1"), team1_logo: get("ef-team1_logo"),
     team2: get("ef-team2"), team2_logo: get("ef-team2_logo"),
-    league: get("ef-league"), start: get("ef-start"),
+    league: get("ef-league"), start: startUtc,
     duration: parseFloat(get("ef-duration")) || 2.2,
+    status_override: stChoice === "auto" ? null : stChoice,
     redirect_url: get("ef-redirect"), _custom: true,
   };
   pendingSave = true; renderModalBody(); updateMySelButton(); toast("Updated — click Save to apply");
@@ -383,15 +433,15 @@ function clearAllSelection() {
 }
 
 /* ---- Manual football match ---- */
-function openManualForm() {
-  document.getElementById("manualForm").classList.add("open");
-}
+function openManualForm() { document.getElementById("manualForm").classList.add("open"); }
 
 function saveManualMatch() {
   const get = id => document.getElementById(id).value.trim();
   const team1 = get("mf-team1"), team2 = get("mf-team2");
   if (!team1 || !team2) { toast("Team names required", true); return; }
-  const start = get("mf-start") || new Date().toISOString();
+  const start = localInputToUtcIso(get("mf-start")) || new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+  const duration = parseFloat(get("mf-duration")) || 2.2;
+  const statusChoice = get("mf-status");
   const slug = team1.split(" ")[0].toLowerCase().replace(/[^a-z0-9]/g, "") || "match";
   const eid = "manual-" + Date.now();
   const entry = {
@@ -404,7 +454,8 @@ function saveManualMatch() {
     league_id: null,
     league_country: "",
     start,
-    duration: parseFloat(get("mf-duration")) || 2.2,
+    duration,
+    status_override: statusChoice === "auto" ? null : statusChoice,
     event_id: eid,
     slug,
     redirect_url: get("mf-redirect") || `https://www.yashintv.xyz/p/match-details.html?id=${slug}`,
@@ -415,8 +466,9 @@ function saveManualMatch() {
   selectedIds.add(eid);
   pendingSave = true;
   document.getElementById("manualForm").classList.remove("open");
-  // Clear form
   ["mf-team1","mf-team2","mf-t1logo","mf-t2logo","mf-league","mf-start","mf-redirect"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("mf-duration").value = "2.2";
+  document.getElementById("mf-status").value = "auto";
   updateCounter(); updateMySelButton();
   toast("Manual match added — click Save to apply");
   render();
@@ -653,17 +705,22 @@ async function syncLinks() {
     const hasCola = !!colaMain;
 
     let entry;
+    let provider;
     if (!hasPpv && !hasCola) {
       entry = { common: null };
+      provider = null;
     } else if (hasPpv !== hasCola) {
       const one = hasPpv ? { type: "iframe", url: ppvMain || ppvSub } : { type: "hls", url: colaMain };
       entry = { common: one };
+      provider = hasPpv ? "ppv" : "cola";
     } else {
       for (let i = 0; i < 9; i++) if (proposals[i]) slot[`link${i + 1}`] = proposals[i];
       entry = slot;
+      provider = "both";
     }
 
     entry._source = "football";
+    entry._provider = provider;
     links[matchSlug] = entry;
   });
 
