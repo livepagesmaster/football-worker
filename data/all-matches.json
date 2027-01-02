@@ -365,8 +365,8 @@
       "team2": "Eastleigh",
       "team1_logo": "",
       "team1_logo_fallback": "",
-      "team2_logo": "",
-      "team2_logo_fallback": "",
+      "team2_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3897.png",
+      "team2_logo_fallback": "https://a.espncdn.com/i/teamlogos/soccer/500/3897.png",
       "league": "English National League",
       "league_id": null,
       "league_country": "",
@@ -1979,6 +1979,21 @@
       "duration": 2.2,
       "event_id": "401944065",
       "slug": "fcjurez"
+    },
+    {
+      "team1": "Newcastle Jets",
+      "team2": "Auckland FC",
+      "team1_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/5323.png",
+      "team1_logo_fallback": "https://a.espncdn.com/i/teamlogos/soccer/500/5323.png",
+      "team2_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/22344.png",
+      "team2_logo_fallback": "https://a.espncdn.com/i/teamlogos/soccer/500/22344.png",
+      "league": "Australian A-League Men",
+      "league_id": null,
+      "league_country": "",
+      "start": "2027-01-09T06:00Z",
+      "duration": 2.2,
+      "event_id": "401892102",
+      "slug": "newcastlejets"
     }
   ]
 }
