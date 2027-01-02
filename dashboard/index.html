@@ -20,6 +20,16 @@
   .counter { font-size: 13px; font-weight: 700; color: #2563eb; background: #eff6ff; padding: 6px 14px; border-radius: 8px; border: 1px solid #dbeafe; }
   .my-sel-btn { font-size: 13px; font-weight: 700; color: #fff; background: #7c3aed; padding: 6px 14px; border-radius: 8px; border: none; cursor: pointer; position: relative; }
   .logout { padding: 6px 14px; font-size: 12px; font-weight: 600; background: #e5e7eb; border: none; border-radius: 6px; cursor: pointer; color: #444; }
+  .sport-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .sport-tab { padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; border: 1px solid #e0e0e0; background: #fff; color: #444; }
+  .sport-tab.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .manual-btn { background: #f59e0b; color: #fff; border: none; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .manual-form { background: #fff; border: 1px solid #e0e0e0; border-radius: 10px; padding: 16px; margin-bottom: 16px; display: none; }
+  .manual-form.open { display: block; }
+  .manual-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .manual-form label { font-size: 12px; font-weight: 700; color: #555; display: block; margin-bottom: 4px; }
+  .manual-form input { width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; font-family: inherit; outline: none; }
+  .manual-form .actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
   .search-hero { background: #fff; border: 1px solid #e0e0e0; border-radius: 14px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
   .search-hero input { width: 100%; padding: 14px 18px; border: 2px solid #dbeafe; border-radius: 12px; font-size: 16px; font-family: inherit; outline: none; transition: border-color .15s; background: #f8fbff; }
   .search-hero input:focus { border-color: #2563eb; background: #fff; }
@@ -95,16 +105,54 @@
       <button class="logout" id="logoutBtn">Lock</button>
     </div>
   </div>
-  <div class="search-hero">
-    <input type="text" id="search" placeholder="Type team or league to search…" autofocus autocomplete="off">
-    <div class="hint" id="hint">Start typing to see matches — results are sorted by date.</div>
+
+  <div class="sport-tabs">
+    <button class="sport-tab active" data-sport="football">⚽ Football</button>
+    <button class="sport-tab" data-sport="cricket">🏏 Cricket</button>
+    <button class="sport-tab" data-sport="others">🥊 Others</button>
   </div>
-  <div class="filters" id="filters"></div>
-  <div class="toolbar">
-    <label class="toggle"><input type="checkbox" id="onlySelected"><span>Only selected</span></label>
-    <span class="count" id="resultCount"></span>
-    <button class="btn-save" id="saveBtn">Save</button>
+
+  <div class="manual-form" id="manualForm">
+    <h3 style="margin-bottom:10px;">Add manual match</h3>
+    <div class="row">
+      <div><label>Team 1</label><input id="mf-team1"></div>
+      <div><label>Team 2</label><input id="mf-team2"></div>
+    </div>
+    <div class="row">
+      <div><label>Team 1 logo</label><input id="mf-t1logo"></div>
+      <div><label>Team 2 logo</label><input id="mf-t2logo"></div>
+    </div>
+    <div class="row">
+      <div><label>League</label><input id="mf-league"></div>
+      <div><label>Start (UTC ISO)</label><input id="mf-start" placeholder="2027-01-01T16:30:00Z"></div>
+    </div>
+    <div class="row">
+      <div><label>Redirect URL</label><input id="mf-redirect"></div>
+      <div><label>Slug (id)</label><input id="mf-slug" placeholder="auto"></div>
+    </div>
+    <div class="actions">
+      <button class="btn-cancel" onclick="document.getElementById('manualForm').classList.remove('open')">Cancel</button>
+      <button class="btn-apply" onclick="saveManualMatch()">Save</button>
+    </div>
   </div>
+
+  <div id="footballPanel">
+    <div class="search-hero">
+      <input type="text" id="search" placeholder="Type team or league to search…" autofocus autocomplete="off">
+      <div class="hint" id="hint">Start typing to see matches — results are sorted by date.</div>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="toolbar">
+      <label class="toggle"><input type="checkbox" id="onlySelected"><span>Only selected</span></label>
+      <span class="count" id="resultCount"></span>
+      <button class="btn-save" id="saveBtn">Save</button>
+    </div>
+  </div>
+
+  <div id="sportToolbar" style="display:none; margin-bottom:16px;">
+    <button class="manual-btn" onclick="openManualForm()">+ Add manual match</button>
+  </div>
+
   <div id="content"><div class="empty">Start typing above to search for matches.</div></div>
 </div>
 
@@ -129,11 +177,14 @@ const REPO_OWNER = "livepagesmaster";
 const REPO_NAME  = "football-worker";
 const BRANCH     = "main";
 const MATCHES_URL = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/data/all-matches.json`;
-const SELECTED_PATH = "data/selected.json";
-const API_BASE = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${SELECTED_PATH}`;
+const SELECTED_PATHS = {
+  football: "data/selected.json",
+  cricket:  "data/cricket-selected.json",
+  others:   "data/other-selected.json"
+};
+const API_BASE = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${SELECTED_PATHS.football}`;
 const TOKEN_KEY = "gh_token_fw";
 
-// Read links.json from the Cloudflare Pages URL (CORS-safe, same as Link Manager).
 const LINKS_READ_URL = "https://football-feed.pages.dev/links.json";
 const LINKS_WRITE_PATH = "data/links.json";
 
@@ -143,7 +194,9 @@ const WOMEN_KEYWORDS = ["women", "wsl", "nwsl", "(w)", " w ", "femminile", "fém
 let allMatches = [];
 let selectedMatches = [];
 let selectedIds = new Set();
+let selectedBySport = { football: [], cricket: [], others: [] };
 let pendingSave = false;
+let currentSport = "football";
 
 function getToken() { return localStorage.getItem(TOKEN_KEY) || ""; }
 function setToken(t) { localStorage.setItem(TOKEN_KEY, t); }
@@ -188,7 +241,22 @@ function showDashboard() { document.getElementById("lock").style.display = "none
 function lock() { clearToken(); location.reload(); }
 
 async function loadAll() { const r = await fetch(MATCHES_URL + "?t=" + Date.now(), { cache: "no-store" }); const j = await r.json(); allMatches = Array.isArray(j.matches) ? j.matches : []; }
-async function loadSelected() { try { const r = await fetch(`https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/${SELECTED_PATH}?t=${Date.now()}`, { cache: "no-store" }); if (!r.ok) { selectedMatches = []; selectedIds = new Set(); return; } const j = await r.json(); selectedMatches = (j.matches || []).map(m => ({ ...m })); selectedIds = new Set(selectedMatches.map(m => String(m.event_id))); } catch { selectedMatches = []; selectedIds = new Set(); } }
+
+async function loadSelected() {
+  const results = await Promise.all(Object.entries(SELECTED_PATHS).map(async ([sport, path]) => {
+    try {
+      const r = await fetch(`https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/${path}?t=${Date.now()}`, { cache: "no-store" });
+      if (!r.ok) return [sport, []];
+      const j = await r.json();
+      return [sport, Array.isArray(j.matches) ? j.matches : []];
+    } catch { return [sport, []]; }
+  }));
+  results.forEach(([sport, list]) => {
+    selectedBySport[sport] = list.map(m => ({ ...m }));
+  });
+  selectedMatches = selectedBySport.football;
+  selectedIds = new Set(selectedMatches.map(m => String(m.slug || m.event_id || m.id)));
+}
 
 function buildQuickFilters() {
   const wrap = document.getElementById("filters");
@@ -199,6 +267,7 @@ function buildQuickFilters() {
 }
 
 function render() {
+  if (currentSport !== "football") { renderSportListView(); return; }
   const q = document.getElementById("search").value.trim().toLowerCase(), onlySelected = document.getElementById("onlySelected").checked;
   const content = document.getElementById("content"), countEl = document.getElementById("resultCount");
   const searching = q.length > 0; let list = allMatches;
@@ -232,6 +301,26 @@ function render() {
   content.innerHTML = `<div class="match-list">${rows}</div>` + (truncated ? `<div class="empty" style="padding:16px;">Showing first ${MAX_RESULTS} of ${sorted.length}.</div>` : "");
   countEl.textContent = `${sorted.length} result${sorted.length === 1 ? "" : "s"}`;
   updateCounter();
+}
+
+function renderSportListView() {
+  const content = document.getElementById("content");
+  const selected = selectedBySport[currentSport] || [];
+  if (!selected.length) {
+    content.innerHTML = `<div class="empty">No ${currentSport} matches yet. Click "Add manual match".</div>`;
+    return;
+  }
+  const rows = selected.map(m => `
+    <div class="match" style="cursor:default;">
+      <div class="col-main">
+        <div class="teams">${escapeHtml(m.team1)} vs ${escapeHtml(m.team2)}</div>
+        <div class="league">${escapeHtml(m.league || "")} · ${escapeHtml(formatDate(m.start))}</div>
+      </div>
+      <div class="col-time">
+        <button class="btn-remove" onclick="deleteSportMatch('${escapeHtml(String(m.slug || m.id))}')">Delete</button>
+      </div>
+    </div>`).join("");
+  content.innerHTML = `<div class="match-list">${rows}</div>`;
 }
 
 function toggleMatch(cb) {
@@ -322,22 +411,7 @@ function removeFromSelection(eid) { selectedIds.delete(String(eid)); selectedMat
 function clearAllSelection() { if (!selectedMatches.length) return; if (!confirm(`Clear all ${selectedMatches.length} selected matches?`)) return; selectedIds.clear(); selectedMatches = []; pendingSave = true; updateCounter(); updateMySelButton(); renderModalBody(); render(); toast("Cleared — click Save to apply"); }
 
 /* ============================================================
-   SAVE — split into two INDEPENDENT operations.
-
-   1) saveSelection(): saves data/selected.json ONLY.
-      Cannot be blocked or failed by anything link-related.
-
-   2) syncLinks(): runs AFTER the match save succeeds, fire-and-forget.
-      Updates data/links.json. Any failure is a soft notice, never
-      "Save failed".
-
-   SAFETY GUARDS:
-   - links.json is READ from the Cloudflare Pages URL (CORS-safe).
-   - If the current links.json can't be read, ABORT the write so
-     cricket/other links can never be wiped by an empty base.
-   - A 404 is treated as "no file yet" → start from {}.
-   - Entries written here are tagged `_source: "football"`.
-   - Cleanup deletes ONLY tagged football entries no longer selected.
+   SAVE — split into two independent operations.
    ============================================================ */
 
 async function getFileSha(apiUrl, token) {
@@ -385,7 +459,6 @@ async function putFile(apiUrl, token, contentStr, message, sha, attempts = 3) {
 async function saveSelection() {
   const token = getToken();
   if (!token) return lock();
-
   const btn = document.getElementById("saveBtn");
   btn.disabled = true; btn.textContent = "Saving…";
 
@@ -402,6 +475,7 @@ async function saveSelection() {
 
   if (result.ok) {
     pendingSave = false;
+    selectedBySport.football = selectedMatches;
     toast("Matches saved — links updating in background…");
     syncLinks().then(res => {
       if (res.ok) toast("Links updated — feed rebuilds in a minute");
@@ -412,16 +486,11 @@ async function saveSelection() {
   }
 }
 
-/* ---- Link sync: completely independent of the match save ---- */
 async function syncLinks() {
   const token = getToken();
   if (!token) return { ok: false, err: "no token" };
-
   const linksApi = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${LINKS_WRITE_PATH}`;
 
-  // READ-GUARD: fetch current links.json from the Cloudflare Pages URL.
-  // - 404 → treat as "no file yet" → {} (fresh repo can still save).
-  // - network error / non-OK / non-404 → abort to avoid wiping other sports.
   let links = null;
   try {
     const r = await fetchWithTimeout(`${LINKS_READ_URL}?t=${Date.now()}`, { cache: "no-store" }, 12000);
@@ -465,13 +534,10 @@ async function syncLinks() {
 
     ppvStreams.forEach(s => {
       const [p1, p2] = ppvTeams(s.name);
-
       const p1Exact = !!(p1 && (p1 === t1 || p1 === t2));
       const p2Exact = !!(p2 && (p2 === t1 || p2 === t2));
       const exactCount = (p1Exact ? 1 : 0) + (p2Exact ? 1 : 0);
-
       const partial = [...t1t, ...t2t].filter(x => p1.includes(x) || p2.includes(x)).length;
-
       if (exactCount === 0 && partial === 0) return;
 
       let sc = 0;
@@ -554,9 +620,7 @@ async function syncLinks() {
     const ppv = findPpv(mf);
     const ppvMain = ppv[0]?.iframe || null;
     const ppvSub  = ppv[0]?.substreams?.[0]?.iframe || ppvMain;
-
     const cola = findCola(mf);
-
     const asUrl = v => { const m = String(v || "").match(/https?:\/\/[^\s"'<>]+/); return m ? m[0] : null; };
 
     let colaMain = asUrl(cola?.videoUrl) || asUrl(cola?.video_url);
@@ -584,9 +648,7 @@ async function syncLinks() {
     if (!hasPpv && !hasCola) {
       entry = { common: null };
     } else if (hasPpv !== hasCola) {
-      const one = hasPpv
-        ? { type: "iframe", url: ppvMain || ppvSub }
-        : { type: "hls",    url: colaMain };
+      const one = hasPpv ? { type: "iframe", url: ppvMain || ppvSub } : { type: "hls", url: colaMain };
       entry = { common: one };
     } else {
       for (let i = 0; i < 9; i++) if (proposals[i]) slot[`link${i + 1}`] = proposals[i];
@@ -597,7 +659,6 @@ async function syncLinks() {
     links[matchSlug] = entry;
   });
 
-  // Cleanup: only stale tagged football entries. Cricket / other / manual untouched.
   Object.keys(links).forEach(slug => {
     if (activeSlugs.has(slug)) return;
     if (links[slug] && links[slug]._source === "football") delete links[slug];
@@ -607,10 +668,105 @@ async function syncLinks() {
   return await putFile(linksApi, token, JSON.stringify(links, null, 2), "Sync links with selected matches", sha);
 }
 
+/* ---- Manual add + delete for cricket/others ---- */
+window.deleteSportMatch = async function(slug) {
+  if (!confirm("Delete this match and its links?")) return;
+  const token = getToken();
+  if (!token) return lock();
+  const sport = currentSport;
+  const path = SELECTED_PATHS[sport];
+
+  const list = (selectedBySport[sport] || []).filter(m => String(m.slug || m.id) !== slug);
+  const payload = { matches: list, updated_at: new Date().toISOString() };
+  const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${path}`;
+  const sha = await getFileSha(apiUrl, token);
+  const putRes = await putFile(apiUrl, token, JSON.stringify(payload, null, 2), `Remove ${sport} match ${slug}`, sha);
+  if (!putRes.ok) { toast("Delete failed: " + putRes.err, true); return; }
+
+  try {
+    const linksApi = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${LINKS_WRITE_PATH}`;
+    const linksSha = await getFileSha(linksApi, token);
+    const r = await fetchWithTimeout(`${LINKS_READ_URL}?t=${Date.now()}`, { cache: "no-store" });
+    if (r.ok) {
+      const links = await r.json();
+      if (links && links[slug]) {
+        delete links[slug];
+        await putFile(linksApi, token, JSON.stringify(links, null, 2), `Remove links for ${slug}`, linksSha);
+      }
+    }
+  } catch {}
+
+  selectedBySport[sport] = list;
+  toast("Deleted — rebuilding feed");
+  renderSportListView();
+};
+
+function openManualForm() {
+  if (currentSport === "football") { toast("Use the football selector for football matches", true); return; }
+  document.getElementById("manualForm").classList.add("open");
+}
+
+async function saveManualMatch() {
+  const token = getToken();
+  if (!token) return lock();
+  const get = id => document.getElementById(id).value.trim();
+  const sport = currentSport;
+  const team1 = get("mf-team1"), team2 = get("mf-team2");
+  if (!team1 || !team2) { toast("Team names required", true); return; }
+  const slug = get("mf-slug") || team1.split(" ")[0].toLowerCase().replace(/[^a-z0-9]/g, "");
+  const entry = {
+    team1, team2,
+    team1_logo: get("mf-t1logo"),
+    team2_logo: get("mf-t2logo"),
+    league: get("mf-league"),
+    start: get("mf-start"),
+    redirect_url: get("mf-redirect") || "https://www.yashintv.xyz/p/m20.html",
+    slug,
+    _manual: true,
+    source: "manual"
+  };
+  const list = [...(selectedBySport[sport] || []), entry];
+  const path = SELECTED_PATHS[sport];
+  const payload = { matches: list, updated_at: new Date().toISOString() };
+  const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${path}`;
+  const sha = await getFileSha(apiUrl, token);
+  const res = await putFile(apiUrl, token, JSON.stringify(payload, null, 2), `Add manual ${sport} match`, sha);
+  if (!res.ok) { toast("Save failed: " + res.err, true); return; }
+  selectedBySport[sport] = list;
+  document.getElementById("manualForm").classList.remove("open");
+  toast("Added — feed rebuilds in a minute");
+  renderSportListView();
+}
+
+window.openManualForm = openManualForm;
+window.saveManualMatch = saveManualMatch;
+window.renderSportListView = renderSportListView;
+
+function setupSportTabs() {
+  document.querySelectorAll(".sport-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".sport-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentSport = btn.dataset.sport;
+      const fb = document.getElementById("footballPanel");
+      const st = document.getElementById("sportToolbar");
+      if (currentSport === "football") {
+        fb.style.display = "block"; st.style.display = "none";
+        render();
+      } else {
+        fb.style.display = "none"; st.style.display = "block";
+        document.getElementById("manualForm").classList.remove("open");
+        renderSportListView();
+      }
+    });
+  });
+}
+
 async function init() {
   document.getElementById("content").innerHTML = `<div class="loading">Loading matches…</div>`;
   try { await loadSelected(); await loadAll(); } catch (e) { return; }
-  buildQuickFilters(); updateMySelButton(); setTimeout(() => document.getElementById("search").focus(), 100); render();
+  buildQuickFilters(); updateMySelButton(); setupSportTabs();
+  setTimeout(() => document.getElementById("search").focus(), 100); render();
 }
 
 document.getElementById("unlockBtn").addEventListener("click", unlock);
