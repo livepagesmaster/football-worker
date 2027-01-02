@@ -1,16 +1,21 @@
-
 #!/usr/bin/env python3
+"""
+ESPN soccer scraper — matches only, no scorecards.
 
+Pulls every soccer league ESPN publishes, for every date in the window,
+and writes the same {"matches": [...]} schema to data/all-matches.json.
+
+Stdlib only — no pip install, no Playwright, no stealth.
+"""
 import json
 import re
 import sys
+import time
+import urllib.request
+import urllib.error
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urlunparse
 from zoneinfo import ZoneInfo
-
-from playwright.sync_api import sync_playwright
-
 
 TIMEZONE = "Asia/Kathmandu"
 FUTURE_DAYS = 7
@@ -20,477 +25,186 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 OUT_FILE = DATA_DIR / "all-matches.json"
 
+LEAGUES_URL = "https://sports.core.api.espn.com/v2/sports/soccer/leagues?limit=1000"
+SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard?dates={date}"
 
-def fetch_all_dates(dates: list[str]) -> dict[str, dict]:
-    """
-    Loads FotMob using headless Chromium and captures
-    /api/data/matches responses.
+UA = "Mozilla/5.0 (compatible; football-worker/1.0)"
+REQUEST_TIMEOUT = 20
+RETRIES = 2
 
-    Logs HTTP statuses and failed requests for diagnosis.
-    """
+FALLBACK_SLUGS = [
+    "eng.1", "eng.2", "eng.3", "eng.4", "eng.5",
+    "esp.1", "esp.2", "ita.1", "ita.2", "ger.1", "ger.2",
+    "fra.1", "fra.2", "ned.1", "por.1", "sco.1",
+    "uefa.champions", "uefa.europa", "uefa.europa.conf",
+    "concacaf.champions", "concacaf.leagues.cup",
+    "usa.1", "usa.nwsl", "mex.1", "bra.1", "arg.1",
+    "ksa.1", "jpn.1", "kor.1", "aus.1", "ind.1",
+]
 
-    results: dict[str, dict] = {}
 
-    fotmob_host = "www.fotmob.com"
-    home_url = f"https://{fotmob_host}/"
-
-    with sync_playwright() as p:
-
-        browser = p.chromium.launch(
-            headless=True,
-            args=[
-                "--no-sandbox",
-                "--disable-dev-shm-usage",
-            ],
-        )
-
-        context = browser.new_context(
-            timezone_id=TIMEZONE,
-            locale="en-US",
-            user_agent=(
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                "AppleWebKit/537.36 (KHTML, like Gecko) "
-                "Chrome/131.0.0.0 Safari/537.36"
-            ),
-        )
-
-        page = context.new_page()
-
-        # Block unnecessary resources to reduce execution time.
-        page.route(
-            "**/*",
-            lambda route: route.abort()
-            if route.request.resource_type in {
-                "image",
-                "media",
-                "font",
-            }
-            else route.continue_(),
-        )
-
-        def handle_response(response):
-
-            if "/api/data/matches" not in response.url:
-                return
-
-            print(
-                f"  [API RESPONSE] HTTP {response.status}: "
-                f"{response.url}",
-                flush=True,
-            )
-
-            match = re.search(
-                r"[?&]date=(\d{8})",
-                response.url,
-            )
-
-            if not match:
-                return
-
-            date_str = match.group(1)
-
-            if response.status == 200:
-
-                try:
-                    payload = response.json()
-
-                    if isinstance(payload, dict):
-                        results[date_str] = payload
-
-                        print(
-                            f"  [{date_str}] JSON captured successfully",
-                            flush=True,
-                        )
-
-                except Exception as e:
-
-                    print(
-                        f"  [{date_str}] JSON parsing error: {e}",
-                        file=sys.stderr,
-                        flush=True,
-                    )
-
-        def handle_failed_request(request):
-
-            if "/api/data/matches" in request.url:
-
-                print(
-                    f"  [API REQUEST FAILED] {request.url} "
-                    f"| {request.failure}",
-                    file=sys.stderr,
-                    flush=True,
-                )
-
-        page.on("response", handle_response)
-        page.on("requestfailed", handle_failed_request)
-
+def http_get_json(url: str):
+    last_err = None
+    for attempt in range(RETRIES + 1):
         try:
-
-            print(
-                "Opening FotMob homepage...",
-                flush=True,
-            )
-
-            response = page.goto(
-                home_url,
-                wait_until="domcontentloaded",
-                timeout=45000,
-            )
-
-            print(
-                "Homepage HTTP status: "
-                f"{response.status if response else 'No response'}",
-                flush=True,
-            )
-
-            page.wait_for_timeout(5000)
-
-            for date_str in dates:
-
-                if date_str in results:
-                    print(
-                        f"  [{date_str}] Already captured",
-                        flush=True,
-                    )
-                    continue
-
-                date_url = (
-                    f"https://{fotmob_host}/"
-                    f"?date={date_str}&timezone={TIMEZONE}"
-                )
-
-                print(
-                    f"\nRequesting date: {date_str}",
-                    flush=True,
-                )
-
-                try:
-
-                    response = page.goto(
-                        date_url,
-                        wait_until="domcontentloaded",
-                        timeout=45000,
-                    )
-
-                    print(
-                        "  Page navigation status: "
-                        f"{response.status if response else 'No response'}",
-                        flush=True,
-                    )
-
-                    # Allow client-side JavaScript requests to complete.
-                    page.wait_for_timeout(5000)
-
-                    if date_str in results:
-
-                        print(
-                            f"  [{date_str}] Successfully fetched",
-                            flush=True,
-                        )
-
-                    else:
-
-                        print(
-                            f"  [{date_str}] No successful API response captured",
-                            file=sys.stderr,
-                            flush=True,
-                        )
-
-                except Exception as e:
-
-                    print(
-                        f"  [{date_str}] Navigation error: {e}",
-                        file=sys.stderr,
-                        flush=True,
-                    )
-
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
+                raw = resp.read().decode("utf-8", errors="replace")
+                return json.loads(raw)
+        except urllib.error.HTTPError as e:
+            last_err = f"HTTP {e.code}"
         except Exception as e:
+            last_err = str(e)
+        if attempt < RETRIES:
+            time.sleep(0.6 * (attempt + 1))
+    print(f"  [warn] {url} -> {last_err}", file=sys.stderr)
+    return None
 
-            print(
-                f"Homepage/browser error: {e}",
-                file=sys.stderr,
-                flush=True,
-            )
 
-        finally:
+def fetch_league_slugs() -> list[str]:
+    data = http_get_json(LEAGUES_URL)
+    slugs = []
+    if isinstance(data, dict):
+        items = data.get("items") or data.get("leagues") or []
+        for it in items:
+            if isinstance(it, dict):
+                slug = it.get("slug") or it.get("abbreviation")
+                if slug:
+                    slugs.append(str(slug))
+    elif isinstance(data, list):
+        for it in data:
+            if isinstance(it, dict) and it.get("slug"):
+                slugs.append(str(it["slug"]))
+    seen = set()
+    out = []
+    for s in slugs:
+        if s not in seen:
+            seen.add(s)
+            out.append(s)
+    if not out:
+        print("  [warn] league list empty — using fallback slugs", file=sys.stderr)
+        return list(FALLBACK_SLUGS)
+    return out
 
-            browser.close()
 
-    return results
+def normalize_start(iso: str) -> str:
+    if not iso:
+        return ""
+    m = re.match(r"(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})", iso)
+    return (m.group(1) + "Z") if m else iso
 
 
 def team_slug(name: str) -> str:
-
     if not name:
         return "unknown"
-
-    return re.sub(
-        r"[^a-z0-9]",
-        "",
-        name.strip().lower(),
-    )
+    return re.sub(r"[^a-z0-9]", "", name.strip().lower())
 
 
-def logo_url(team_id):
+def parse_event(ev: dict, league_name: str, league_country: str) -> dict | None:
+    try:
+        comps = (ev.get("competitions") or [{}])[0]
+        competitors = comps.get("competitors") or []
+        home = next((c for c in competitors if c.get("homeAway") == "home"), None)
+        away = next((c for c in competitors if c.get("homeAway") == "away"), None)
+        if not home or not away:
+            return None
+        h_team = home.get("team") or {}
+        a_team = away.get("team") or {}
 
-    if not team_id:
-        return ""
+        def logo(t):
+            logos = t.get("logos") or []
+            if logos and isinstance(logos[0], dict):
+                return logos[0].get("href") or ""
+            return t.get("logo") or ""
 
-    host = "img.singhs.com.np"
+        status = (ev.get("status") or {}).get("type") or {}
+        if status.get("completed") or status.get("name") == "STATUS_CANCELED":
+            return None
 
-    return urlunparse(
-        (
-            "https",
-            host,
-            f"/team/{team_id}.png",
-            "",
-            "",
-            "",
-        )
-    )
+        start = normalize_start(ev.get("date") or "")
+        if not start:
+            return None
 
-
-def logo_fallback(team_id):
-
-    if not team_id:
-        return ""
-
-    host = "images.fotmob.com"
-
-    return urlunparse(
-        (
-            "https",
-            host,
-            f"/image_resources/logo/teamlogo/{team_id}.png",
-            "",
-            "",
-            "",
-        )
-    )
-
-
-def normalize_start(utc_time):
-
-    if not utc_time:
+        return {
+            "team1": h_team.get("displayName") or h_team.get("name") or "TBD",
+            "team2": a_team.get("displayName") or a_team.get("name") or "TBD",
+            "team1_logo": logo(h_team),
+            "team1_logo_fallback": logo(h_team),
+            "team2_logo": logo(a_team),
+            "team2_logo_fallback": logo(a_team),
+            "league": league_name or "Football",
+            "league_id": None,
+            "league_country": league_country or "",
+            "start": start,
+            "duration": 2.2,
+            "event_id": ev.get("id"),
+            "slug": team_slug(h_team.get("displayName") or h_team.get("name") or ""),
+        }
+    except Exception as e:
+        print(f"  [warn] skip event: {e}", file=sys.stderr)
         return None
-
-    match = re.match(
-        r"(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})",
-        utc_time,
-    )
-
-    if match:
-        return match.group(1) + "Z"
-
-    return utc_time
-
-
-def transform_match(lg: dict, m: dict) -> dict:
-
-    team1 = (m.get("home") or {}).get("name") or "TBD"
-    team2 = (m.get("away") or {}).get("name") or "TBD"
-
-    home_id = (m.get("home") or {}).get("id")
-    away_id = (m.get("away") or {}).get("id")
-
-    league = lg.get("name") or "Football"
-    league_id = lg.get("primaryId") or lg.get("id")
-    league_country = lg.get("ccode") or ""
-
-    fallback_ts = datetime.fromtimestamp(
-        (m.get("timeTS") or 0) / 1000,
-        tz=timezone.utc,
-    ).strftime("%Y-%m-%dT%H:%MZ")
-
-    start = normalize_start(
-        (m.get("status") or {}).get("utcTime") or fallback_ts
-    )
-
-    event_id = m.get("id")
-
-    return {
-        "team1": team1,
-        "team2": team2,
-
-        "team1_logo": logo_url(home_id),
-        "team1_logo_fallback": logo_fallback(home_id),
-
-        "team2_logo": logo_url(away_id),
-        "team2_logo_fallback": logo_fallback(away_id),
-
-        "league": league,
-        "league_id": league_id,
-        "league_country": league_country,
-
-        "start": start,
-        "duration": 2.2,
-
-        "event_id": event_id,
-        "slug": team_slug(team1),
-    }
 
 
 def main():
-
-    DATA_DIR.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
-
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
     now = datetime.now(timezone.utc)
-
-    local_today = now.astimezone(
-        ZoneInfo(TIMEZONE)
-    ).date()
-
-    cutoff_start = now - timedelta(
-        minutes=LIVE_GRACE_MINUTES
-    )
-
-    cutoff_end = now + timedelta(
-        days=FUTURE_DAYS
-    )
+    local_today = now.astimezone(ZoneInfo(TIMEZONE)).date()
+    cutoff_start = now - timedelta(minutes=LIVE_GRACE_MINUTES)
+    cutoff_end = now + timedelta(days=FUTURE_DAYS)
 
     target_dates = [
-        (
-            local_today + timedelta(days=day)
-        ).strftime("%Y%m%d")
+        (local_today + timedelta(days=day)).strftime("%Y%m%d")
         for day in range(FUTURE_DAYS + 1)
     ]
 
-    print(
-        f"Fetching {len(target_dates)} days: "
-        f"{target_dates[0]} -> {target_dates[-1]}",
-        flush=True,
-    )
-
-    date_payloads = fetch_all_dates(target_dates)
-
-    if not date_payloads:
-
-        print(
-            "\nAll requests failed. "
-            "Keeping old data file intact.",
-            file=sys.stderr,
-            flush=True,
-        )
-
-        sys.exit(0)
-
-    # Do not replace existing data with a partial result.
-    if len(date_payloads) != len(target_dates):
-
-        missing_dates = [
-            d for d in target_dates
-            if d not in date_payloads
-        ]
-
-        print(
-            "\nWARNING: Some dates were not fetched.",
-            file=sys.stderr,
-            flush=True,
-        )
-
-        print(
-            f"Missing dates: {missing_dates}",
-            file=sys.stderr,
-            flush=True,
-        )
-
-        print(
-            "Keeping old all-matches.json intact "
-            "to avoid publishing incomplete data.",
-            file=sys.stderr,
-            flush=True,
-        )
-
-        sys.exit(1)
+    print(f"Fetching {len(target_dates)} days: {target_dates[0]} -> {target_dates[-1]}")
+    slugs = fetch_league_slugs()
+    print(f"ESPN soccer leagues: {len(slugs)}")
 
     all_matches = []
     seen_ids = set()
+    ok_requests = 0
+    total_requests = 0
 
     for date_str in target_dates:
-
-        data = date_payloads.get(date_str)
-
-        if not data:
-            continue
-
-        for lg in (data.get("leagues") or []):
-
-            for m in (lg.get("matches") or []):
-
+        for slug in slugs:
+            total_requests += 1
+            url = SCOREBOARD_URL.format(slug=slug, date=date_str)
+            data = http_get_json(url)
+            if not isinstance(data, dict):
+                continue
+            ok_requests += 1
+            events = data.get("events") or []
+            for ev in events:
                 try:
-
-                    status = m.get("status") or {}
-
-                    if status.get("finished"):
+                    league_obj = (data.get("leagues") or [{}])[0] if data.get("leagues") else {}
+                    league_name = league_obj.get("name") or ""
+                    league_country = ""
+                    if isinstance(league_obj.get("country"), dict):
+                        league_country = league_obj["country"].get("abbreviation") or ""
+                    tm = parse_event(ev, league_name, league_country)
+                    if not tm:
                         continue
-
-                    if status.get("cancelled"):
+                    start_dt = datetime.strptime(tm["start"][:16], "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc)
+                    if start_dt < cutoff_start or start_dt > cutoff_end:
                         continue
-
-                    fallback_ts = datetime.fromtimestamp(
-                        (m.get("timeTS") or 0) / 1000,
-                        tz=timezone.utc,
-                    ).strftime("%Y-%m-%dT%H:%MZ")
-
-                    utc_time = (
-                        status.get("utcTime")
-                        or fallback_ts
-                    )
-
-                    start_dt = datetime.strptime(
-                        utc_time[:16],
-                        "%Y-%m-%dT%H:%M",
-                    ).replace(
-                        tzinfo=timezone.utc
-                    )
-
-                    if start_dt < cutoff_start:
-                        continue
-
-                    if start_dt > cutoff_end:
-                        continue
-
-                    tm = transform_match(lg, m)
-
                     eid = tm["event_id"]
-
                     if eid is not None:
-
                         if eid in seen_ids:
                             continue
-
                         seen_ids.add(eid)
-
                     all_matches.append(tm)
-
                 except Exception as e:
+                    print(f"  [warn] {slug} {date_str} item: {e}", file=sys.stderr)
 
-                    print(
-                        f"  Warning: skipping item — {e}",
-                        file=sys.stderr,
-                        flush=True,
-                    )
+    print(f"Requests OK: {ok_requests}/{total_requests}")
+    if ok_requests == 0:
+        print("All ESPN requests failed. Keeping old data file intact.", file=sys.stderr)
+        sys.exit(0)
 
-    all_matches.sort(
-        key=lambda m: m.get("start") or ""
-    )
-
-    OUT_FILE.write_text(
-        json.dumps(
-            {"matches": all_matches},
-            ensure_ascii=False,
-            indent=2,
-        ),
-        encoding="utf-8",
-    )
-
-    print(
-        f"\nWrote {len(all_matches)} matches -> {OUT_FILE}",
-        flush=True,
-    )
+    all_matches.sort(key=lambda m: m.get("start") or "")
+    OUT_FILE.write_text(json.dumps({"matches": all_matches}, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"\nWrote {len(all_matches)} matches -> {OUT_FILE}")
 
 
 if __name__ == "__main__":
