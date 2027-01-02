@@ -9,15 +9,15 @@
         "code": "IND"
       },
       "team2": {
-        "name": "Srilanka",
-        "img": "https://img.singhs.com.np/cricket/srilanka.png",
-        "img_fallback": "https://img.singhs.com.np/cricket/srilanka.png",
-        "code": "SRI"
+        "name": "Zimbabwe",
+        "img": "https://img.singhs.com.np/cricket/zimbabwe.png",
+        "img_fallback": "https://img.singhs.com.np/cricket/zimbabwe.png",
+        "code": "ZIM"
       },
-      "time": "26/12/27 19:15:00",
+      "time": "27/01/03 14:15:00",
       "status": "Upcoming",
       "endTime": 2.2,
-      "type": "🏆 3rd T20I",
+      "type": "🏆 1st ODI",
       "redirectUrl": "https://www.yashintv.xyz/p/m20.html",
       "links": [
         {
