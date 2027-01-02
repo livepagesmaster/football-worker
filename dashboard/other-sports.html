@@ -16,7 +16,12 @@
   #app { display: none; padding: 20px; max-width: 900px; margin: 0 auto; }
   .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
   .topbar h1 { font-size: 22px; font-weight: 800; }
+  .topbar-right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .logout { padding: 6px 14px; font-size: 12px; font-weight: 600; background: #e5e7eb; border: none; border-radius: 6px; cursor: pointer; color: #444; }
+  .btn-save { background: #16a34a; color: #fff; padding: 10px 20px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; }
+  .btn-save:disabled { opacity: 0.6; cursor: default; }
+  .btn-discard { background: #e5e7eb; color: #444; padding: 10px 16px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; }
+  .btn-discard:disabled { opacity: 0.5; cursor: default; }
   .tabs { display: flex; gap: 10px; margin-bottom: 16px; }
   .tab { padding: 10px 18px; background: #fff; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; font-weight: 700; color: #555; font-size: 14px; }
   .tab.active { background: #2563eb; color: #fff; border-color: #2563eb; }
@@ -31,6 +36,8 @@
   .manual-form .actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
   .btn-apply { background: #2563eb; color: #fff; border: none; padding: 8px 16px; border-radius: 7px; font-weight: 700; cursor: pointer; }
   .btn-cancel { background: #e5e7eb; color: #444; border: none; padding: 8px 16px; border-radius: 7px; font-weight: 700; cursor: pointer; }
+  .dirty-banner { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; margin-bottom: 16px; display: none; }
+  .dirty-banner.show { display: block; }
   .match-list { background: #fff; border: 1px solid #e0e0e0; border-radius: 10px; overflow: hidden; }
   .match { display: flex; align-items: center; gap: 12px; padding: 14px; border-bottom: 1px solid #f0f0f0; }
   .match .col-main { flex: 1; min-width: 0; }
@@ -72,13 +79,19 @@
 <div id="app">
   <div class="topbar">
     <h1>🏏 Cricket & 🥊 Other Sports</h1>
-    <button class="logout" id="logoutBtn">Lock</button>
+    <div class="topbar-right">
+      <button class="btn-discard" id="discardBtn" disabled>Discard</button>
+      <button class="btn-save" id="saveBtn" disabled>Save</button>
+      <button class="logout" id="logoutBtn">Lock</button>
+    </div>
   </div>
 
   <div class="tabs">
     <button class="tab active" data-sport="cricket">🏏 Cricket</button>
     <button class="tab" data-sport="others">🥊 Others</button>
   </div>
+
+  <div class="dirty-banner" id="dirtyBanner">You have unsaved changes. Click Save to apply.</div>
 
   <button class="manual-btn" onclick="openManualForm()">+ Add Match</button>
 
@@ -111,7 +124,7 @@
     </div>
     <div class="actions">
       <button class="btn-cancel" onclick="document.getElementById('manualForm').classList.remove('open')">Cancel</button>
-      <button class="btn-apply" onclick="saveManualMatch()">Add</button>
+      <button class="btn-apply" onclick="stageManualMatch()">Add</button>
     </div>
   </div>
 
@@ -133,6 +146,7 @@ const LINKS_READ_URL = "https://football-feed.pages.dev/links.json";
 const LINKS_WRITE_PATH = "data/links.json";
 
 let selectedBySport = { cricket: [], others: [] };
+let dirtyBySport = { cricket: false, others: false };
 let currentSport = "cricket";
 let editingSlug = null;
 
@@ -157,9 +171,7 @@ function utcIsoToLocalInput(iso) {
     return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
   } catch { return ""; }
 }
-function effectiveStatus(m) {
-  return m.status_override || "Upcoming";
-}
+function effectiveStatus(m) { return m.status_override || "Upcoming"; }
 function statusPill(status) {
   const cls = status === "LIVE" ? "st-live" : status === "Ended" ? "st-ended" : "st-up";
   return `<span class="status-pill ${cls}">${status}</span>`;
@@ -204,6 +216,16 @@ async function unlock() {
 function showApp() { document.getElementById("lock").style.display = "none"; document.getElementById("app").style.display = "block"; loadAll(); }
 function lock() { clearToken(); location.reload(); }
 
+function anyDirty() { return dirtyBySport.cricket || dirtyBySport.others; }
+function updateDirtyUI() {
+  const dirty = anyDirty();
+  document.getElementById("saveBtn").disabled = !dirty;
+  document.getElementById("discardBtn").disabled = !dirty;
+  document.getElementById("dirtyBanner").classList.toggle("show", dirty);
+}
+function markDirty(sport) { dirtyBySport[sport] = true; updateDirtyUI(); }
+function clearDirty() { dirtyBySport = { cricket: false, others: false }; updateDirtyUI(); }
+
 async function loadAll() {
   document.getElementById("content").innerHTML = `<div class="loading">Loading…</div>`;
   const results = await Promise.all(Object.entries(SELECTED_PATHS).map(async ([sport, path]) => {
@@ -217,6 +239,7 @@ async function loadAll() {
   results.forEach(([sport, list]) => {
     selectedBySport[sport] = list.map(m => ({ ...m }));
   });
+  clearDirty();
   renderList();
 }
 
@@ -246,7 +269,7 @@ function renderList() {
         </div>
         <div class="col-actions">
           <button class="btn-edit" onclick="editMatch('${escapeHtml(slug)}')">Edit</button>
-          <button class="btn-remove" onclick="deleteMatch('${escapeHtml(slug)}')">Delete</button>
+          <button class="btn-remove" onclick="stageDeleteMatch('${escapeHtml(slug)}')">Delete</button>
         </div>
       </div>
       ${isEditing ? renderEditInline(m) : ""}
@@ -284,7 +307,7 @@ function renderEditInline(m) {
       </div>
       <div class="actions">
         <button class="btn-cancel" onclick="cancelEdit()">Cancel</button>
-        <button class="btn-apply" onclick="applyEdit('${escapeHtml(slug)}')">Apply</button>
+        <button class="btn-apply" onclick="stageEdit('${escapeHtml(slug)}')">Apply</button>
       </div>
     </div>`;
 }
@@ -292,7 +315,8 @@ function renderEditInline(m) {
 function editMatch(slug) { editingSlug = slug; renderList(); }
 function cancelEdit() { editingSlug = null; renderList(); }
 
-async function applyEdit(slug) {
+/* ---- Stage changes (in-memory only) ---- */
+function stageEdit(slug) {
   const get = id => document.getElementById(id).value.trim();
   const sport = currentSport;
   const list = (selectedBySport[sport] || []).map(m => {
@@ -311,11 +335,10 @@ async function applyEdit(slug) {
       redirect_url: get("ef-redirect"),
     };
   });
-  const ok = await saveSportList(sport, list);
-  if (!ok) return;
   selectedBySport[sport] = list;
   editingSlug = null;
-  toast("Updated — feed rebuilds in a minute");
+  markDirty(sport);
+  toast("Updated — click Save to apply");
   renderList();
 }
 
@@ -324,7 +347,7 @@ function openManualForm() {
   document.getElementById("manualForm").classList.add("open");
 }
 
-async function saveManualMatch() {
+function stageManualMatch() {
   const get = id => document.getElementById(id).value.trim();
   const sport = currentSport;
   const team1 = get("mf-team1"), team2 = get("mf-team2");
@@ -344,27 +367,90 @@ async function saveManualMatch() {
     _manual: true,
     source: "manual"
   };
-  const list = [...(selectedBySport[sport] || []), entry];
-  const ok = await saveSportList(sport, list);
-  if (!ok) return;
-  selectedBySport[sport] = list;
+  selectedBySport[sport] = [...(selectedBySport[sport] || []), entry];
   document.getElementById("manualForm").classList.remove("open");
   ["mf-team1","mf-team2","mf-t1logo","mf-t2logo","mf-league","mf-start","mf-redirect","mf-slug"].forEach(id => document.getElementById(id).value = "");
   document.getElementById("mf-status").value = "Upcoming";
-  toast("Added — feed rebuilds in a minute");
+  markDirty(sport);
+  toast("Added — click Save to apply");
   renderList();
 }
 
-async function deleteMatch(slug) {
-  if (!confirm(`Delete "${slug}" and its links?`)) return;
+function stageDeleteMatch(slug) {
+  if (!confirm(`Remove "${slug}" from the list? (You can Save to confirm, or Discard to undo.)`)) return;
   const sport = currentSport;
-  const list = (selectedBySport[sport] || []).filter(m => String(m.slug || m.id) !== slug);
-  const ok = await saveSportList(sport, list);
-  if (!ok) return;
-  selectedBySport[sport] = list;
-  try { await deleteLinksEntry(slug); } catch {}
-  toast("Deleted — feed rebuilds in a minute");
+  const removed = (selectedBySport[sport] || []).find(m => String(m.slug || m.id) === slug);
+  selectedBySport[sport] = (selectedBySport[sport] || []).filter(m => String(m.slug || m.id) !== slug);
+  markDirty(sport);
+  toast("Removed — click Save to apply (links will be cleaned on save)");
   renderList();
+}
+
+/* ---- Save (single GitHub write) ---- */
+async function saveAll() {
+  const token = getToken();
+  if (!token) return lock();
+  const btn = document.getElementById("saveBtn");
+  btn.disabled = true; btn.textContent = "Saving…";
+
+  const sportsToSave = Object.keys(SELECTED_PATHS).filter(s => dirtyBySport[s]);
+  const deletedSlugs = [];
+
+  for (const sport of sportsToSave) {
+    const path = SELECTED_PATHS[sport];
+    const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${path}`;
+    const list = selectedBySport[sport] || [];
+    const payload = { matches: list, updated_at: new Date().toISOString() };
+    const sha = await getFileSha(apiUrl, token);
+    const res = await putFile(apiUrl, token, JSON.stringify(payload, null, 2), `Update ${sport} matches`, sha);
+    if (!res.ok) {
+      toast(`Save failed (${sport}): ${res.err}`, true);
+      btn.disabled = false; btn.textContent = "Save";
+      return;
+    }
+
+    // Collect slugs that were deleted (in original load vs now) for link cleanup.
+    // We track deletions during stageDeleteMatch via _wasDeleted; simpler: compare
+    // against the current feed files after save in a follow-up pass.
+  }
+
+  // Link cleanup: read links.json, remove entries whose _source matches a saved sport
+  // and whose slug is no longer in that sport's list.
+  try {
+    const liveBySlug = {};
+    for (const sport of Object.keys(SELECTED_PATHS)) {
+      liveBySlug[sport] = new Set((selectedBySport[sport] || []).map(m => String(m.slug || m.id)));
+    }
+    const linksApi = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${LINKS_WRITE_PATH}`;
+    const r = await fetchWithTimeout(`${LINKS_READ_URL}?t=${Date.now()}`, { cache: "no-store" });
+    if (r.ok) {
+      const links = await r.json();
+      let changed = false;
+      Object.keys(links || {}).forEach(slug => {
+        const entry = links[slug] || {};
+        if (entry._source && liveBySlug[entry._source] && !liveBySlug[entry._source].has(slug)) {
+          delete links[slug];
+          changed = true;
+        }
+      });
+      if (changed) {
+        const sha = await getFileSha(linksApi, token);
+        await putFile(linksApi, token, JSON.stringify(links, null, 2), "Remove links for deleted matches", sha);
+      }
+    }
+  } catch {}
+
+  clearDirty();
+  btn.disabled = true; btn.textContent = "Save";
+  toast("Saved — feed rebuilds in a minute");
+}
+
+/* ---- Discard ---- */
+async function discardAll() {
+  if (!anyDirty()) return;
+  if (!confirm("Discard all unsaved changes?")) return;
+  await loadAll();
+  toast("Changes discarded");
 }
 
 /* ---- GitHub helpers ---- */
@@ -410,42 +496,21 @@ async function putFile(apiUrl, token, contentStr, message, sha, attempts = 3) {
   return { ok: false, err: lastErr };
 }
 
-async function saveSportList(sport, list) {
-  const token = getToken();
-  if (!token) { lock(); return false; }
-  const path = SELECTED_PATHS[sport];
-  const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${path}`;
-  const payload = { matches: list, updated_at: new Date().toISOString() };
-  const sha = await getFileSha(apiUrl, token);
-  const res = await putFile(apiUrl, token, JSON.stringify(payload, null, 2), `Update ${sport} matches`, sha);
-  if (!res.ok) { toast("Save failed: " + res.err, true); return false; }
-  return true;
-}
-
-async function deleteLinksEntry(slug) {
-  const token = getToken();
-  if (!token) return;
-  const linksApi = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${LINKS_WRITE_PATH}`;
-  const r = await fetchWithTimeout(`${LINKS_READ_URL}?t=${Date.now()}`, { cache: "no-store" });
-  if (!r.ok) return;
-  const links = await r.json();
-  if (!links || !links[slug]) return;
-  delete links[slug];
-  const sha = await getFileSha(linksApi, token);
-  await putFile(linksApi, token, JSON.stringify(links, null, 2), `Remove links for ${slug}`, sha);
-}
-
 /* ---- Wiring ---- */
 document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => switchSport(b.dataset.sport)));
 document.getElementById("unlockBtn").addEventListener("click", unlock);
 document.getElementById("tokenInput").addEventListener("keydown", e => { if (e.key === "Enter") unlock(); });
 document.getElementById("logoutBtn").addEventListener("click", lock);
+document.getElementById("saveBtn").addEventListener("click", saveAll);
+document.getElementById("discardBtn").addEventListener("click", discardAll);
 window.openManualForm = openManualForm;
-window.saveManualMatch = saveManualMatch;
+window.stageManualMatch = stageManualMatch;
 window.editMatch = editMatch;
-window.applyEdit = applyEdit;
+window.stageEdit = stageEdit;
 window.cancelEdit = cancelEdit;
-window.deleteMatch = deleteMatch;
+window.stageDeleteMatch = stageDeleteMatch;
+
+updateDirtyUI();
 
 if (getToken()) { fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}`, { headers: { Authorization: `Bearer ${getToken()}` } }).then(r => { if (r.ok) showApp(); else clearToken(); }); }
 </script>
