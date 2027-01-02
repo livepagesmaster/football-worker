@@ -58,6 +58,37 @@
         null,
         null
       ]
+    },
+    {
+      "id": "sydney",
+      "team1": {
+        "name": "Sydney Thunders",
+        "img": "https://img.singhs.com.np/cricket/sydneythunder.png",
+        "img_fallback": "https://img.singhs.com.np/cricket/sydneythunder.png",
+        "code": "SYD"
+      },
+      "team2": {
+        "name": "Perth Scorchers",
+        "img": "https://img.singhs.com.np/cricket/perthscorchers.png",
+        "img_fallback": "https://img.singhs.com.np/cricket/perthscorchers.png",
+        "code": "PER"
+      },
+      "time": "27/01/02 14:00:00",
+      "status": "Upcoming",
+      "endTime": 2.2,
+      "type": "Big Bash League",
+      "redirectUrl": "https://www.yashintv.xyz/p/m20.html",
+      "links": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
     }
   ]
 }
