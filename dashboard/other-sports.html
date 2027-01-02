@@ -99,8 +99,7 @@
     <div class="row">
       <div><label>Status</label>
         <select id="mf-status">
-          <option value="auto">Auto (from time)</option>
-          <option value="Upcoming">Upcoming</option>
+          <option value="Upcoming" selected>Upcoming</option>
           <option value="LIVE">LIVE</option>
           <option value="Ended">Ended</option>
         </select>
@@ -158,19 +157,8 @@ function utcIsoToLocalInput(iso) {
     return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
   } catch { return ""; }
 }
-function computeAutoStatus(startIso) {
-  if (!startIso) return "Upcoming";
-  const s = new Date(startIso).getTime();
-  if (isNaN(s)) return "Upcoming";
-  const end = s + 2.2 * 3600 * 1000;
-  const now = Date.now();
-  if (now >= end) return "Ended";
-  if (now >= s) return "LIVE";
-  return "Upcoming";
-}
 function effectiveStatus(m) {
-  if (m.status_override) return m.status_override;
-  return computeAutoStatus(m.start);
+  return m.status_override || "Upcoming";
 }
 function statusPill(status) {
   const cls = status === "LIVE" ? "st-live" : status === "Ended" ? "st-ended" : "st-up";
@@ -269,7 +257,7 @@ function renderList() {
 
 function renderEditInline(m) {
   const slug = String(m.slug || m.id || "");
-  const st = m.status_override || "auto";
+  const st = m.status_override || "Upcoming";
   return `
     <div class="edit-inline">
       <div class="row">
@@ -287,7 +275,6 @@ function renderEditInline(m) {
       <div class="row">
         <div><label>Status</label>
           <select id="ef-status">
-            <option value="auto" ${st === "auto" ? "selected" : ""}>Auto (from time)</option>
             <option value="Upcoming" ${st === "Upcoming" ? "selected" : ""}>Upcoming</option>
             <option value="LIVE" ${st === "LIVE" ? "selected" : ""}>LIVE</option>
             <option value="Ended" ${st === "Ended" ? "selected" : ""}>Ended</option>
@@ -312,7 +299,6 @@ async function applyEdit(slug) {
     if (String(m.slug || m.id) !== slug) return m;
     const startLocal = get("ef-start");
     const startUtc = startLocal ? localInputToUtcIso(startLocal) : m.start;
-    const stChoice = get("ef-status");
     return {
       ...m,
       team1: get("ef-team1"),
@@ -321,7 +307,7 @@ async function applyEdit(slug) {
       team2_logo: get("ef-t2logo"),
       league: get("ef-league"),
       start: startUtc,
-      status_override: stChoice === "auto" ? null : stChoice,
+      status_override: get("ef-status"),
       redirect_url: get("ef-redirect"),
     };
   });
@@ -344,7 +330,7 @@ async function saveManualMatch() {
   const team1 = get("mf-team1"), team2 = get("mf-team2");
   if (!team1 || !team2) { toast("Team names required", true); return; }
   const startUtc = localInputToUtcIso(get("mf-start")) || new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
-  const stChoice = get("mf-status");
+  const status = get("mf-status") || "Upcoming";
   const slug = get("mf-slug") || team1.split(" ")[0].toLowerCase().replace(/[^a-z0-9]/g, "") || "match";
   const entry = {
     team1, team2,
@@ -352,7 +338,7 @@ async function saveManualMatch() {
     team2_logo: get("mf-t2logo"),
     league: get("mf-league") || (sport === "cricket" ? "🏏 Cricket" : "🥊 Other"),
     start: startUtc,
-    status_override: stChoice === "auto" ? null : stChoice,
+    status_override: status,
     redirect_url: get("mf-redirect") || "https://www.yashintv.xyz/p/m20.html",
     slug,
     _manual: true,
@@ -364,7 +350,7 @@ async function saveManualMatch() {
   selectedBySport[sport] = list;
   document.getElementById("manualForm").classList.remove("open");
   ["mf-team1","mf-team2","mf-t1logo","mf-t2logo","mf-league","mf-start","mf-redirect","mf-slug"].forEach(id => document.getElementById(id).value = "");
-  document.getElementById("mf-status").value = "auto";
+  document.getElementById("mf-status").value = "Upcoming";
   toast("Added — feed rebuilds in a minute");
   renderList();
 }
