@@ -12,7 +12,85 @@
       "_manual": true,
       "source": "manual",
       "status_override": "Upcoming"
+    },
+    {
+      "team1": "Sydney Sixers",
+      "team2": "Adelaide Strikers",
+      "team1_logo": "https://img.singhs.com.np/cricket/sydneythunder.png",
+      "team2_logo": "https://img.singhs.com.np/cricket/adelaidestrikers.png",
+      "league": "🏆 Big Bash League",
+      "start": "2027-01-03T08:15:00Z",
+      "status_override": "Upcoming",
+      "redirect_url": "https://www.yashintv.xyz/p/m20.html",
+      "slug": "sydney",
+      "_manual": true,
+      "source": "manual"
+    },
+    {
+      "team1": "Melbourne Stars",
+      "team2": "Renegades",
+      "team1_logo": "https://img.singhs.com.np/cricket/melbournestars.png",
+      "team2_logo": "https://img.singhs.com.np/cricket/melbournerenegades.png",
+      "league": "🏆 Big Bash League",
+      "start": "2027-01-04T08:15:00Z",
+      "status_override": "Upcoming",
+      "redirect_url": "https://www.yashintv.xyz/p/m20.html",
+      "slug": "melbourne",
+      "_manual": true,
+      "source": "manual"
+    },
+    {
+      "team1": "Hobart Hurricanes",
+      "team2": "Sydney Thunder",
+      "team1_logo": "https://img.singhs.com.np/cricket/hobarthurricanes.png",
+      "team2_logo": "https://img.singhs.com.np/cricket/sydneythunder.png",
+      "league": "🏆 Big Bash League",
+      "start": "2027-01-05T08:15:00Z",
+      "status_override": "Upcoming",
+      "redirect_url": "https://www.yashintv.xyz/p/m20.html",
+      "slug": "hobart",
+      "_manual": true,
+      "source": "manual"
+    },
+    {
+      "team1": "Adelaide Strikers",
+      "team2": "Renegades",
+      "team1_logo": "https://img.singhs.com.np/cricket/adelaidestrikers.png",
+      "team2_logo": "https://img.singhs.com.np/cricket/melbournerenegades.png",
+      "league": "🏆 Big Bash League",
+      "start": "2027-01-06T08:15:00Z",
+      "status_override": "Upcoming",
+      "redirect_url": "https://www.yashintv.xyz/p/m20.html",
+      "slug": "adelaide",
+      "_manual": true,
+      "source": "manual"
+    },
+    {
+      "team1": "Australia",
+      "team2": "Newzealand",
+      "team1_logo": "https://img.singhs.com.np/cricket/australia.png",
+      "team2_logo": "https://img.singhs.com.np/cricket/newzealand.png",
+      "league": "🏆 4th Test",
+      "start": "2027-01-03T23:30:00Z",
+      "status_override": "Upcoming",
+      "redirect_url": "https://www.yashintv.xyz/p/m20.html",
+      "slug": "australia",
+      "_manual": true,
+      "source": "manual"
+    },
+    {
+      "team1": "South Africa",
+      "team2": "England",
+      "team1_logo": "https://img.singhs.com.np/cricket/southafrica.png",
+      "team2_logo": "https://img.singhs.com.np/cricket/england.png",
+      "league": "🏆 3rd Test",
+      "start": "2027-01-03T08:30:00Z",
+      "status_override": "Upcoming",
+      "redirect_url": "https://www.yashintv.xyz/p/m20.html",
+      "slug": "south",
+      "_manual": true,
+      "source": "manual"
     }
   ],
-  "updated_at": "2027-01-02T08:11:31.182Z"
+  "updated_at": "2027-01-02T09:55:00.270Z"
 }
