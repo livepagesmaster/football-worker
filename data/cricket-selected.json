@@ -12,7 +12,20 @@
       "_manual": true,
       "source": "manual",
       "status_override": "Upcoming"
+    },
+    {
+      "team1": "Sydney Thunders",
+      "team2": "Perth Scorchers",
+      "team1_logo": "https://img.singhs.com.np/cricket/sydneythunder.png",
+      "team2_logo": "https://img.singhs.com.np/cricket/perthscorchers.png",
+      "league": "Big Bash League",
+      "start": "2027-01-02T08:15:00Z",
+      "status_override": "Upcoming",
+      "redirect_url": "https://www.yashintv.xyz/p/m20.html",
+      "slug": "sydney",
+      "_manual": true,
+      "source": "manual"
     }
   ],
-  "updated_at": "2027-01-02T06:38:44.348Z"
+  "updated_at": "2027-01-02T07:03:35.168Z"
 }
