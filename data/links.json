@@ -30,7 +30,7 @@
       "url": "https://matchora.st/embed/match/2647297"
     }
   },
-  "brisbane": {
+  "renegades": {
     "common": null,
     "link1": {
       "type": "redirect",
@@ -138,5 +138,341 @@
       "type": "redirect",
       "url": "https://streamer.st/embed/pl/2027-01-01/lee-eve"
     }
+  },
+  "brightonhovealbion": {
+    "common": null,
+    "link1": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/pl/2027-01-02/bha-mun"
+    },
+    "link2": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/pl/2027-01-02/bha-mun_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link6": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/pl/2027-01-02/bha-mun"
+    },
+    "link7": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/pl/2027-01-02/bha-mun"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link9": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/pl/2027-01-02/bha-mun"
+    },
+    "_source": "football",
+    "_provider": "both"
+  },
+  "rayovallecano": {
+    "common": null,
+    "link1": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/laliga/2027-01-02/ray-atm"
+    },
+    "link2": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/laliga/2027-01-02/ray-atm_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/87547578.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/87547578.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/87547578.m3u8"
+    },
+    "link6": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/laliga/2027-01-02/ray-atm"
+    },
+    "link7": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/laliga/2027-01-02/ray-atm"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/87547578.m3u8"
+    },
+    "link9": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/laliga/2027-01-02/ray-atm"
+    },
+    "_source": "football",
+    "_provider": "both"
+  },
+  "arsenal": {
+    "common": null,
+    "link1": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/pl/2027-01-02/ars-ips"
+    },
+    "link2": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/pl/2027-01-02/ars-ips_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link6": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/pl/2027-01-02/ars-ips"
+    },
+    "link7": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/pl/2027-01-02/ars-ips"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link9": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/pl/2027-01-02/ars-ips"
+    },
+    "_source": "football",
+    "_provider": "both"
+  },
+  "liverpool": {
+    "common": null,
+    "link1": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/pl/2027-01-02/liv-cov"
+    },
+    "link2": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/pl/2027-01-02/liv-cov_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/79665343.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/79665343.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/79665343.m3u8"
+    },
+    "link6": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/pl/2027-01-02/liv-cov"
+    },
+    "link7": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/pl/2027-01-02/liv-cov"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/79665343.m3u8"
+    },
+    "link9": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/pl/2027-01-02/liv-cov"
+    },
+    "_source": "football",
+    "_provider": "both"
+  },
+  "nottinghamforest": {
+    "common": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/pl/2027-01-02/nfo-ful"
+    },
+    "_source": "football",
+    "_provider": "ppv"
+  },
+  "asroma": {
+    "common": null,
+    "link1": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/seriea/2027-01-02/roma-fro"
+    },
+    "link2": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/seriea/2027-01-02/roma-fro_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/75915087.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/75915087.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/75915087.m3u8"
+    },
+    "link6": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/seriea/2027-01-02/roma-fro"
+    },
+    "link7": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/seriea/2027-01-02/roma-fro"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/75915087.m3u8"
+    },
+    "link9": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/seriea/2027-01-02/roma-fro"
+    },
+    "_source": "football",
+    "_provider": "both"
+  },
+  "afcbournemouth": {
+    "common": null,
+    "link1": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/pl/2027-01-02/bou-avl"
+    },
+    "link2": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/pl/2027-01-02/bou-avl_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    },
+    "link6": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/pl/2027-01-02/bou-avl"
+    },
+    "link7": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/pl/2027-01-02/bou-avl"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/33982309.m3u8"
+    },
+    "link9": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/pl/2027-01-02/bou-avl"
+    },
+    "_source": "football",
+    "_provider": "both"
+  },
+  "monza": {
+    "common": null,
+    "link1": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/seriea/2027-01-02/mon-mil"
+    },
+    "link2": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/seriea/2027-01-02/mon-mil_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/16226575.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/16226575.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/16226575.m3u8"
+    },
+    "link6": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/seriea/2027-01-02/mon-mil"
+    },
+    "link7": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/seriea/2027-01-02/mon-mil"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/16226575.m3u8"
+    },
+    "link9": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/seriea/2027-01-02/mon-mil"
+    },
+    "_source": "football",
+    "_provider": "both"
+  },
+  "espanyol": {
+    "common": null,
+    "link1": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/laliga/2027-01-02/esp-bar"
+    },
+    "link2": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/laliga/2027-01-02/esp-bar_540p"
+    },
+    "link3": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link4": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link5": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link6": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/laliga/2027-01-02/esp-bar"
+    },
+    "link7": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/laliga/2027-01-02/esp-bar"
+    },
+    "link8": {
+      "type": "hls",
+      "url": "https://live05.wecile.app/live/08552895.m3u8"
+    },
+    "link9": {
+      "type": "iframe",
+      "url": "https://streamer.st/embed/laliga/2027-01-02/esp-bar"
+    },
+    "_source": "football",
+    "_provider": "both"
   }
 }
