@@ -1,18 +1,6 @@
 {
   "matches": [
     {
-      "team1": "Renegades",
-      "team2": "Sydney Sixers",
-      "team1_logo": "https://img.singhs.com.np/cricket/melbournerenegades.png",
-      "team2_logo": "https://img.singhs.com.np/cricket/sydneysixers.png",
-      "league": "🏆 Big Bash League",
-      "start": "2026-12-31T21:00:00Z",
-      "redirect_url": "https://www.yashintv.xyz/p/m20.html",
-      "slug": "renegades",
-      "_manual": true,
-      "source": "manual"
-    },
-    {
       "team1": "Brisbane Heat",
       "team2": "Hobart Hurricanes",
       "team1_logo": "https://img.singhs.com.np/cricket/brisbaneheat.png",
@@ -37,5 +25,5 @@
       "source": "manual"
     }
   ],
-  "updated_at": "2027-01-01T00:00:00.000Z"
+  "updated_at": "2027-01-02T06:35:41.759Z"
 }
