@@ -15,7 +15,7 @@
         "code": "MAN"
       },
       "time": "27/01/02 18:15:00",
-      "status": "LIVE",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "English Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=brightonhovealbion",
@@ -82,7 +82,7 @@
         "code": "ATL"
       },
       "time": "27/01/02 18:45:00",
-      "status": "LIVE",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Spanish LALIGA",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=rayovallecano",
@@ -149,7 +149,7 @@
         "code": "IPS"
       },
       "time": "27/01/02 20:45:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "English Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=arsenal",
@@ -216,7 +216,7 @@
         "code": "COV"
       },
       "time": "27/01/02 20:45:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "English Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=liverpool",
@@ -283,7 +283,7 @@
         "code": "FUL"
       },
       "time": "27/01/02 20:45:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "English Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=nottinghamforest",
@@ -314,7 +314,7 @@
         "code": "FRO"
       },
       "time": "27/01/02 22:45:00",
-      "status": "Upcoming",
+      "status": "Ended",
       "endTime": 2.2,
       "type": "Italian Serie A",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=asroma",
@@ -381,7 +381,7 @@
         "code": "AST"
       },
       "time": "27/01/02 23:15:00",
-      "status": "Upcoming",
+      "status": "LIVE",
       "endTime": 2.2,
       "type": "English Premier League",
       "redirectUrl": "https://www.yashintv.xyz/p/match-details.html?id=afcbournemouth",
