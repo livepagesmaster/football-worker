@@ -186,6 +186,11 @@ function isPpv(url,type){ const u=String(url||'').toLowerCase(); if(u.includes('
 function isCola(url,type){ const u=String(url||'').toLowerCase(); if(u.includes('colatv')) return true; if((type==='redirect'||type==='hls')&&!isPpv(u,type)) return true; return false; }
 function classifyLinks(mid){
     const saved=currentLinks[mid]||{};
+    const provider = saved._provider;
+    if (provider === 'ppv')  return 'blue';
+    if (provider === 'cola') return 'orange';
+    if (provider === 'both') return 'green';
+
     const items=[];
     for(let i=1;i<=9;i++){ const v=saved[`link${i}`]; if(!v) continue; const u=typeof v==='string'?v:(v.url||''); if(u) items.push({url:u,type:v.type||detectLinkType(u)}); }
     const c=saved.common; const cu=c?(typeof c==='string'?c:(c.url||'')):''; if(cu) items.push({url:cu,type:c.type||detectLinkType(cu)});
@@ -251,6 +256,7 @@ window.toggleItem=function(safeId){ document.getElementById(`card-${safeId}`).cl
 window.onInputChange=function(input){
     const mid=input.dataset.mid, slot=input.dataset.slot, url=input.value.trim();
     if(!currentLinks[mid]) currentLinks[mid]={};
+    delete currentLinks[mid]._provider;
 
     if(url) currentLinks[mid][slot]={type:detectLinkType(url),url};
     else { if(slot==='common') currentLinks[mid][slot]=null; else delete currentLinks[mid][slot]; }
@@ -293,8 +299,6 @@ document.getElementById("saveBtn").onclick=async()=>{
         }
     });
 
-    // Cleanup for all three sports — only entries tagged with a sport
-    // whose id is no longer present in that sport's feed.
     const footballIds = new Set(activeMatches.football.map(m => getUniqueMatchId(m)));
     const cricketIds  = new Set(activeMatches.cricket.map(m => getUniqueMatchId(m)));
     const otherIds    = new Set(activeMatches.others.map(m => getUniqueMatchId(m)));
