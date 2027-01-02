@@ -2,16 +2,17 @@
   "matches": [
     {
       "team1": "India",
-      "team2": "Srilanka",
+      "team2": "Zimbabwe",
       "team1_logo": "https://img.singhs.com.np/cricket/india.png",
-      "team2_logo": "https://img.singhs.com.np/cricket/srilanka.png",
-      "league": "🏆 3rd T20I",
-      "start": "2026-12-27T13:30:00Z",
+      "team2_logo": "https://img.singhs.com.np/cricket/zimbabwe.png",
+      "league": "🏆 1st ODI",
+      "start": "2027-01-03T08:30:00Z",
       "redirect_url": "https://www.yashintv.xyz/p/m20.html",
       "slug": "india",
       "_manual": true,
-      "source": "manual"
+      "source": "manual",
+      "status_override": "Upcoming"
     }
   ],
-  "updated_at": "2027-01-02T06:35:52.880Z"
+  "updated_at": "2027-01-02T06:38:44.348Z"
 }
