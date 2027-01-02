@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cricket & Other Sports Manager</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f5f5f7; color: #222; min-height: 100vh; }
+  #lock { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; }
+  #lock .box { background: #fff; border: 1px solid #e0e0e0; border-radius: 14px; padding: 32px 28px; max-width: 400px; width: 100%; box-shadow: 0 8px 30px rgba(0,0,0,.06); text-align: center; }
+  #lock h1 { font-size: 20px; margin-bottom: 6px; font-weight: 700; }
+  #lock input { width: 100%; padding: 12px 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; font-family: inherit; outline: none; margin-bottom: 12px;}
+  #lock button { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #2563eb; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
+  #lock .err { color: #b91c1c; font-size: 12px; margin-top: 10px; display: none; }
+  #app { display: none; padding: 20px; max-width: 900px; margin: 0 auto; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+  .topbar h1 { font-size: 22px; font-weight: 800; }
+  .topbar-right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .logout { padding: 6px 14px; font-size: 12px; font-weight: 600; background: #e5e7eb; border: none; border-radius: 6px; cursor: pointer; color: #444; }
+  .tabs { display: flex; gap: 10px; margin-bottom: 16px; }
+  .tab { padding: 10px 18px; background: #fff; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; font-weight: 700; color: #555; font-size: 14px; }
+  .tab.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .manual-btn { background: #f59e0b; color: #fff; border: none; border-radius: 8px; padding: 10px 16px; font-size: 13px; font-weight: 700; cursor: pointer; margin-bottom: 16px; }
+  .manual-form { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.05); display: none; }
+  .manual-form.open { display: block; }
+  .manual-form h3 { font-size: 15px; margin-bottom: 12px; font-weight: 800; }
+  .manual-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .manual-form label { font-size: 12px; font-weight: 700; color: #555; display: block; margin-bottom: 4px; }
+  .manual-form input { width: 100%; padding: 9px 11px; border: 1px solid #ddd; border-radius: 7px; font-size: 13px; font-family: inherit; outline: none; }
+  .manual-form input:focus { border-color: #2563eb; }
+  .manual-form .actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+  .btn-apply { background: #2563eb; color: #fff; border: none; padding: 8px 16px; border-radius: 7px; font-weight: 700; cursor: pointer; }
+  .btn-cancel { background: #e5e7eb; color: #444; border: none; padding: 8px 16px; border-radius: 7px; font-weight: 700; cursor: pointer; }
+  .match-list { background: #fff; border: 1px solid #e0e0e0; border-radius: 10px; overflow: hidden; }
+  .match { display: flex; align-items: center; gap: 12px; padding: 14px; border-bottom: 1px solid #f0f0f0; }
+  .match .col-main { flex: 1; min-width: 0; }
+  .match .teams { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .match .league { font-size: 11px; color: #999; margin-top: 3px; }
+  .match .col-actions { display: flex; gap: 6px; flex-shrink: 0; }
+  .match .col-actions button { font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 6px; cursor: pointer; border: none; }
+  .btn-edit { background: #dbeafe; color: #1e40af; }
+  .btn-remove { background: #fee2e2; color: #b91c1c; }
+  .edit-inline { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px; margin: 4px 14px 14px; }
+  .edit-inline .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .edit-inline label { font-size: 12px; font-weight: 700; color: #555; display: block; margin-bottom: 4px; }
+  .edit-inline input { width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; font-family: inherit; outline: none; }
+  .edit-inline .actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
+  .empty { text-align: center; padding: 60px 20px; color: #999; font-size: 14px; }
+  .loading { text-align: center; padding: 40px; color: #888; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px); background: #16a34a; color: #fff; padding: 12px 22px; border-radius: 8px; font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 300; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.error { background: #dc2626; }
+</style>
+</head>
+<body>
+
+<div id="lock">
+  <div class="box">
+    <div style="font-size:32px; margin-bottom:10px;">🔒</div>
+    <h1>Cricket & Other Sports</h1>
+    <p style="margin-bottom:20px; font-size:14px; color:#666;">Enter token to unlock</p>
+    <input type="password" id="tokenInput" placeholder="ghp_...">
+    <button id="unlockBtn">Unlock</button>
+    <div class="err" id="lockErr"></div>
+  </div>
+</div>
+
+<div id="app">
+  <div class="topbar">
+    <h1>🏏 Cricket & 🥊 Other Sports</h1>
+    <div class="topbar-right">
+      <button class="logout" id="logoutBtn">Lock</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-sport="cricket">🏏 Cricket</button>
+    <button class="tab" data-sport="others">🥊 Others</button>
+  </div>
+
+  <button class="manual-btn" onclick="openManualForm()">+ Add Match</button>
+
+  <div class="manual-form" id="manualForm">
+    <h3 id="manualFormTitle">Add Cricket match</h3>
+    <div class="row">
+      <div><label>Team 1</label><input id="mf-team1" placeholder="e.g. India"></div>
+      <div><label>Team 2</label><input id="mf-team2" placeholder="e.g. Australia"></div>
+    </div>
+    <div class="row">
+      <div><label>Team 1 logo URL</label><input id="mf-t1logo" placeholder="https://..."></div>
+      <div><label>Team 2 logo URL</label><input id="mf-t2logo" placeholder="https://..."></div>
+    </div>
+    <div class="row">
+      <div><label>League / Type</label><input id="mf-league" placeholder="🏆 3rd T20I"></div>
+      <div><label>Start (UTC ISO)</label><input id="mf-start" placeholder="2027-01-02T16:30:00Z"></div>
+    </div>
+    <div class="row">
+      <div><label>Redirect URL</label><input id="mf-redirect" placeholder="https://www.yashintv.xyz/p/m20.html"></div>
+      <div><label>Slug (id, auto if empty)</label><input id="mf-slug" placeholder="e.g. india"></div>
+    </div>
+    <div class="actions">
+      <button class="btn-cancel" onclick="document.getElementById('manualForm').classList.remove('open')">Cancel</button>
+      <button class="btn-apply" onclick="saveManualMatch()">Add</button>
+    </div>
+  </div>
+
+  <div id="content"><div class="loading">Loading…</div></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const REPO_OWNER = "livepagesmaster";
+const REPO_NAME  = "football-worker";
+const BRANCH     = "main";
+const SELECTED_PATHS = {
+  cricket: "data/cricket-selected.json",
+  others:  "data/other-selected.json"
+};
+const TOKEN_KEY = "gh_token_fw";
+const LINKS_READ_URL = "https://football-feed.pages.dev/links.json";
+const LINKS_WRITE_PATH = "data/links.json";
+
+let selectedBySport = { cricket: [], others: [] };
+let currentSport = "cricket";
+let editingSlug = null;
+
+function getToken() { return localStorage.getItem(TOKEN_KEY) || ""; }
+function setToken(t) { localStorage.setItem(TOKEN_KEY, t); }
+function clearToken() { localStorage.removeItem(TOKEN_KEY); }
+function toast(msg, isError = false) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.toggle("error", isError); t.classList.add("show"); clearTimeout(t._tid); t._tid = setTimeout(() => t.classList.remove("show"), 3200); }
+function escapeHtml(s) { if (s == null) return ""; return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function formatDate(iso) { if (!iso) return ""; try { return new Date(iso).toLocaleDateString([], { month: "short", day: "numeric" }); } catch { return ""; } }
+function formatTimeOnly(iso) { if (!iso) return ""; try { return new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); } catch { return ""; } }
+
+function b64EncodeUnicode(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  }
+  return btoa(bin);
+}
+
+function fetchWithTimeout(url, opts = {}, ms = 12000) {
+  const ctrl = new AbortController();
+  const tid = setTimeout(() => ctrl.abort(), ms);
+  return fetch(url, { ...opts, signal: ctrl.signal }).finally(() => clearTimeout(tid));
+}
+
+async function verifyToken(token) { try { const r = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}`, { headers: { Authorization: `Bearer ${token}` } }); return r.ok; } catch { return false; } }
+
+async function unlock() {
+  const input = document.getElementById("tokenInput"), btn = document.getElementById("unlockBtn");
+  const errEl = document.getElementById("lockErr");
+  errEl.style.display = "none";
+  const token = input.value.trim(); if (!token) { errEl.textContent = "Token is required."; errEl.style.display = "block"; return; }
+  btn.disabled = true; btn.textContent = "Checking…";
+  const ok = await verifyToken(token); btn.disabled = false; btn.textContent = "Unlock";
+  if (!ok) { errEl.textContent = "Invalid token."; errEl.style.display = "block"; return; }
+  setToken(token); showApp();
+}
+
+function showApp() { document.getElementById("lock").style.display = "none"; document.getElementById("app").style.display = "block"; loadAll(); }
+function lock() { clearToken(); location.reload(); }
+
+async function loadAll() {
+  document.getElementById("content").innerHTML = `<div class="loading">Loading…</div>`;
+  const results = await Promise.all(Object.entries(SELECTED_PATHS).map(async ([sport, path]) => {
+    try {
+      const r = await fetch(`https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${BRANCH}/${path}?t=${Date.now()}`, { cache: "no-store" });
+      if (!r.ok) return [sport, []];
+      const j = await r.json();
+      return [sport, Array.isArray(j.matches) ? j.matches : []];
+    } catch { return [sport, []]; }
+  }));
+  results.forEach(([sport, list]) => {
+    selectedBySport[sport] = list.map(m => ({ ...m }));
+  });
+  renderList();
+}
+
+function switchSport(sport) {
+  currentSport = sport;
+  editingSlug = null;
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.sport === sport));
+  renderList();
+}
+
+function renderList() {
+  const content = document.getElementById("content");
+  const list = selectedBySport[currentSport] || [];
+  if (!list.length) {
+    content.innerHTML = `<div class="empty">No ${currentSport} matches yet. Click "+ Add Match".</div>`;
+    return;
+  }
+  const rows = list.map(m => {
+    const slug = String(m.slug || m.id || "");
+    const isEditing = editingSlug === slug;
+    return `
+      <div class="match">
+        <div class="col-main">
+          <div class="teams">${escapeHtml(m.team1)} vs ${escapeHtml(m.team2)}</div>
+          <div class="league">${escapeHtml(m.league || "")} · ${escapeHtml(formatDate(m.start))} ${escapeHtml(formatTimeOnly(m.start))}</div>
+        </div>
+        <div class="col-actions">
+          <button class="btn-edit" onclick="editMatch('${escapeHtml(slug)}')">Edit</button>
+          <button class="btn-remove" onclick="deleteMatch('${escapeHtml(slug)}')">Delete</button>
+        </div>
+      </div>
+      ${isEditing ? renderEditInline(m) : ""}
+    `;
+  }).join("");
+  content.innerHTML = `<div class="match-list">${rows}</div>`;
+}
+
+function renderEditInline(m) {
+  const slug = String(m.slug || m.id || "");
+  return `
+    <div class="edit-inline">
+      <div class="row">
+        <div><label>Team 1</label><input id="ef-team1" value="${escapeHtml(m.team1 || "")}"></div>
+        <div><label>Team 2</label><input id="ef-team2" value="${escapeHtml(m.team2 || "")}"></div>
+      </div>
+      <div class="row">
+        <div><label>Team 1 logo</label><input id="ef-t1logo" value="${escapeHtml(m.team1_logo || "")}"></div>
+        <div><label>Team 2 logo</label><input id="ef-t2logo" value="${escapeHtml(m.team2_logo || "")}"></div>
+      </div>
+      <div class="row">
+        <div><label>League / Type</label><input id="ef-league" value="${escapeHtml(m.league || "")}"></div>
+        <div><label>Start (UTC ISO)</label><input id="ef-start" value="${escapeHtml(m.start || "")}"></div>
+      </div>
+      <div class="row">
+        <div><label>Redirect URL</label><input id="ef-redirect" value="${escapeHtml(m.redirect_url || "")}"></div>
+        <div><label>Slug</label><input id="ef-slug" value="${escapeHtml(slug)}" disabled></div>
+      </div>
+      <div class="actions">
+        <button class="btn-cancel" onclick="cancelEdit()">Cancel</button>
+        <button class="btn-apply" onclick="applyEdit('${escapeHtml(slug)}')">Apply</button>
+      </div>
+    </div>`;
+}
+
+function editMatch(slug) {
+  editingSlug = slug;
+  renderList();
+}
+function cancelEdit() {
+  editingSlug = null;
+  renderList();
+}
+
+async function applyEdit(slug) {
+  const get = id => document.getElementById(id).value.trim();
+  const sport = currentSport;
+  const list = (selectedBySport[sport] || []).map(m => {
+    if (String(m.slug || m.id) !== slug) return m;
+    return {
+      ...m,
+      team1: get("ef-team1"),
+      team2: get("ef-team2"),
+      team1_logo: get("ef-t1logo"),
+      team2_logo: get("ef-t2logo"),
+      league: get("ef-league"),
+      start: get("ef-start"),
+      redirect_url: get("ef-redirect"),
+    };
+  });
+  const ok = await saveSportList(sport, list);
+  if (!ok) return;
+  selectedBySport[sport] = list;
+  editingSlug = null;
+  toast("Updated — feed rebuilds in a minute");
+  renderList();
+}
+
+function openManualForm() {
+  document.getElementById("manualFormTitle").textContent = `Add ${currentSport === "cricket" ? "Cricket" : "Other"} match`;
+  document.getElementById("manualForm").classList.add("open");
+}
+
+async function saveManualMatch() {
+  const get = id => document.getElementById(id).value.trim();
+  const sport = currentSport;
+  const team1 = get("mf-team1"), team2 = get("mf-team2");
+  if (!team1 || !team2) { toast("Team names required", true); return; }
+  const slug = get("mf-slug") || team1.split(" ")[0].toLowerCase().replace(/[^a-z0-9]/g, "") || "match";
+  const entry = {
+    team1, team2,
+    team1_logo: get("mf-t1logo"),
+    team2_logo: get("mf-t2logo"),
+    league: get("mf-league") || (sport === "cricket" ? "🏏 Cricket" : "🥊 Other"),
+    start: get("mf-start"),
+    redirect_url: get("mf-redirect") || "https://www.yashintv.xyz/p/m20.html",
+    slug,
+    _manual: true,
+    source: "manual"
+  };
+  const list = [...(selectedBySport[sport] || []), entry];
+  const ok = await saveSportList(sport, list);
+  if (!ok) return;
+  selectedBySport[sport] = list;
+  document.getElementById("manualForm").classList.remove("open");
+  ["mf-team1","mf-team2","mf-t1logo","mf-t2logo","mf-league","mf-start","mf-redirect","mf-slug"].forEach(id => document.getElementById(id).value = "");
+  toast("Added — feed rebuilds in a minute");
+  renderList();
+}
+
+async function deleteMatch(slug) {
+  if (!confirm(`Delete "${slug}" and its links?`)) return;
+  const sport = currentSport;
+  const list = (selectedBySport[sport] || []).filter(m => String(m.slug || m.id) !== slug);
+  const ok = await saveSportList(sport, list);
+  if (!ok) return;
+  selectedBySport[sport] = list;
+  // Also delete links entry
+  try { await deleteLinksEntry(slug); } catch {}
+  toast("Deleted — feed rebuilds in a minute");
+  renderList();
+}
+
+/* ---- GitHub helpers ---- */
+async function getFileSha(apiUrl, token) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const r = await fetchWithTimeout(`${apiUrl}?ref=${BRANCH}&t=${Date.now()}`, { headers: { Authorization: `Bearer ${token}` } }, 10000);
+      if (r.ok) return (await r.json()).sha;
+    } catch {}
+    if (attempt === 0) await new Promise(res => setTimeout(res, 600));
+  }
+  return null;
+}
+
+async function putFile(apiUrl, token, contentStr, message, sha, attempts = 3) {
+  const content = b64EncodeUnicode(contentStr);
+  let currentSha = sha;
+  let lastErr = "unknown";
+  for (let i = 0; i < attempts; i++) {
+    try {
+      const body = { message, content, branch: BRANCH, ...(currentSha ? { sha: currentSha } : {}) };
+      const r = await fetchWithTimeout(apiUrl, {
+        method: "PUT",
+        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      }, 15000);
+      if (r.ok) return { ok: true };
+      if (r.status === 409 && i < attempts - 1) {
+        currentSha = await getFileSha(apiUrl, token);
+        await new Promise(res => setTimeout(res, 800));
+        lastErr = "conflict";
+        continue;
+      }
+      lastErr = `HTTP ${r.status}`;
+      let detail = "";
+      try { const j = await r.json(); detail = j.message || ""; } catch {}
+      return { ok: false, err: lastErr + (detail ? ` (${detail})` : "") };
+    } catch (e) {
+      lastErr = e.name === "AbortError" ? "timeout" : (e.message || "network error");
+      if (i < attempts - 1) await new Promise(res => setTimeout(res, 700));
+    }
+  }
+  return { ok: false, err: lastErr };
+}
+
+async function saveSportList(sport, list) {
+  const token = getToken();
+  if (!token) { lock(); return false; }
+  const path = SELECTED_PATHS[sport];
+  const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${path}`;
+  const payload = { matches: list, updated_at: new Date().toISOString() };
+  const sha = await getFileSha(apiUrl, token);
+  const res = await putFile(apiUrl, token, JSON.stringify(payload, null, 2), `Update ${sport} matches`, sha);
+  if (!res.ok) { toast("Save failed: " + res.err, true); return false; }
+  return true;
+}
+
+async function deleteLinksEntry(slug) {
+  const token = getToken();
+  if (!token) return;
+  const linksApi = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${LINKS_WRITE_PATH}`;
+  const r = await fetchWithTimeout(`${LINKS_READ_URL}?t=${Date.now()}`, { cache: "no-store" });
+  if (!r.ok) return;
+  const links = await r.json();
+  if (!links || !links[slug]) return;
+  delete links[slug];
+  const sha = await getFileSha(linksApi, token);
+  await putFile(linksApi, token, JSON.stringify(links, null, 2), `Remove links for ${slug}`, sha);
+}
+
+/* ---- Wiring ---- */
+document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => switchSport(b.dataset.sport)));
+document.getElementById("unlockBtn").addEventListener("click", unlock);
+document.getElementById("tokenInput").addEventListener("keydown", e => { if (e.key === "Enter") unlock(); });
+document.getElementById("logoutBtn").addEventListener("click", lock);
+window.openManualForm = openManualForm;
+window.saveManualMatch = saveManualMatch;
+window.editMatch = editMatch;
+window.applyEdit = applyEdit;
+window.cancelEdit = cancelEdit;
+window.deleteMatch = deleteMatch;
+
+if (getToken()) { fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}`, { headers: { Authorization: `Bearer ${getToken()}` } }).then(r => { if (r.ok) showApp(); else clearToken(); }); }
+</script>
+</body>
+</html>
